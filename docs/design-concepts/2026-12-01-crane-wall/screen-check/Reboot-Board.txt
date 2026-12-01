@@ -1,6 +1,6 @@
-1366x650: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 3 near-miss edge(s), first screen 11% empty (biggest gap 8% bottom-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
-1920x880: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 4 near-miss edge(s), first screen 11% empty (biggest gap 5% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
-2560x1180: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 3% empty (biggest gap 3% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
+1366x650: 1 font(s), 5 size(s), 8 text colour(s), 0 under 14px, 3 near-miss edge(s), first screen 11% empty (biggest gap 8% bottom-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 5 size(s), 8 text colour(s), 0 under 14px, 4 near-miss edge(s), first screen 11% empty (biggest gap 5% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 5 size(s), 8 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 3% empty (biggest gap 3% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
 390x844: 1 font(s), 5 size(s), 6 text colour(s), 0 under 14px, 4 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\390x844.jpg
 
 WARN text-colours @ 1366x650: 8 text colours each carry 1%+ of the text.

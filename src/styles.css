@@ -1102,7 +1102,7 @@ body.focus-writing .pocket-pet{opacity:0;transition:opacity .3s}
 .cell-dot.streak{background:var(--green);box-shadow:0 0 0 3px var(--green-wash)}
 .cell-name{font:500 var(--fs-body)/1.2 var(--serif);color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
 .status-active .cell-name{color:var(--ink)}
-.ring-2 .cell-name{font-size:23px}
+.ring-2 .cell-name{font-size:var(--fs-body)}
 .is-done .cell-name{color:var(--ink-soft);padding-right:34px}
 .cell-short{display:none}
 .cell-progress{margin-top:auto;display:block}
