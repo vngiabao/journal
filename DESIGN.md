@@ -19,8 +19,8 @@ colors:
   note: "#ede9dc"
 typography:
   display:
-    fontFamily: "'Brygada 1918', Georgia, serif"
-    fontSize: "clamp(35px, 3.6vw, 53px)"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
+    fontSize: "clamp(34px, 2.9vw, 44px)"
     fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.025em"
@@ -57,6 +57,8 @@ typography:
     fontWeight: 400
     lineHeight: 1.85
 rounded:
+  fleck: "2px"
+  card: "14px"
   compact: "4px"
   icon: "5px"
   control: "6px"
@@ -121,6 +123,27 @@ components:
 ---
 
 # Design System: Project Reboot
+
+> **Superseded Dec 1, 2026: the crane wall.** Wherever this file disagrees with the section below, the section below wins.
+> The older system stays as the record.
+
+## The crane wall (current, Dec 1 2026)
+- **Bao said** (Dec 1, 2026): "with this amazing new designs, I want you to go back and redesign project reboot. feel free to add brain along the way too, but the og web should be fix with this new brainstorming. do all massive fix you need. no hard rules, except bond chasing cursor. can add sayo to reboot too".
+- **Bao said** (Dec 1, 2026, on the sidebar while it was light washi): "for this i like the darker blue better. dont have to be the original, but this is too bright". The sidebar is now deep navy (`--blue-deeper`) with the washi grain multiplied in.
+- **Source of the world:** the Figma contest's Reboot daily (`../Figma Make Challenge/DESIGN.md`, "The Crane wall system"), approved by Bao on Nov 28.
+- **How it's built (seen in the build):** `src/tokens.css` carries Sayo's palette under the old token names (gold = sea blue #1878a8, green = deep sea blue #1a6890, violet = cheek pink); one face, Zen Maru Gothic, self-hosted via @fontsource (the Worker's CSP allows only self-hosted fonts); `src/crane/crane.css` loads after `styles.css` and maps GPT's kit art (`public/art/kit`, `kit2`) onto the parts:
+  - octagon frames: primary buttons, secondary buttons, the current sidebar place;
+  - paper rings: checks (a kept one holds a crane);
+  - painted planks: to-dos and promises;
+  - hooked paper tags: the 36 board tiles (white, ice for the middle ring, pink for the centre);
+  - the painted rail with 7 rings: the week (a crane per day shown up, half-folded paper for today);
+  - the paper bubble: Sayo's speech;
+  - the navy cloth cover: the journal.
+- **Sayo** replaces the chibi Bao everywhere (`src/Art.tsx`), with her approved art in `public/art/sayo`. On Today she has her own corner beside the greeting. The frog is frog Sayo.
+- **Bond** is untouched and keeps chasing the cursor (Bao's one hard rule).
+- **The keep moment:** `src/crane/sakuga-keep.ts`, the contest's sakuga burst (squash, six ink lines, paper flecks, under 500ms, none under reduced motion).
+- **No letter-spaced capitals anywhere.**
+
 
 ## Overview
 

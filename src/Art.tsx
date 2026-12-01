@@ -14,7 +14,9 @@ export function SceneHero({scene,children,className=''}:{scene:Scene;children:Re
 export type Mood='wave'|'cheer'|'comfort'|'write';
 const HARD=new Set(['Doubt','Burnout','Setback','Rejection','Sick','Lonely','Anxious']);
 
-// Bao, your own companion, reads the day and picks a mood. Only real records decide it.
+// Sayo, the companion (Bao, Dec 1 2026: "can add sayo to reboot too"), reads the day and picks a mood. Only real records decide it.
+// Her art is the approved set from the Figma contest build (public/art/sayo), placed as-is.
+const SAYO_MOOD:Record<Mood,string>={wave:'wave',cheer:'cheer',comfort:'letgo',write:'note'};
 export function companionFor(state:State,now:string):{mood:Mood;line:string}{
  const name=state.settings.name?.trim(),daily=state.goals.filter(g=>g.status==='active'&&g.type==='daily'),kept=daily.filter(g=>dayState(g,state.logs,now)==='success').length;
  const recent=state.journey.filter(m=>m.date>=addDays(now,-2)&&m.date<=now).sort((a,b)=>b.date.localeCompare(a.date))[0];
@@ -29,11 +31,13 @@ export function companionFor(state:State,now:string):{mood:Mood;line:string}{
 
 // `bubble` replaces the spoken line with richer content, such as your identity sentence on Today.
 export function Companion({mood,line,compact=false,bubble}:{mood:Mood;line:string;compact?:boolean;bubble?:ReactNode}){
- return <figure className={`companion mood-${mood} ${compact?'compact':''}`}>{bubble?<div className="speech feature">{bubble}</div>:<blockquote className="speech">{line}<cite>Bao</cite></blockquote>}<img src={`/art/bao-${mood}.webp`} alt="" loading="lazy"/></figure>;
+ return <figure className={`companion mood-${mood} ${compact?'compact':''}`}>{bubble?<div className="speech feature">{bubble}</div>:<blockquote className="speech">{line}<cite>Sayo</cite></blockquote>}<img src={`/art/sayo/sayo-${SAYO_MOOD[mood]}.webp`} alt="" loading="lazy"/></figure>;
 }
 
-// The chibi Bao: small, friendly reactions for everyday moments.
+// Sayo's small reactions for everyday moments (these used to be the chibi Bao).
 export type ChibiPose='avatar'|'check'|'bingo'|'sleep'|'think'|'tea';
+const SAYO_POSE:Record<ChibiPose,string>={avatar:'hello',check:'logged',bingo:'wins',sleep:'sleepy',think:'thinking',tea:'waiting'};
+export const sayoPose=(pose:ChibiPose)=>`/art/sayo/sayo-${SAYO_POSE[pose]}.webp`;
 export function Chibi({pose,className=''}:{pose:ChibiPose;className?:string}){
- return <img className={`chibi chibi-${pose} ${className}`} src={`/art/chibi-${pose}.webp`} alt=""/>;
+ return <img className={`chibi chibi-${pose} ${className}`} src={sayoPose(pose)} alt=""/>;
 }

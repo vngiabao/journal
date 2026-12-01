@@ -13,6 +13,12 @@ import {needsWorkoutTask,ensureWorkoutTask,dayPlan,isTrainingDay,gymGoal} from '
 import {BondJourney} from './bond';
 import {RitualCard,RitualNote} from './ritual/Ritual';
 import {activeRitual} from './ritual/rules';
+import {Companion,companionFor} from './Art';
+
+function SayoCorner({state,now}:{state:State;now:string}){
+ const {mood,line}=companionFor(state,now);
+ return <div className="sayo-corner"><Companion mood={mood} line={line}/></div>;
+}
 
 // Today is a two-minute ritual, then the day itself. Before 5 pm the morning card asks three short questions (your
 // frog, today's three, go); from 5 pm the evening card closes the day. Once a ritual is done, Today is the doing view:
@@ -44,8 +50,12 @@ export function Today({state,mutate,now,go}:{state:State;mutate:Mutate;now:strin
  const promises=<Promises state={state} mutate={mutate} now={now} go={go} active={active} closed={closed}/>;
  return <div className={`today-page ${showCard?'has-ritual ritual-only':''} ${closed?'day-closed':''}`}>
   <header className="today-top today-head">
-   <div className="tt-line"><p className="dateline">{label(now,{weekday:'long',month:'long',day:'numeric'}).toUpperCase()}</p><h1 className="tt-greet">{greeting(state.settings.name)}.</h1></div>
-   <Identity state={state} mutate={mutate}/>
+   <div className="tt-main">
+    <div className="tt-line"><p className="dateline">{label(now,{weekday:'long',month:'long',day:'numeric'})}</p><h1 className="tt-greet">{greeting(state.settings.name)}.</h1></div>
+    <Identity state={state} mutate={mutate}/>
+   </div>
+   {/* Sayo's corner (Dec 1 2026, the crane wall redesign): she reads the day from real records and says one line. */}
+   <SayoCorner state={state} now={now}/>
   </header>
   <BondJourney state={state} mutate={mutate} now={now} size={showCard||short?'line':'strip'}/>
   {showCard&&ritual&&<RitualCard key={`${ritual}-${now}`} kind={ritual} state={state} mutate={mutate} now={now} go={go} hour={hour} onDone={done}/>}

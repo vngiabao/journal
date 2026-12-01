@@ -21,7 +21,7 @@ import {type RitualKind,hasWeekStep,frogCandidates,suggestFrog,chooseFrog,newFro
 
 type Step='frog'|'three'|'go'|'ticks'|'mood'|'tomorrow'|'week';
 type StepProps={state:State;mutate:Mutate;now:string};
-const ART:Record<Step,string>={frog:'/art/frog/frog-sit.webp',three:'/art/chibi-think.webp',go:'/art/chibi-bingo.webp',ticks:'/art/chibi-check.webp',mood:'/art/chibi-tea.webp',tomorrow:'/art/chibi-sleep.webp',week:'/art/dog/bond-flag.webp'};
+const ART:Record<Step,string>={frog:'/art/frog/frog-sit.webp',three:'/art/sayo/sayo-thinking.webp',go:'/art/sayo/sayo-ready.webp',ticks:'/art/sayo/sayo-logged.webp',mood:'/art/sayo/sayo-waiting.webp',tomorrow:'/art/sayo/sayo-sleepy.webp',week:'/art/dog/bond-flag.webp'};
 
 export function RitualCard({kind,state,mutate,now,go,onDone,hour}:{kind:RitualKind;state:State;mutate:Mutate;now:string;go:(p:string)=>void;onDone:()=>void;hour:number}){
  // The steps are fixed when the card opens, so finishing the week step mid-flow doesn't reshuffle them.

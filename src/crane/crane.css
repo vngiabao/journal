@@ -1,0 +1,298 @@
+/* Hallmark · audit Dec 1 2026 · system: DESIGN.md "The crane wall" (Sayo palette, Zen Maru Gothic) · genre: playful
+ * pre-emit critique: P4 H4 E4 S5 R4 V4 */
+
+/* The crane wall, brought home (Bao, Dec 1 2026: "with this amazing new designs, I want you to go back and redesign
+   project reboot ... no hard rules, except bond chasing cursor. can add sayo to reboot too").
+   One drawn world from the Figma contest's Reboot daily: GPT's kit art (public/art/kit, kit2) stretched as 9-slice
+   borders, Sayo's approved art placed as-is, Zen Maru Gothic, Sayo's palette (tokens.css). Loaded after styles.css,
+   so it restyles the existing pages without touching their logic. Bond keeps chasing the cursor (Pet.tsx untouched). */
+
+:root {
+  --ground: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat var(--paper);
+  --ink-line: #18183033;
+  --card-shadow: 0 1px 0 #1818300d, 0 14px 30px -22px #18304866;
+  --cover-shadow: 0 2px 0 #18183014, 0 30px 60px -30px #183048aa;
+  --cover-stitch: #d8eef573;
+  --night-rule: #ffffff24;
+  --art-shadow-night: #0008;
+}
+
+/* ---------- Ground, type, browser surfaces ---------- */
+html, body, .app { background: var(--ground); }
+::selection { background: var(--sky); color: var(--ink); }
+:root { accent-color: var(--blue); caret-color: var(--blue); scrollbar-color: var(--line-strong) transparent; }
+h1, h2, h3 { font-weight: 700; letter-spacing: 0; color: var(--ink); }
+h1 { font-weight: 900; }
+.page-heading > h1, .journal-head h1 { font-size: clamp(34px, 2.9vw, 44px); line-height: 1.15; }
+em, i, cite { font-style: normal; }
+
+/* ---------- The sidebar: deep navy (see the block near the end); the current place wears the white octagon ---------- */
+.nav-ink {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-style: solid;
+  border-width: 0 14px;
+  border-image: url('/art/kit/tab-1.webp') 0 46 fill / 0 14px stretch;
+}
+.sidebar nav .current, .sidebar-bottom .current { font-weight: 900 !important; background: transparent !important; box-shadow: none !important; }
+.sidebar nav .current::after { display: none; }
+
+/* ---------- Buttons: the navy-framed octagon, and the small sea-blue frame ---------- */
+.button:not(.danger-button):not(.secondary) {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 20px;
+  border-image: url('/art/kit/button.webp') 0 100 fill / 0 20px stretch;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  min-height: 52px;
+  padding-inline: 10px;
+  box-shadow: none;
+}
+.button.secondary {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 14px;
+  border-image: url('/art/kit/tab-3.webp') 0 50 fill / 0 14px stretch;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  padding-inline: 8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:not(.danger-button):not(:disabled):not([aria-disabled=true]):hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--blue);
+    filter: brightness(1.04) saturate(1.1);
+  }
+}
+.text-button { color: var(--blue); font-weight: 700; }
+
+/* ---------- Cards: white pages with Sayo's thin ink line ---------- */
+.bingo-card, .ritual-card, .today-list, .todo-list, .training, .attention-note, .note-card, .settings-section,
+.review-summary, .chart-frame, .quest-list, .tomorrow-frog, .reflection-strip, .day-desk, .goal-drawer, .tour-card, .bond-strip {
+  background-color: var(--sheet);
+  border: 1.5px solid var(--ink-line);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+.reflection-strip.night-card { background: var(--sheet) url('/art/kit/home-ground.webp') center / cover no-repeat; color: var(--ink); }
+.reflection-strip.night-card * { color: var(--ink); }
+
+/* ---------- Checks: the paper ring; kept holds a crane ---------- */
+.check-box {
+  width: 36px; min-width: 36px; height: 36px;
+  border: 0 !important;
+  background: url('/art/kit/ring-empty.webp') center / contain no-repeat !important;
+  box-shadow: none !important;
+}
+.check-box svg { opacity: 0; }
+
+/* ---------- Sayo's speech ---------- */
+.speech { position: relative; isolation: isolate; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ink); }
+.speech::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border-style: solid; border-width: 14px 22px;
+  border-image: url('/art/kit/bubble.webp') 40 80 fill / 14px 22px stretch;
+}
+.speech::after { display: none !important; }
+.speech cite { color: var(--gold-text); font-weight: 700; }
+
+/* ---------- The board: the crane wall ---------- */
+.bingo-card .classic-board, .bingo-card .goal-tile { border-color: var(--ink) !important; }
+.bingo-card .goal-tile.ring-1 { background: var(--sky); }
+.bingo-card .goal-tile.ring-2 { background: var(--level-3); }
+.bingo-check { background: url('/art/kit/tile-crane.webp') center / contain no-repeat !important; outline: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.bingo-check svg { display: none; }
+.bingo-lines line { stroke: var(--gold); }
+
+/* ---------- Scenes: the night paintings give way to the washi room ---------- */
+.scene-hero { --scene: url('/art/kit/home-ground.webp') !important; }
+
+/* ---------- The journal: the navy cloth cover from the kit, white leaves ---------- */
+.book {
+  background: var(--blue) url('/art/kit/book-cover.webp') center / cover no-repeat !important;
+  box-shadow: var(--cover-shadow);
+}
+.book::before { border-color: var(--cover-stitch) !important; }
+
+/* ---------- Segmented controls: an ice tray, the picked one a white leaf with an ink line ---------- */
+.segmented, .tabs, .dt-toggle {
+  background: var(--sky) !important;
+  border: 1.5px solid var(--ink-line);
+}
+.segmented [aria-pressed=true], .segmented .selected, .segmented [aria-selected=true],
+.tabs [aria-selected=true], .tabs .selected {
+  background: var(--sheet) !important;
+  color: var(--blue) !important;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--ink-line) !important;
+}
+
+/* ---------- Datelines: sentence case, steel, no letter-spacing ---------- */
+.dateline { text-transform: none !important; letter-spacing: 0 !important; color: var(--gold-text) !important; font-weight: 700; }
+
+/* ---------- Today's head: the greeting on the left, Sayo's corner on the right ---------- */
+.today-head { display: flex !important; align-items: flex-end; justify-content: space-between; gap: var(--s-6); }
+.today-head .tt-main { min-width: 0; flex: 1; }
+.sayo-corner { flex: 0 1 470px; min-width: 300px; display: flex; justify-content: flex-end; }
+.sayo-corner .companion {
+  position: static;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  pointer-events: auto;
+}
+.sayo-corner .companion img { height: 150px; width: auto; filter: none; flex: none; }
+.sayo-corner .speech {
+  font: 500 var(--fs-ui)/1.45 var(--sans);
+  padding: var(--s-4) var(--s-5) var(--s-4) var(--s-6);
+  margin-bottom: var(--s-7);
+  max-width: 34ch;
+}
+.sayo-corner .speech cite { display: block; margin-top: var(--s-1); font-size: var(--fs-label); }
+@media (max-width: 900px) {
+  .today-head { flex-direction: column; align-items: stretch; }
+  .sayo-corner { flex-basis: auto; min-width: 0; justify-content: flex-start; }
+  .sayo-corner .companion img { height: 110px; }
+  .sayo-corner .speech { margin-bottom: var(--s-4); }
+}
+
+/* ---------- The week as the painted crane rail (the contest's recipe, crane.css "as painted") ---------- */
+.crane-rail { display: inline-flex; flex-direction: column; width: 300px; max-width: 100%; }
+.crane-rail.small { width: 240px; }
+.crane-rail.big { width: 440px; }
+.crane-rail-hooks { position: relative; display: block; width: 100%; aspect-ratio: 1186 / 200;
+  background: url('/art/kit2/rail-empty.webp') center / 100% 100% no-repeat; }
+.rail-day { position: absolute; top: 30%; width: 16.5%; height: 70%; background: none center top / 100% auto no-repeat; }
+.rail-day.d1 { left: 1.8%; } .rail-day.d2 { left: 15.3%; } .rail-day.d3 { left: 28.9%; } .rail-day.d4 { left: 42.5%; }
+.rail-day.d5 { left: 56%; } .rail-day.d6 { left: 69.5%; } .rail-day.d7 { left: 81.5%; }
+.rail-day.on.d1 { background-image: url('/art/kit2/rail-crane-1.webp'); } .rail-day.on.d2 { background-image: url('/art/kit2/rail-crane-2.webp'); }
+.rail-day.on.d3 { background-image: url('/art/kit2/rail-crane-3.webp'); } .rail-day.on.d4 { background-image: url('/art/kit2/rail-crane-4.webp'); }
+.rail-day.on.d5 { background-image: url('/art/kit2/rail-crane-5.webp'); } .rail-day.on.d6 { background-image: url('/art/kit2/rail-crane-6.webp'); }
+.rail-day.on.d7 { background-image: url('/art/kit2/rail-crane-2.webp'); }
+.rail-day.today:not(.on) { background-image: url('/art/kit2/rail-half.webp'); }
+.bond-week-letters { position: relative; display: block; height: 22px; width: 100%; color: var(--gold-text); font-weight: 700; font-size: var(--fs-label); }
+.bond-week-letters > span { position: absolute; width: 16.5%; text-align: center; }
+.bond-week-letters .d1 { left: 1.8%; } .bond-week-letters .d2 { left: 15.3%; } .bond-week-letters .d3 { left: 28.9%; } .bond-week-letters .d4 { left: 42.5%; }
+.bond-week-letters .d5 { left: 56%; } .bond-week-letters .d6 { left: 69.5%; } .bond-week-letters .d7 { left: 81.5%; }
+
+/* One Sayo at a time: on Today she lives in her corner, so the sidebar portrait steps aside. */
+.app:has(.sayo-corner) .sidebar-chibi { visibility: hidden; }
+.speech cite { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* The ritual's art (frog Sayo and Sayo's poses) at a size you can see from across the desk. */
+@media (min-width: 1000px) { .ritual-card img[src*='/art/frog/'], .ritual-card img[src*='/art/sayo/'] { height: 180px !important; width: auto !important; } }
+
+/* ---------- The board as the crane wall: 36 paper tags on hooks, one per commitment ---------- */
+.bingo-card .classic-board { gap: 10px; border: 0 !important; padding-top: 4px; }
+.bingo-card .goal-tile {
+  border: 0 !important;
+  background: url('/art/kit2/cell-white.webp') center / 100% 100% no-repeat !important;
+  padding: 28px 14px 12px !important;
+  box-shadow: none !important;
+}
+.bingo-card .goal-tile.ring-1 { background-image: url('/art/kit2/cell-ice.webp') !important; }
+.bingo-card .goal-tile.ring-2 { background-image: url('/art/kit2/cell-pink.webp') !important; }
+.bingo-card .goal-tile::before { inset: 24px 6px 6px !important; height: auto !important; border-radius: 4px; }
+.bingo-card .goal-tile.open { box-shadow: none !important; outline: 3px solid var(--gold); outline-offset: -3px; }
+.bingo-card .bingo-letters, .bingo-card .classic-letters { color: var(--blue); font-weight: 900; }
+
+/* Board tags: words start under the hook. */
+.bingo-card .goal-tile { padding-top: 46px !important; }
+.bingo-card .goal-tile .cell-number, .bingo-card .goal-tile .tile-number { position: absolute; top: 30px; left: 16px; }
+
+/* No letter-spaced capitals anywhere (Bao's rule); Zen Maru reads best at its own spacing. */
+* { text-transform: none !important; letter-spacing: normal !important; }
+
+/* ---------- "For today": the list's head is a title on the paper, not a blue band ---------- */
+.tl-head { background: transparent !important; color: var(--ink) !important; border-bottom: 1.5px solid var(--ink-line); }
+.tl-head * { color: inherit; }
+.tl-head h2 { font-weight: 900; }
+.today-list .tl-score strong { color: var(--green); }
+.today-list .tl-breakdown { color: var(--ink-soft) !important; }
+
+/* Bond's line on a phone: the rail drops under the words instead of crossing them. */
+.bl-week { display: inline-flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+@media (max-width: 650px) {
+  .bond-line .bl-words { display: flex; flex-direction: column; gap: 4px; }
+  .bond-line .crane-rail.small { width: 180px; }
+  .bond-line .bl-week-text { display: none; }
+}
+.today-list .tl-head h2, .tl-head h2 { color: var(--ink) !important; -webkit-text-fill-color: var(--ink); }
+/* The painted rail sits on its own light paper; multiply lets the washi show through. */
+
+.bingo-card .goal-tile { padding-top: 58px !important; }
+
+/* ---------- The sidebar in deep navy (Bao, Dec 1 2026: "i like the darker blue better. dont have to be the
+   original, but this is too bright"). Navy cloth with the washi grain multiplied in, light words; the current
+   place keeps its white octagon frame, so it reads as the one lit tag on the dark strip. ---------- */
+.sidebar {
+  background: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat, var(--blue-deeper) !important;
+  background-blend-mode: multiply !important;
+  border-right: 0 !important;
+  color: var(--cover-text);
+}
+.sidebar :focus-visible { outline-color: var(--sky); }
+.sidebar .brand, .sidebar .brand span, .sidebar .brand b { color: var(--cover-text) !important; }
+.sidebar .brand svg path { stroke: var(--sky); }
+.sidebar-caption { color: var(--cover-muted) !important; }
+.sidebar nav button, .sidebar-bottom button { color: var(--cover-text) !important; }
+.sidebar nav button svg, .sidebar-bottom button svg { color: var(--sky) !important; }
+.sidebar nav .current, .sidebar-bottom .current { color: var(--blue) !important; }
+.sidebar nav .current svg { color: var(--blue) !important; }
+.sidebar nav .nav-settings { border-top-color: var(--night-rule) !important; }
+.sidebar-bottom > p { color: var(--cover-text) !important; }
+.sidebar-bottom em, .sidebar-status, .sidebar-private { color: var(--cover-muted) !important; }
+.sidebar-bottom .text-button, .sidebar-tour { color: var(--sky) !important; }
+.sidebar-chibi { filter: drop-shadow(0 6px 10px var(--art-shadow-night)); }
+
+/* ---------- Rows: each to-do and promise is a painted plank (the contest's slip recipe) ---------- */
+.todo-list > li:not(.rewrite-row), .promise-list > .promise {
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: 0 22px 0 14px !important;
+  border-image: url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  min-height: 56px;
+  margin-bottom: 8px;
+  padding-inline: 6px;
+}
+.todo-list > li.done { opacity: .72; }
+.todo-list > li.done .check-box, .check-action.checked .check-box, .promise.success .check-box {
+  background-image: url('/art/kit/ring-kept.webp') !important;
+}
+/* The planks are the rows; the list behind them is not another card. */
+.today-list .todo-list, .today-list ul.todo-list { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+
+/* ---------- Sakuga keep layer (crane/sakuga-keep.ts): transform and stroke only, never takes taps ---------- */
+#sakuga-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+.sakuga-keep { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.sakuga-keep svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.sakuga-keep line { fill: none; stroke-linecap: round; }
+.sakuga-keep-fleck { position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border: 1.5px solid var(--ink); border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { #sakuga-layer { display: none; } }
+/* The tag's hook ends about 38% down the painting at any size, so the words start there. */
+.bingo-card .goal-tile { padding-top: max(50px, 37%) !important; }
+/* The journal's month picker stays light words on the navy cover. */
+.month-toggle { font-weight: 700; }
+
+/* The morning card's form sits at the top of its column, level with the question. */
+#main .rs-main { justify-content: flex-start; padding-top: var(--s-9); }
+
+/* Gym rows share the to-do planks, so one screen has one row language (critique P2). */
+.exercise-list > li {
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: 0 22px 0 14px !important;
+  border-image: url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch !important;
+  background: transparent !important;
+  margin-bottom: 6px;
+}
+.exercise-list .done .check-box, .exercise-list [aria-pressed=true] .check-box { background-image: url('/art/kit/ring-kept.webp') !important; }

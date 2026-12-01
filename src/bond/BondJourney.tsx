@@ -33,15 +33,17 @@ function BondFigure({pose,walking,className}:{pose:string;walking:boolean;classN
  return <span className={className}><img src={bondArt(pose)} alt=""/></span>;
 }
 
-// This week, Monday to Sunday: a filled stone for each day you showed up. Missed days are just empty, never marked.
+// This week, Monday to Sunday, as the painted crane rail from the contest build (Dec 1 2026, the crane wall redesign):
+// a folded crane hangs at each day you showed up, today's ring holds half-folded paper, other rings stay bare.
+// Missed days are just empty, never marked.
 function WeekStones({j,now,letters=false,small=false}:{j:Journey;now:string;letters?:boolean;small?:boolean}){
- const ws=weekStart(now),d=letters?26:small?16:18,gap=letters?18:small?6:8,w=7*d+6*gap+4;
- return <span className={`bond-week ${letters?'big':''}`} role="img" aria-label={`${j.weekCount} of 7 days this week`}>
-  <svg width={w} height={d+4} viewBox={`0 0 ${w} ${d+4}`} aria-hidden="true">
-   {j.week.map((on,i)=>{const date=addDays(ws,i),cx=2+d/2+i*(d+gap),isToday=date===now,future=date>now;
-    return <Rough key={i} className={`rk-bw ${on?'on':future?'future':'off'} ${isToday?'today':''}`} shape={sk.circle(cx,d/2+2,d-2,{seed:seedOf(`wk${i}`),roughness:.9,strokeWidth:1.6,...(on?{fill:'x',fillStyle:'solid'}:{})})}/>;})}
-  </svg>
-  {letters&&<span className="bond-week-letters" aria-hidden="true">{['M','T','W','T','F','S','S'].map((l,i)=><span key={i} style={{width:d,marginRight:i<6?gap:0}}>{l}</span>)}</span>}
+ const ws=weekStart(now);
+ return <span className={`bond-week crane-rail ${letters?'big':small?'small':''}`} role="img" aria-label={`${j.weekCount} of 7 days this week`}>
+  <span className="crane-rail-hooks" aria-hidden="true">
+   {j.week.map((on,i)=>{const date=addDays(ws,i),isToday=date===now,future=date>now;
+    return <span key={i} className={`rail-day d${i+1} ${on?'on':future?'future':'off'} ${isToday?'today':''}`}/>;})}
+  </span>
+  {letters&&<span className="bond-week-letters" aria-hidden="true">{['M','T','W','T','F','S','S'].map((l,i)=><span key={i} className={`d${i+1}`}>{l}</span>)}</span>}
  </span>;
 }
 
