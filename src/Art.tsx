@@ -26,7 +26,7 @@ export function companionFor(state:State,now:string):{mood:Mood;line:string}{
  if(hard)return {mood:'comfort',line:'Hard days are part of the road too. One small promise today is plenty.'};
  if(hour>=19&&!wroteToday)return {mood:'write',line:'Before bed, a few lines in the journal? I’ll keep them safe for future you.'};
  const left=daily.length-kept;
- return {mood:'wave',line:left?`${hour<12?'Good morning':'Welcome back'}${name?`, ${name}`:''}! ${left} ${left===1?'promise is':'promises are'} waiting for you today.`:'A letter for you: today is a fresh page. Pick one promise to keep.'};
+ return {mood:'wave',line:left?`${hour<12?'Good morning':'Welcome back'}${name?`, ${name}`:''}! ${left} ${left===1?'promise is':'promises are'} waiting for you today.`:'Today is a fresh page. Pick one promise to keep.'};
 }
 
 // `bubble` replaces the spoken line with richer content, such as your identity sentence on Today.

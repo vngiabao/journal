@@ -296,3 +296,73 @@ em, i, cite { font-style: normal; }
   margin-bottom: 6px;
 }
 .exercise-list .done .check-box, .exercise-list [aria-pressed=true] .check-box { background-image: url('/art/kit/ring-kept.webp') !important; }
+
+/* ===== Review fixes, Dec 1 2026 (bao-design-review) ===== */
+
+/* 1. One obvious next step: the primary is a filled navy octagon with light words; everything else is the drawn
+   frame. In-card helpers (Add, the workout, Filters, the tour list) drop to the frame so each screen has one fill. */
+.button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section) .button) {
+  border: 0 !important;
+  border-image: none !important;
+  background: var(--blue) !important;
+  color: var(--cover-text) !important;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  padding-inline: 26px;
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section) .button):not(:disabled):hover { background: var(--blue-stage) !important; color: var(--cover-text) !important; filter: none; }
+}
+.button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section) .button):disabled { background: var(--line-strong) !important; color: var(--ink-soft) !important; opacity: 1; }
+.button.secondary, .todo-add .button, .training .button, .settings-section .button:not(.danger-button),
+.bingo-card ~ * .button, button.filters, .filter-button {
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: 0 14px !important;
+  border-image: url('/art/kit/tab-3.webp') 0 50 fill / 0 14px stretch !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  clip-path: none;
+  padding-inline: 8px;
+}
+
+/* 2. One type scale: 44/34 page title, 26 section, 21 card title, 20 reading, 18 rows, 16 meta, 14 label. */
+h2, .tl-head h2, .today-list .tl-head h2 { font-size: 26px !important; line-height: 1.2; }
+h3 { font-size: 21px !important; }
+.tl-score span { font-size: 20px !important; }
+
+/* 3. Rows: a near-solid white row; the plank keeps only its painted ends. */
+.todo-list > li:not(.rewrite-row), .promise-list > .promise, .exercise-list > li {
+  border: 1.5px solid var(--ink-line) !important;
+  border-image: none !important;
+  border-radius: 10px !important;
+  background: var(--sheet) !important;
+  padding-inline: 12px !important;
+}
+@media (max-width: 650px) {
+  .todo-list > li:not(.is-A):not(.is-B):not(.is-C) .prio-chip { display: none; }
+}
+
+/* 4. Focus is navy or sky, never the error colour. */
+:focus-visible { outline-color: var(--blue) !important; }
+.todo-add:focus-within, .today-list .todo-add:focus-within { border-color: var(--blue) !important; box-shadow: 0 0 0 3px var(--focus-halo) !important; }
+.todo-add input:focus, .todo-add input:focus-visible { outline: 0 !important; box-shadow: none !important; }
+
+/* 5. Secondary words on light ground use ink-soft, never the night-only muted blue. */
+.tl-score span, .tl-score small, .tl-score i { color: var(--ink-soft) !important; }
+.journey .icon-button, .chart-frame .icon-button { color: var(--ink-soft) !important; }
+
+/* 6. The journal page in the crane palette: steel corners, white leaf. */
+.book [class*='corner'], .book .recto::before, .book .verso::before { border-color: var(--gold) !important; }
+
+/* 8. Every page arrives the same way (main gets .page-enter on each page change). */
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none !important; } }
+
+/* 9. The date sits above the greeting; Sayo lives in Today's corner only, so the sidebar has no gap or mini portrait. */
+.today-head .tt-line { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.today-head .tt-line .dateline { margin: 0 !important; }
+.sidebar-chibi { display: none !important; }
+.sidebar-caption { margin-bottom: var(--s-6) !important; }
+
+/* 10. The weekly select reads at row size, ink on white. */
+.promises select, .every-day select, details.promise-fold > summary { font-size: 20px !important; color: var(--ink) !important; background-color: var(--sheet) !important; }
