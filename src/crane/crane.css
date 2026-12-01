@@ -301,7 +301,7 @@ em, i, cite { font-style: normal; }
 
 /* 1. One obvious next step: the primary is a filled navy octagon with light words; everything else is the drawn
    frame. In-card helpers (Add, the workout, Filters, the tour list) drop to the frame so each screen has one fill. */
-.button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section) .button) {
+.button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section, .promises, .empty-commitments) .button) {
   border: 0 !important;
   border-image: none !important;
   background: var(--blue) !important;
@@ -311,9 +311,9 @@ em, i, cite { font-style: normal; }
   border-radius: 0;
 }
 @media (hover: hover) and (pointer: fine) {
-  .button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section) .button):not(:disabled):hover { background: var(--blue-stage) !important; color: var(--cover-text) !important; filter: none; }
+  .button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section, .promises, .empty-commitments) .button):not(:disabled):hover { background: var(--blue-stage) !important; color: var(--cover-text) !important; filter: none; }
 }
-.button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section) .button):disabled { background: var(--line-strong) !important; color: var(--ink-soft) !important; opacity: 1; }
+.button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section, .promises, .empty-commitments) .button):disabled { background: var(--line-strong) !important; color: var(--ink-soft) !important; opacity: 1; }
 .button.secondary, .todo-add .button, .training .button, .settings-section .button:not(.danger-button),
 .bingo-card ~ * .button, button.filters, .filter-button {
   border-style: solid !important;
@@ -392,3 +392,8 @@ h3 { font-size: 21px !important; }
 .tl-score strong, .board-tally strong, .proof-tally strong { font-size: 34px !important; }
 .bingo-card .card-letters span { font-size: 34px !important; }
 .board-tally .count { font-size: 34px !important; }
+/* Round 3: the strip's day line too; titles on fixed steps; board names at the reading size. */
+.bond-strip .bs-day, .bs-day { font-size: 26px !important; }
+.today-head .tt-greet, .page-heading > h1, .journal-head h1 { font-size: 44px !important; }
+@media (max-width: 720px) { .today-head .tt-greet, .page-heading > h1, .journal-head h1 { font-size: 34px !important; } }
+.bingo-card .goal-tile .cell-title, .bingo-card .goal-tile strong { font-size: var(--fs-body) !important; }

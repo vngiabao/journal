@@ -148,6 +148,7 @@ components:
 - **Bond** is untouched and keeps chasing the cursor (Bao's one hard rule).
 - **The keep moment:** `src/crane/sakuga-keep.ts`, the contest's sakuga burst (squash, six ink lines, paper flecks, under 500ms, none under reduced motion).
 - **No letter-spaced capitals anywhere.**
+- **Type steps:** 44 page title (34 on phones), 34 tally, 26 headline, 21 title, 20 reading, 18 rows, 16 meta, 14 label. Display exceptions on purpose: the journal's big date numeral and the Horizon map's drawn names (SVG, sized by the map).
 
 
 ## Overview
