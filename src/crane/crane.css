@@ -329,7 +329,7 @@ em, i, cite { font-style: normal; }
 /* 2. One type scale: 44/34 page title, 26 section, 21 card title, 20 reading, 18 rows, 16 meta, 14 label. */
 h2, .tl-head h2, .today-list .tl-head h2 { font-size: 26px !important; line-height: 1.2; }
 h3 { font-size: 21px !important; }
-.tl-score span { font-size: 20px !important; }
+.tl-score span { font-size: var(--fs-body) !important; }
 
 /* 3. Rows: a near-solid white row; the plank keeps only its painted ends. */
 .todo-list > li:not(.rewrite-row), .promise-list > .promise, .exercise-list > li {
@@ -365,4 +365,4 @@ h3 { font-size: 21px !important; }
 .sidebar-caption { margin-bottom: var(--s-6) !important; }
 
 /* 10. The weekly select reads at row size, ink on white. */
-.promises select, .every-day select, details.promise-fold > summary { font-size: 20px !important; color: var(--ink) !important; background-color: var(--sheet) !important; }
+.promises select, .every-day select, details.promise-fold > summary { font-size: var(--fs-body) !important; color: var(--ink) !important; background-color: var(--sheet) !important; }

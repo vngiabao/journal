@@ -25,20 +25,20 @@ typography:
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "'Brygada 1918', Georgia, serif"
-    fontSize: "25px"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
+    fontSize: "26px"
     fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "'Brygada 1918', Georgia, serif"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
     fontSize: "21px"
     fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   body:
-    fontFamily: "'Mona Sans', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "14px"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
+    fontSize: "20px"
     fontWeight: 400
     lineHeight: 1.55
   label:
@@ -58,6 +58,7 @@ typography:
     lineHeight: 1.85
 rounded:
   fleck: "2px"
+  row: "10px"
   card: "14px"
   compact: "4px"
   icon: "5px"

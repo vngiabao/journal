@@ -1,0 +1,25 @@
+1366x650: 1 font(s), 6 size(s), 6 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 6 size(s), 6 text colour(s), 0 under 14px, 3 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 6 size(s), 6 text colour(s), 0 under 14px, 4 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
+390x844: 1 font(s), 5 size(s), 4 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\390x844.jpg
+
+WARN near-miss-edges @ 1366x650: 2 left edge(s) nearly line up but miss: 24px vs 32px; 321px vs 329px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN no-picture @ 1366x650: The first screen has no picture, chart or product image.
+  fix: Lead items with their visual: a real screenshot, a chart, or a GPT/Gemini image of the thing itself.
+WARN near-miss-edges @ 1920x880: 3 left edge(s) nearly line up but miss: 24px vs 32px; 321px vs 329px; 1136px vs 1144px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN piled-text @ 1920x880: 1 text block(s) on the first screen run over 40 words (50 words).
+  fix: Overview screens show the point in one line; put the rest behind Read (DESIGN-TASTE, "Text that breathes").
+WARN no-picture @ 1920x880: The first screen has no picture, chart or product image.
+  fix: Lead items with their visual: a real screenshot, a chart, or a GPT/Gemini image of the thing itself.
+WARN near-miss-edges @ 2560x1180: 4 left edge(s) nearly line up but miss: 24px vs 32px; 361px vs 369px; 1439px vs 1447px; 1456px vs 1464px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN piled-text @ 2560x1180: 1 text block(s) on the first screen run over 40 words (50 words).
+  fix: Overview screens show the point in one line; put the rest behind Read (DESIGN-TASTE, "Text that breathes").
+WARN no-picture @ 2560x1180: The first screen has no picture, chart or product image.
+  fix: Lead items with their visual: a real screenshot, a chart, or a GPT/Gemini image of the thing itself.
+WARN near-miss-edges @ 390x844: 2 left edge(s) nearly line up but miss: 16px vs 23px; 33px vs 41px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+
+RESULT: 0 FAIL, 9 WARN. Numbers pass. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check at full size: the numbers are the floor, not the grade.
