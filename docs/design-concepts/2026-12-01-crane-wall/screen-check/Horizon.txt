@@ -1,8 +1,10 @@
-1366x650: 1 font(s), 7 size(s), 11 text colour(s), 0 under 14px, 3 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
+1366x650: 1 font(s), 8 size(s), 11 text colour(s), 0 under 14px, 3 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
 1920x880: 1 font(s), 6 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 9% empty (biggest gap 6% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
 2560x1180: 1 font(s), 6 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 10% empty (biggest gap 6% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
 390x844: 1 font(s), 6 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\390x844.jpg
 
+WARN font-sizes @ 1366x650: 8 font sizes: 20px, 16px, 18px, 14px, 26px, 24px, 22px, 44px.
+  fix: Use a fixed type scale of 6-7 steps (display, title, lead, body, secondary, label) and map every text onto it.
 WARN text-colours @ 1366x650: 11 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
 WARN near-miss-edges @ 1366x650: 3 left edge(s) nearly line up but miss: 24px vs 32px; 696px vs 700px; 954px vs 962px.
@@ -28,4 +30,4 @@ WARN near-miss-edges @ 390x844: 6 left edge(s) nearly line up but miss: 16px vs 
 WARN piled-text @ 390x844: 1 text block(s) on the first screen run over 40 words (41 words).
   fix: Overview screens show the point in one line; put the rest behind Read (DESIGN-TASTE, "Text that breathes").
 
-RESULT: 0 FAIL, 12 WARN. Numbers pass. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check at full size: the numbers are the floor, not the grade.
+RESULT: 0 FAIL, 13 WARN. Numbers pass. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check at full size: the numbers are the floor, not the grade.
