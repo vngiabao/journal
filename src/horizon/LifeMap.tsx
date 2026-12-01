@@ -211,7 +211,7 @@ function MindMap({state,mutate,areas,goals,horizon,focusArea,now,width,sheetOpen
  const wrap=useRef<HTMLDivElement>(null),height=useFillHeight(wrap,460,1400),fi=areas.findIndex(a=>a.id===focusArea);
  useSwipe(wrap,onSwipe);
  const scale:Scale=height>1000&&width>1300?'l':'m',FT=FONTS[scale];
- const mName=useMeasure(FT.nameFont),nameWs=areas.map(a=>Math.ceil(mName.measure(a.name))+2);
+ const mName=useMeasure(FT.nameFont),nameWs=areas.map(a=>Math.ceil(mName.measure(a.name.toUpperCase()))+2);
  // "Me" is the largest thing on the map, always in the middle.
  const cloudW=Math.round(Math.max(220,Math.min(scale==='l'?380:330,width*.21)));
  // On a wide window the branches grow longer, so the map spreads to fill it instead of sitting small in the middle.

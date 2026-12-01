@@ -366,3 +366,29 @@ h3 { font-size: 21px !important; }
 
 /* 10. The weekly select reads at row size, ink on white. */
 .promises select, .every-day select, details.promise-fold > summary { font-size: var(--fs-body) !important; color: var(--ink) !important; background-color: var(--sheet) !important; }
+
+/* ===== Review round 2 (Dec 1 2026) ===== */
+/* Today's one filled step is the day's own: "Plan my morning" (or "Close my day"). "Set up your board" drops to the frame. */
+.ritual-note .button.secondary {
+  border: 0 !important;
+  border-image: none !important;
+  background: var(--blue) !important;
+  color: var(--cover-text) !important;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  padding-inline: 26px !important;
+}
+.promises .button, .empty-commitments .button {
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: 0 14px !important;
+  border-image: url('/art/kit/tab-3.webp') 0 50 fill / 0 14px stretch !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  clip-path: none !important;
+  padding-inline: 8px !important;
+}
+/* Stray sizes onto the scale (44/34/26/21/20/18/16/14). */
+.today-head .rh-becoming, .bond-line .bl-day, .bl-day { font-size: 26px !important; }
+.tl-score strong, .board-tally strong, .proof-tally strong { font-size: 34px !important; }
+.bingo-card .card-letters span { font-size: 34px !important; }
+.board-tally .count { font-size: 34px !important; }
