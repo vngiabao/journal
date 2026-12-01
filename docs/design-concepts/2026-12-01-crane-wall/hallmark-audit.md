@@ -13,3 +13,9 @@ Minor
 - 8 font sizes on Today (pre-existing scale).
 
 0 critical · 2 major (both fixed) · 3 minor
+
+## Re-audit after review round 2 (crane.css "Review round 2" block, commit d2c9dda)
+- Raw colour values in the block: none. font-family overrides: none. Italic: none.
+- New sizes 26px (headline) and 34px (tally, now named in DESIGN.md frontmatter) are on the scale; `impeccable detect` returns [].
+- Primary fill moved to the day's step ("Plan my morning"); the other button rule uses the drawn frame. No new template tells.
+Result: 0 critical · 0 major · 3 minor (unchanged: broad text-transform reset, soft tag art at 2560, WARN-level size count).

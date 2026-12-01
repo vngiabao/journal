@@ -24,6 +24,10 @@ typography:
     fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.025em"
+  tally:
+    fontFamily: "'Zen Maru Gothic', sans-serif"
+    fontSize: "34px"
+    fontWeight: 900
   headline:
     fontFamily: "'Zen Maru Gothic', sans-serif"
     fontSize: "26px"

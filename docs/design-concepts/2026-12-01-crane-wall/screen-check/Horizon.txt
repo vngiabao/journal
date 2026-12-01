@@ -1,23 +1,23 @@
-1366x650: 1 font(s), 7 size(s), 11 text colour(s), 0 under 14px, 4 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
+1366x650: 1 font(s), 7 size(s), 11 text colour(s), 0 under 14px, 3 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
 1920x880: 1 font(s), 6 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 9% empty (biggest gap 6% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
 2560x1180: 1 font(s), 6 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 10% empty (biggest gap 6% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
 390x844: 1 font(s), 6 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 0% empty (biggest gap 0% ) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\390x844.jpg
 
 WARN text-colours @ 1366x650: 11 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
-WARN near-miss-edges @ 1366x650: 4 left edge(s) nearly line up but miss: 24px vs 32px; 606px vs 614px; 696px vs 700px; 942px vs 946px.
+WARN near-miss-edges @ 1366x650: 3 left edge(s) nearly line up but miss: 24px vs 32px; 696px vs 700px; 954px vs 962px.
   fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
 WARN piled-text @ 1366x650: 1 text block(s) on the first screen run over 40 words (41 words).
   fix: Overview screens show the point in one line; put the rest behind Read (DESIGN-TASTE, "Text that breathes").
 WARN text-colours @ 1920x880: 10 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
-WARN near-miss-edges @ 1920x880: 6 left edge(s) nearly line up but miss: 24px vs 32px; 663px vs 665px; 973px vs 977px; 1042px vs 1048px; 1070px vs 1072px; 1289px vs 1292px.
+WARN near-miss-edges @ 1920x880: 6 left edge(s) nearly line up but miss: 24px vs 32px; 640px vs 647px; 656px vs 663px; 973px vs 977px; 1042px vs 1048px; 1070px vs 1072px.
   fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
 WARN piled-text @ 1920x880: 1 text block(s) on the first screen run over 40 words (41 words).
   fix: Overview screens show the point in one line; put the rest behind Read (DESIGN-TASTE, "Text that breathes").
 WARN text-colours @ 2560x1180: 10 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
-WARN near-miss-edges @ 2560x1180: 6 left edge(s) nearly line up but miss: 24px vs 32px; 976px vs 983px; 1293px vs 1297px; 1362px vs 1368px; 1390px vs 1392px; 1609px vs 1612px.
+WARN near-miss-edges @ 2560x1180: 6 left edge(s) nearly line up but miss: 24px vs 32px; 1293px vs 1297px; 1362px vs 1368px; 1390px vs 1392px; 1609px vs 1612px; 1778px vs 1782px.
   fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
 WARN piled-text @ 2560x1180: 1 text block(s) on the first screen run over 40 words (41 words).
   fix: Overview screens show the point in one line; put the rest behind Read (DESIGN-TASTE, "Text that breathes").
