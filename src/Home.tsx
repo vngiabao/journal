@@ -26,6 +26,7 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
  // second paper slip beside the door. Daytime only; tasks stay read-only here and open on Today.
  const chosen=todaysTasks(state,now).find(t=>t.frog),dayFrog=chosen??(frog&&!frog.done?frog:undefined),next=afterFrog(state,now).filter(t=>t.id!==dayFrog?.id&&!t.auto).slice(0,3);
  const showDay=!night&&!closed&&(!!dayFrog||next.length>0);
+ const todayIdx=(new Date(now+'T12:00:00').getDay()+6)%7;
  // The one way in, from where the day stands.
  const action=night&&!closed&&ritual!=='evening'?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
   :closed?{label:'See my day',line:`${dayLine(j)}. Today is closed. See you in the morning.`}
@@ -56,7 +57,6 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const swing=(e:Event)=>{const c=(e.target as Element).closest('.hr-crane');if(c&&!gsap.isTweening(c))gsap.fromTo(c,{rotation:0},{keyframes:{rotation:[9,-6,3,-1,0]},duration:1.1,ease:'none',transformOrigin:'50% 0%'});};
   r.addEventListener('pointerover',swing);return()=>r.removeEventListener('pointerover',swing);},[]);
- const todayIdx=(new Date(now+'T12:00:00').getDay()+6)%7;
  return <div ref={root} className={`home-page ${night?'is-night':''}`} data-own-motion>
   <div className="home-rail" role="img" aria-label={`${j.weekCount} of 7 days shown up this week${j.today?', today included':', today not yet'}.`}>
    {j.week.map((kept,i)=><span key={i} className={`hr-hook ${kept?'hr-crane':''} ${i===todayIdx?'is-today':''} ${i>todayIdx?'is-ahead':''}`} data-n={i%3}><i>{'MTWTFSS'[i]}</i></span>)}
@@ -77,6 +77,9 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
    {showDay&&<section className="home-day" aria-label="Today's frog and next three">
     {dayFrog&&<><p className="hd-label">{chosen?.done?'Frog done':chosen?'Today’s frog':'Suggested frog'}</p><p className="hd-frog">{dayFrog.text}</p></>}
     {next.length>0&&<><p className="hd-label">Then</p><ol className="hd-next">{next.map(t=><li key={t.id}>{t.text}</li>)}</ol></>}
+    {/* Wide screens: the week as seven dots, so the strip reads as the whole day at a glance (Brain's pick, Dec 18). */}
+    <p className="hd-label hd-week-label">This week</p>
+    <ol className="hd-week" aria-label={`${j.weekCount} of 7 days shown up this week`}>{j.week.map((kept,i)=><li key={i} className={`${kept?'is-kept':''} ${i===todayIdx?'is-today':''}`}><span aria-hidden="true">{'MTWTFSS'[i]}</span></li>)}</ol>
    </section>}
   </div>
   <div className="home-sayo" aria-hidden="true"><img ref={img} src={walking?FRAMES[0][0]:rest} alt=""/></div>

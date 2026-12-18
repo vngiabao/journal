@@ -64,3 +64,19 @@
 }
 /* Very large screens: the door (greeting, notes, the day) grows with the wall, so it reads in proportion. */
 @media (min-width:2200px) and (min-height:1100px){.home-door{zoom:1.25}}
+/* Brain's pick, Dec 18: from 1900px wide the day strip becomes a second column beside the greeting, from its top to
+   the note's foot, so the middle of the wall carries the day (frog, next three, the week). The week dots only show
+   here; below 1900 the slip stays beside the note and the rail alone shows the week. */
+.hd-week-label,.hd-week{display:none}
+@media (min-width:1900px) and (min-height:820px){
+ .home-door{grid-template-columns:max-content minmax(440px,600px);grid-template-areas:'front day' 'note day';column-gap:var(--s-9)}
+ .home-day{align-self:start;margin-top:var(--s-7);padding-block:var(--s-2)}
+ .hd-frog{font-size:26px;margin-bottom:var(--s-5)}
+ .hd-next{font-size:var(--fs-body)}
+ .hd-next li+li{margin-top:var(--s-2)}
+ .hd-week-label{display:block;margin-top:var(--s-6)}
+ .hd-week{display:flex;gap:var(--s-3);margin:0;padding:0;list-style:none}
+ .hd-week li{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink-line);display:grid;place-items:center;font:700 var(--fs-label)/1 var(--sans);color:var(--ink-soft)}
+ .hd-week li.is-kept{background:var(--blue);border-color:var(--blue);color:var(--cover-text)}
+ .hd-week li.is-today{box-shadow:0 0 0 3px var(--gold)}
+}
