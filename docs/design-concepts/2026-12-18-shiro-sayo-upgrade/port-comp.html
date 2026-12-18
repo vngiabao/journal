@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reboot: best of both, home and Today (comp)</title>
+<!-- Light-gate comp, Dec 18. Best of both (Bao: "I want the best of both world and renovate from there"): the OG Reboot's
+     structure and shell, dressed in the Figma Make contest's art (public/art/kit, kit2). Sayo: byte copies of
+     Shiro/assets/sayo/current. Made-up sample words only. Views: ?v=home | ?v=today. Time: ?t=morning | ?t=night.
+     ?still skips the arrival. -->
+<style>
+@font-face{font-family:'Zen Maru Gothic';font-weight:400;src:url('/node_modules/@fontsource/zen-maru-gothic/files/zen-maru-gothic-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Zen Maru Gothic';font-weight:700;src:url('/node_modules/@fontsource/zen-maru-gothic/files/zen-maru-gothic-latin-700-normal.woff2') format('woff2');font-display:swap}
+:root{--paper:#f4f7fa;--sheet:#fbfaf7;--ink:#181830;--ink-soft:#3a4560;--navy:#183048;--deeper:#14283c;--sea:#1878a8;--sea-text:#306090;--sky:#d8eef5;--line:#d6e2ea;--cover:#f7f5f1;--cover-muted:#c3d2e6;--field:#fdfdfb;--placeholder:#5d6780;--rule-night:#ffffff26;--night-dim:#14283c33;--sea-hover:#126890;
+ --font:'Zen Maru Gothic',sans-serif;--fs-label:14px;--fs-meta:16px;--fs-ui:18px;--fs-body:20px;--fs-title:26px;--fs-display:44px;
+ --ease:cubic-bezier(.23,1,.32,1);--edge:clamp(40px,5vw,96px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;min-height:100%;overflow-x:clip}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+button{font-family:var(--font);cursor:pointer}
+/* ---------- Shell: the OG sidebar, kept whole (K3): navy + paper grain, zigzag mark, caption, icons, status lines ---------- */
+nav{background:url('/art/kit/ground-paper.webp') 0 0/256px 256px repeat,var(--deeper);background-blend-mode:multiply;color:var(--cover);padding:28px 18px 22px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;margin:0 14px;color:var(--cover);font:400 20px/1.1 var(--font)}
+.brand b{font-weight:700;font-size:var(--fs-title)}.brand svg{width:30px;flex:none}
+.caption{font-size:var(--fs-meta);line-height:1.4;color:var(--cover-muted);margin:10px 14px 16px}
+nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;color:var(--cover);text-decoration:none;font-size:var(--fs-meta);border:0 solid transparent}
+nav a svg{width:20px;height:20px;color:var(--sky);flex:none}
+nav a.on{border-width:0 12px;border-image:url('/art/kit/tab-1.webp') 0 46 fill / 0 12px stretch;color:var(--navy);font-weight:700;padding:0 2px}
+nav a.on svg{color:var(--navy)}
+nav .settings{margin-top:10px;border-top:1px solid var(--rule-night);padding-top:10px}
+.bottom{margin:auto 14px 0;padding-top:16px;display:grid;gap:4px;font-size:var(--fs-meta);line-height:1.4}
+.bottom p{margin:0 0 6px}.bottom em{font-style:normal;color:var(--cover-muted)}
+.bottom .st{color:var(--cover-muted);font-size:var(--fs-label)}
+.bottom button{background:none;border:0;color:var(--sky);font-size:var(--fs-meta);text-align:left;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+main{position:relative;min-height:100vh;overflow:hidden;background:url('/art/kit/home-ground.webp') center top/cover no-repeat var(--paper)}
+body.night{--sea:#0f5578;--sea-text:#1c3f66;--ink-soft:#2c3650}
+body.night main{background:linear-gradient(var(--night-dim),var(--night-dim)),url('/art/kit/ground-paper.webp') 0 0/256px 256px repeat,#dfe5ec}
+/* ---------- Controls: one primary (navy octagon, filled) and one secondary (the contest's paper octagon) ---------- */
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 40px;border:0;background:var(--navy);color:var(--cover);font:700 var(--fs-ui)/1 var(--font);
+ clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);transition:transform 160ms var(--ease),background-color 160ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.primary:hover{background:var(--sea-hover)}}.primary:active{transform:scale(.97)}
+.primary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--sky),inset 0 0 0 5px var(--navy)}
+.text-btn:focus-visible,nav a:focus-visible,.bottom button:focus-visible,.answer input:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.text-btn{background:none;border:0;font:700 var(--fs-meta)/1 var(--font);color:var(--sea-text);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
+.date{font-size:var(--fs-meta);color:var(--ink-soft);margin:0 0 6px}
+h1{font:400 var(--fs-display)/1.12 var(--font);letter-spacing:-.02em;margin:0 0 10px}
+.vital{color:var(--sea);font-weight:700}
+/* ---------- The week as the contest's crane rail: a crane per day shown up, half-folded paper for today ---------- */
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;padding-top:8px;background:url('/art/kit/rail.webp') center 2px/100% 12px no-repeat}
+.rail span{width:var(--crane,64px);height:calc(var(--crane,64px)*1.3)}
+.rail .kept{background:url('/art/kit/crane-hang-3.webp') center top/contain no-repeat}
+.rail .kept:nth-child(3n+2){background-image:url('/art/kit/crane-hang-1.webp')}
+.rail .kept:nth-child(3n){background-image:url('/art/kit/crane-hang-2.webp')}
+.rail .today{background:url('/art/kit/hook-empty.webp') center top/auto 40% no-repeat,url('/art/kit2/half.webp') center 42%/54% auto no-repeat}
+/* ---------- SHIRO's note: a paper slip; Sayo delivers it (her line is its first line) ---------- */
+.slip{position:relative;border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
+.slip>div{margin:0 -16px}
+.slip .from{font-size:var(--fs-label);font-weight:700;color:var(--sea-text);margin:0 0 4px}
+.slip .say{font-size:var(--fs-body);line-height:1.4;margin:0 0 10px}
+.slip .cal{font-size:var(--fs-meta);color:var(--ink);margin:0}.slip .cal b{color:var(--ink)}
+/* ---------- Home: the front door ---------- */
+.home{--crane:clamp(64px,5vw,120px);--sayo-h:min(70vh,760px);--sayo-w:calc(var(--sayo-h)*.62)}
+.home .rail{position:absolute;left:var(--edge);right:var(--edge);top:clamp(24px,5vh,64px)}
+.home .door{position:absolute;left:var(--edge);right:calc(var(--edge) + var(--sayo-w));bottom:clamp(48px,9vh,120px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px;justify-items:start}
+.home .door .slip{width:min(100%,460px)}
+.home .line{font-size:var(--fs-body);margin:0 0 24px}
+.home .sayo{position:absolute;right:calc(var(--edge)*.4);bottom:0;height:var(--sayo-h);pointer-events:none}
+.home .sayo img{height:100%;display:block}
+.go-row{display:flex;align-items:flex-end;gap:20px}.go-row img{width:76px;pointer-events:none}
+@media (min-width:1700px){.home{--fs-display:56px;--crane:clamp(96px,6.5vw,160px)}.home .door{bottom:auto;top:30%}}
+@media (min-width:2200px){.home{--fs-display:64px}}
+/* ---------- Today: the OG order (who you're becoming + Bond's trail, the ritual, today's list), dressed ---------- */
+.today{padding:clamp(24px,3.5vh,44px) var(--edge) 40px;display:grid;gap:22px;align-content:start;--crane:44px}
+.today header{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1.1fr);gap:32px;align-items:end}
+.becoming{font-size:var(--fs-body);color:var(--ink-soft);margin:0;display:flex;gap:14px;align-items:center}
+.trail{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:center}
+.trail .bond{width:64px;grid-row:span 2}
+.trail .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--fs-body)}
+/* The ritual sits on the contest's paper (the slip art), three columns so frog Sayo has her own place. */
+.ritual{display:grid;grid-template-columns:minmax(0,1fr) 160px minmax(0,1.15fr);gap:0 28px;align-items:center;border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
+.ritual>*{margin:0 -8px}
+.kicker{font-size:var(--fs-label);font-weight:700;color:var(--sea-text);margin:0 0 8px}
+.ask h2{font:700 var(--fs-title)/1.25 var(--font);margin:0 0 8px}
+.ask p{font-size:var(--fs-body);line-height:1.5;color:var(--ink-soft);margin:0}
+.frog-col{display:grid;justify-items:center;gap:4px}.frog-sayo{width:150px;margin:-8px 0}
+.dots{display:inline-flex;gap:5px;margin-right:8px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{width:22px;border-radius:5px;background:var(--navy)}
+.answer label{display:block;font-size:var(--fs-meta);font-weight:700;margin-bottom:8px}
+.answer input{width:100%;font:400 var(--fs-body) var(--font);padding:13px 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+.answer input::placeholder{color:var(--placeholder)}
+.hint{font-size:var(--fs-meta);color:var(--ink-soft);margin:8px 0 16px}
+.acts{display:flex;gap:24px;align-items:center}
+.lower{display:grid;grid-template-columns:repeat(2,minmax(0,880px));gap:24px 40px;align-items:start}
+.list h2{font:700 var(--fs-body)/1.2 var(--font);margin:0 0 10px;padding-left:4px}
+.plank{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 8px 6px 4px;font-size:var(--fs-body);border-style:solid;border-width:0 22px 0 14px;border-image:url('plank-clear.webp') 0 58 0 32 fill / 0 22px 0 14px stretch;margin-bottom:8px}
+.plank .ring{width:44px;height:44px;flex:none;border:0;padding:0;background:url('/art/kit2/icon-empty.webp') center/36px no-repeat}.plank.frog-row .ring{background-image:url('/art/kit/ring-frog.webp');background-size:42px}
+.plank .ring:focus-visible{outline:3px solid var(--sea);outline-offset:2px;border-radius:50%}
+.plank.shiro{justify-content:space-between;padding-left:14px}.plank.shiro span{flex:1}.plank.shiro{gap:20px}.text-btn.quiet{color:var(--ink-soft)}
+@media (max-width:1500px){.today header{grid-template-columns:minmax(0,1fr) 440px}}
+@media (max-width:1250px){.today header,.lower{grid-template-columns:minmax(0,1fr)}.ritual{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.frog-col{display:none}}
+@media (prefers-reduced-motion:reduce){.primary{transition:background-color 160ms linear}.primary:active{transform:none}}
+/* Phone: not designed in this comp (desktop gate). Fallback only: the shell steps aside so the page reads. */
+@media (max-width:900px){body{grid-template-columns:minmax(0,1fr)}nav{display:none}.home .door{position:static;padding:180px 24px 24px;grid-template-columns:minmax(0,1fr)}.home .sayo{display:none}.today header,.ritual,.lower{grid-template-columns:minmax(0,1fr)}.frog-col{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+ <div class="brand"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M2 27 L8 16 L13 20 L18 8 L23 12 L30 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M23.5 2 H30 V8.5" fill="none" stroke="var(--sea)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Project<br><b>Reboot</b></span></div>
+ <p class="caption">Make room for who you're becoming.</p>
+ <a href="?v=home" id="n-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Home</a>
+ <a href="?v=today" id="n-today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Today</a>
+ <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Journal</a>
+ <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 20 7-12 5 8 3-4 5 8z"/></svg>Horizon</a>
+ <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Progress</a>
+ <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Board</a>
+ <a class="settings" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Settings</a>
+ <div class="bottom"><p>Progress isn't linear.<br><em>Keep showing up.</em></p>
+  <span class="st">Saved and private on this device</span><button type="button">Show me around</button></div>
+</nav>
+<main id="main"></main>
+
+<template id="t-home">
+ <div class="home">
+  <div class="rail" role="img" aria-label="6 cranes hung this week. Today's crane is half folded. Day 7 of showing up."><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="today"></span></div>
+  <div class="door">
+   <section class="front">
+    <p class="date" data-date></p>
+    <h1><span data-greet></span>, Bao.</h1>
+    <p class="line" data-line></p>
+    <div class="go-row"><button class="primary" data-go></button><img src="/art/dog/bond-sit.webp" alt=""></div>
+   </section>
+   <aside class="slip" aria-label="Sayo brought a note from SHIRO"><div>
+    <p class="from">From SHIRO</p>
+    <p class="say" data-slip>Here's today. Hardest one first. Your application is due Sunday.</p>
+    <p class="cal" data-cal><b>2:00 pm</b> Office hours</p>
+   </div></aside>
+  </div>
+  <div class="sayo" aria-hidden="true"><img id="sayo-img" src="sayo/v5-hello.webp" alt=""></div>
+ </div>
+</template>
+
+<template id="t-today">
+ <div class="today">
+  <header>
+   <div><p class="date" data-date></p><h1><span data-greet></span>, Bao.</h1>
+    <p class="becoming">Who are you becoming? <button class="text-btn">Write your line</button></p></div>
+   <section class="trail" aria-label="Bond's trail">
+    <img class="bond" src="/art/dog/bond-sit.webp" alt="">
+    <div class="top"><span><span class="vital">Day 7</span> of showing up</span><button class="text-btn">See the trail</button></div>
+    <div class="rail" role="img" aria-label="6 cranes hung this week. Today's crane is half folded."><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="kept"></span><span class="today"></span></div>
+   </section>
+  </header>
+  <section class="ritual">
+   <div class="ask"><p class="kicker"><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span data-step>Morning · step 1 of 3</span></p><h2 data-ask>What's your frog today?</h2>
+    <p data-askp>Eat That Frog: the one task you'd most like to put off. You do it first.</p></div>
+   <div class="frog-col"><img class="frog-sayo" src="/art/frog/frog-sit.webp" alt=""></div>
+   <div class="answer"><label for="frog" data-label>Write it down</label>
+    <input id="frog" placeholder="The task you'd most like to put off">
+    <p class="hint" data-hint>Your frog goes to the top of today's list.</p>
+    <div class="acts"><button class="primary" data-act>Write it first</button><button class="text-btn">Skip this step</button></div></div>
+  </section>
+  <div class="lower">
+   <section class="list"><h2>Today's list</h2>
+    <div class="plank frog-row" data-frogrow hidden><button class="ring" role="checkbox" aria-checked="false" aria-label="Kept: the frog"></button><span><b>Eat the frog:</b> Finish the cover letter draft</span></div>
+    <div class="plank"><button class="ring" role="checkbox" aria-checked="false" aria-label="Kept: Gym, upper body"></button>Gym, upper body</div>
+    <div class="plank"><button class="ring" role="checkbox" aria-checked="false" aria-label="Kept: Read 20 pages"></button>Read 20 pages</div>
+   </section>
+   <section class="list suggests" data-suggests><h2>SHIRO suggests</h2>
+    <div class="plank shiro"><span>Book the dentist</span><button class="text-btn" aria-label="Add to today: Book the dentist">Add to today</button><button class="text-btn quiet" aria-label="Not today: Book the dentist">Not today</button></div>
+    <div class="plank shiro"><span>Reply to the recruiter</span><button class="text-btn" aria-label="Add to today: Reply to the recruiter">Add to today</button><button class="text-btn quiet" aria-label="Not today: Reply to the recruiter">Not today</button></div>
+   </section>
+  </div>
+ </div>
+</template>
+
+<script type="module">
+import gsap from '/node_modules/gsap/index.js';
+const q=new URLSearchParams(location.search), v=q.get('v')||'home';
+const hr=new Date().getHours(), night=q.get('t')==='night'||(!q.get('t')&&(hr>=21||hr<5));
+document.getElementById('n-'+v).classList.add('on');document.getElementById('n-'+v).setAttribute('aria-current','page');
+document.getElementById('main').append(document.getElementById('t-'+v).content.cloneNode(true));
+// The OG's time-aware greeting, on both pages, with the name on both.
+const greet=night?'Still up':q.get('t')==='morning'||hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+document.querySelectorAll('[data-greet]').forEach(e=>e.textContent=greet);
+document.querySelectorAll('[data-date]').forEach(e=>e.textContent='Friday, December 18');
+if(night){document.body.classList.add('night');const set=(k,t)=>document.querySelectorAll(k).forEach(e=>e.textContent=t);
+ set('[data-step]','Evening · step 1 of 3');set('[data-ask]','Which promises did you keep?');set('[data-askp]','Tick them on today\'s list below. Anything left can move to tomorrow.');
+ set('[data-label]','Done ticking?');set('[data-hint]','Next: one line about today, then tomorrow\'s frog.');set('[data-act]','Next step');
+ document.querySelector('.answer input')?.remove();document.querySelector('[data-label]')?.remove();
+ const lw=document.querySelector('.lower');if(lw)lw.style.gridTemplateColumns='minmax(0,880px)';const hs=document.getElementById('sayo-img');if(hs)hs.src='sayo/s-wind-down.webp';
+ set('[data-slip]','Rest now. The application is due Sunday.');document.querySelector('[data-frogrow]')?.removeAttribute('hidden');
+ const fs=document.querySelector('.frog-sayo');if(fs)fs.src='sayo/s-wind-down.webp';document.querySelectorAll('[data-cal],[data-suggests]').forEach(e=>e.remove());
+}
+document.querySelectorAll('.ring').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.style.backgroundImage=on?"url('/art/kit2/icon-crane.webp')":'';}));
+const act=document.querySelector('[data-act]'),fin=document.getElementById('frog'),row=document.querySelector('[data-frogrow]');
+if(act&&fin&&row)act.addEventListener('click',()=>{const t=fin.value.trim()||'Finish the cover letter draft';row.querySelector('span').innerHTML='<b>Eat the frog:</b> '+t.replace(/</g,'&lt;');row.hidden=false;});
+document.querySelectorAll('.plank.shiro').forEach(r=>{const [add,no]=r.querySelectorAll('button');const name=r.querySelector('span').textContent;
+ const undoable=(msg)=>{const keep=r.innerHTML;r.innerHTML='<span>'+msg+'</span><button class="text-btn">Undo</button>';r.querySelector('button').onclick=()=>{r.innerHTML=keep;location.reload();};};
+ add.onclick=()=>undoable(name+' is on today.');no.onclick=()=>undoable('Not today: '+name+'. SHIRO won\'t ask again.');});
+const line=document.querySelector('[data-line]'),go=document.querySelector('[data-go]');
+if(line){line.innerHTML=night?'<span class="vital">Day 7</span> is almost kept. Close the day in two minutes.':'<span class="vital">Day 7</span> of showing up. Pick today\'s frog.';go.textContent=night?'Close the day':'Pick today\'s frog';}
+// Arrival (emil, Dec 18): Sayo's Delivery walk-in once per session, then her note; text rises 8px over 300ms, 50ms apart.
+// Any tap or key jumps to the end. Reduced motion: opacity only, no walk.
+const img=document.getElementById('sayo-img');
+if(img&&!q.has('still')&&sessionStorage.getItem('reboot-home-moment')!=='seen'){
+ const mm=gsap.matchMedia();
+ mm.add({motion:'(prefers-reduced-motion: no-preference)',reduce:'(prefers-reduced-motion: reduce)'},ctx=>{
+  const {motion}=ctx.conditions;let skip;const tl=gsap.timeline({paused:true,onComplete:()=>{sessionStorage.setItem('reboot-home-moment','seen');off();}});
+  const off=()=>{removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);};
+  if(motion){
+   const frames=[1,2,3,4,5,6].map(n=>['sayo/in-'+n+'.webp',.09]).concat([1,2,3].map(n=>['sayo/set-'+n+'.webp',.12]));
+   let timer;Promise.race([Promise.all(frames.map(([src])=>{const i=new Image();i.src=src;return i.decode().catch(()=>{});})),new Promise(r=>{timer=setTimeout(r,700);})]).then(()=>{clearTimeout(timer);tl.play(0);});
+   off.timer=()=>clearTimeout(timer);
+   frames.forEach(([src,d])=>tl.call(()=>{img.src=src;}).to({},{duration:d}));
+   tl.call(()=>{img.src='sayo/v5-hello.webp';});
+   tl.from('.front>*',{y:8,autoAlpha:0,duration:.3,ease:'power3.out',stagger:.05},0);
+   tl.from('.door .slip',{autoAlpha:0,duration:.2,ease:'power2.out'});
+  }else{tl.from('.front>*, .door .slip',{autoAlpha:0,duration:.2,ease:'none'});tl.play();}
+  skip=()=>{tl.progress(1);off();};
+  addEventListener('pointerdown',skip);addEventListener('keydown',skip);
+  return ()=>{off();off.timer?.();tl.kill();};
+ });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+1366x650: 1 font(s), 6 size(s), 6 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 5% empty (biggest gap 4% bottom-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\screen-check\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 6 size(s), 6 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 38% empty (biggest gap 21% bottom-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\screen-check\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 6 size(s), 6 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 50% empty (biggest gap 31% bottom-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\screen-check\.bao-check\2560x1180.jpg
+390x844: 1 font(s), 5 size(s), 5 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 26% empty (biggest gap 8% top-left) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\screen-check\.bao-check\390x844.jpg
+
+WARN near-miss-edges @ 1366x650: 1 left edge(s) nearly line up but miss: 316px vs 320px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN near-miss-edges @ 1920x880: 2 left edge(s) nearly line up but miss: 344px vs 348px; 1142px vs 1146px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+FAIL dead-space @ 1920x880: The first screen has an empty block of 21% of the screen (bottom-middle); 38% of it is empty in all.
+  fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
+WARN near-miss-edges @ 2560x1180: 1 left edge(s) nearly line up but miss: 344px vs 348px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+FAIL dead-space @ 2560x1180: The first screen has an empty block of 31% of the screen (bottom-right); 50% of it is empty in all.
+  fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
+WARN near-miss-edges @ 390x844: 2 left edge(s) nearly line up but miss: 40px vs 44px; 116px vs 120px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+
+RESULT: 2 FAIL, 4 WARN. Not done. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\screen-check\.bao-check at full size: the numbers are the floor, not the grade.
