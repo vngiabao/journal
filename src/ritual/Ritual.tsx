@@ -63,7 +63,7 @@ export function RitualCard({kind,state,mutate,now,go,onDone,hour,escape}:{kind:R
  return <section ref={card} className={`ritual-card ritual-${kind} step-${step} ${closing?'is-closing':''}`} aria-busy={closing} aria-labelledby="ritual-q">
   {/* The question side fills its column; its content stays in view while a long step scrolls past. */}
   <div className="rs-side"><div className="rs-side-in">
-   <p className="rs-count"><span>{kind==='morning'?'Morning':'Evening'}</span><span aria-hidden="true" className="rs-dots">{steps.map((s,n)=><i key={s} className={n<i?'past':n===i?'now':''}/>)}</span><span>{i+1} of {steps.length}</span></p>
+   <p className="rs-count"><span>{kind==='morning'?'Morning':'Evening'}</span><span aria-hidden="true" className="rs-dots">{steps.map((s,n)=><i key={s} className={n<i?'past':n===i?'now':''}/>)}</span><span>{i+1} of {steps.length}</span>{escape&&<button type="button" className="text-button rs-escape-top" onClick={escape.onClick}>Show my list</button>}</p>
    <h2 id="ritual-q" tabIndex={-1} className="rs-question rs-in">{q.ask}</h2>
    {q.help&&<p className="rs-help rs-in">{q.help}</p>}
    <img className="rs-art rs-in" src={ART[step]} alt="" key={step}/>

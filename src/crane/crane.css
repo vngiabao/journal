@@ -449,9 +449,29 @@ h3 { font-size: 21px !important; }
    - Home is the whole window, so the night veil covers it edge to edge. */
 #main .ritual-card .rs-foot{background:var(--sheet) !important;box-shadow:0 -1px 0 var(--line) !important}
 .has-ritual .sayo-corner{display:none !important}
-@media (max-width:1500px){.bingo-card .classic-board{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
-@media (max-width:650px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
-.bingo-card .classic-board{max-width:1500px}
+/* Board: six across keeps the 6x6 card (a tag's "1.3" is row 1, square 3) whenever a tag gets 190px or more;
+   narrower, each row folds into two lines of three, so the numbers still read in order; two across on the phone.
+   Tags stay square on desktop so every title has its room; the card's frame follows the board (no empty frame). */
+.bingo-card{container-type:inline-size}
+.bingo-card .goal-tile{aspect-ratio:1 !important}
+@container (max-width:1240px){.bingo-card .classic-board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:4/3 !important}}
+@media (max-width:650px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:auto !important}
+ .bingo-card .cell-name{display:-webkit-box !important;-webkit-line-clamp:3;font:500 var(--fs-label)/1.2 var(--sans);color:var(--ink)}.bingo-card .cell-short{display:none !important}}
 .shiro-suggests{max-width:1100px}
+.rs-escape-top{display:none}
+@media (max-width:650px){#main .rs-foot .rs-escape{display:none}.rs-count .rs-escape-top{display:inline-flex;margin-left:auto;font-size:var(--fs-small,16px)}}
 main:has(> .home-page){max-width:none !important;margin:0 !important}
 .home-page{min-height:100vh}
+/* Home is one window: the page footer (privacy, version) stays on the other pages, so nothing sits under the wall. */
+main:has(> .home-page) > .page-footer{display:none}
+@media (max-width:720px){main:has(> .home-page){padding:0 !important}.home-page{min-height:calc(100vh - var(--tabbar-h,72px))}}
+/* The step's art never pushes the choices under the pinned action row: smaller on the phone and on short windows. */
+@media (max-width:650px){#main .ritual-card img.rs-art{height:64px !important;width:auto !important}}
+@media (min-width:1000px) and (max-height:760px){#main .ritual-card img.rs-art{height:120px !important}}
+/* Phone: the step's help line steps back (screen readers keep it) and Sayo sits beside the question, so the field
+   and the button share the first screen above the pinned row. */
+@media (max-width:650px){#main .ritual-card .rs-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #main .rs-side-in{position:relative}#main .ritual-card img.rs-art{position:absolute;right:0;top:44px}#main .rs-question{padding-right:72px}}
+/* Short phones: while the two-minute card is open, Bond's strip waits (he is back the moment the card closes), so
+   the step's field and button fit above the tab bar. */
+@media (max-width:650px) and (max-height:760px){.has-ritual .bond-strip-wrap{display:none}}

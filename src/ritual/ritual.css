@@ -337,9 +337,6 @@
  #main .rs-back{order:1;flex:none;width:44px;margin:0;padding:0}
  #main .rs-back-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #main .rs-skip{order:3;flex:none;white-space:nowrap}
- /* The way out of the whole ritual takes its own row under the actions, so the main button keeps its width. */
- #main .rs-foot:has(.rs-escape){flex-wrap:wrap}
- #main .rs-escape{order:4;flex-basis:100%;margin-left:0;text-align:left}
  #main .rs-skip-more{display:none}
  #main .rs-left-row{gap:0 var(--s-4);padding:var(--s-3) 0 var(--s-1)}
  #main .rs-left-text{flex-basis:100%;font-size:21px}
