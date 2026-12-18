@@ -25,3 +25,8 @@ Bao said: "Approve/ask brain" (relayed by the Brain chat), approving Claude's pi
 2. Today's flat list cards: dressed as planks like SHIRO's rows (supersedes the Dec 1 review's "plain rows" rule).
 3. Today's type sizes: cut to seven.
 4. Board at 1366: keep 3 across, so the numbers read in order.
+
+### Dec 18, 2026: Home on big screens, option B
+Bao said: "B + polish pass" (relayed by the Brain chat). From 1900 px wide the day strip (frog, then the next three)
+is a second column beside the greeting. Option A is archived in docs/design-concepts/2026-12-18-shiro-sayo-upgrade/home-fill/archive/.
+
