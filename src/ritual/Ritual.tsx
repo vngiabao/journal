@@ -23,7 +23,7 @@ type Step='frog'|'three'|'go'|'ticks'|'mood'|'tomorrow'|'week';
 type StepProps={state:State;mutate:Mutate;now:string};
 const ART:Record<Step,string>={frog:'/art/frog/frog-sit.webp',three:'/art/sayo/sayo-thinking.webp',go:'/art/sayo/sayo-ready.webp',ticks:'/art/sayo/sayo-logged.webp',mood:'/art/sayo/sayo-waiting.webp',tomorrow:'/art/sayo/sayo-sleepy.webp',week:'/art/dog/bond-flag.webp'};
 
-export function RitualCard({kind,state,mutate,now,go,onDone,hour}:{kind:RitualKind;state:State;mutate:Mutate;now:string;go:(p:string)=>void;onDone:()=>void;hour:number}){
+export function RitualCard({kind,state,mutate,now,go,onDone,hour,escape}:{kind:RitualKind;state:State;mutate:Mutate;now:string;go:(p:string)=>void;onDone:()=>void;hour:number;escape?:{label:string;onClick:()=>void}}){
  // The steps are fixed when the card opens, so finishing the week step mid-flow doesn't reshuffle them.
  const [steps]=useState<Step[]>(()=>{const week=hasWeekStep(state,now,hour);return kind==='morning'?(week?['frog','three','week','go']:['frog','three','go']):(week?['ticks','mood','tomorrow','week']:['ticks','mood','tomorrow']);});
  const [i,setI]=useState(0),step=steps[i],last=i===steps.length-1,card=useRef<HTMLElement>(null);
@@ -83,6 +83,8 @@ export function RitualCard({kind,state,mutate,now,go,onDone,hour}:{kind:RitualKi
     <button type="button" className="button rs-primary" aria-disabled={closing||!!blocked} onClick={e=>next(e,true)}>{blocked??(step==='week'&&!weekFilled&&!last?'Skip this week':PRIMARY[step](last,kind,state,now))}{!last&&!blocked&&<ArrowRight size={18}/>}</button>
     {!(last&&step==='go')&&!(step==='week'&&!weekFilled&&!last)&&<button type="button" className="text-button rs-skip" onClick={e=>next(e,false)}>{last?<span>Skip<span className="rs-skip-more"> and close</span></span>:'Skip'}</button>}
     {i>0&&<button type="button" className="text-button rs-back" onClick={()=>{if(closing)return;commit.current=null;setBlocked(null);setI(i-1);}}><ArrowLeft size={16}/><span className="rs-back-label">Back</span></button>}
+    {/* The way out of the whole ritual sits in the card's own action row, after the next step (review, Dec 18). */}
+    {escape&&<button type="button" className="text-button rs-escape" onClick={escape.onClick}>{escape.label}</button>}
    </div>
   </div>
  </section>;

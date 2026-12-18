@@ -60,9 +60,8 @@ export function Today({state,mutate,now,go}:{state:State;mutate:Mutate;now:strin
    <SayoCorner state={state} now={now}/>
   </header>
   <BondJourney state={state} mutate={mutate} now={now} size={showCard||short?'line':'strip'}/>
-  {showCard&&ritual&&<RitualCard key={`${ritual}-${now}`} kind={ritual} state={state} mutate={mutate} now={now} go={go} hour={hour} onDone={done}/>}
-  {showCard?<><p className="ritual-escape"><button type="button" className="text-button" onClick={()=>skip(true)}>{ritual==='morning'?'Skip the plan and show my list':'Skip the check-in and show my list'}</button></p>
-  {ritual==='morning'&&<ShiroSuggests state={state} mutate={mutate} now={now}/>}</>
+  {showCard&&ritual&&<RitualCard key={`${ritual}-${now}`} kind={ritual} state={state} mutate={mutate} now={now} go={go} hour={hour} onDone={done} escape={{label:ritual==='morning'?'Skip the plan, show my list':'Skip the check-in, show my list',onClick:()=>skip(true)}}/>}
+  {showCard?<>{ritual==='morning'&&<ShiroSuggests state={state} mutate={mutate} now={now}/>}</>
   :<div ref={doing} className="today-doing">
    <div ref={doCol} className="today-do">
     <TodayList state={state} mutate={mutate} now={now} closed={closed} training={gym}/>
