@@ -157,6 +157,9 @@ components:
   tabs, rings and the rail are built in CSS/SVG from the palette. Pictures are only for real illustration (Sayo,
   the cranes as art, Bond, the scenes). The rebuild plan is in
   `docs/design-concepts/2026-12-18-code-chrome-rebuild/PLAN.md`.
+- **Bao said:** "for the ones with text or interactive on it, it supposed to be done with code". The line: any
+  element with text, or that can be clicked, tapped or focused, is code. Pure art with no text and no interaction
+  (Sayo, Bond, scenes, decorative cranes) stays as pictures and may sit behind code-built elements as backdrop.
 - **Bao said:** "I like first one more, but the color of the left bar and main should be a bit closer to the old
   reboot" (Home comps; he picked the morning one). Only the sidebar and main background colours move toward the old
   Reboot. The sidebar stays deep navy (Dec 1: "i like the darker blue better").
