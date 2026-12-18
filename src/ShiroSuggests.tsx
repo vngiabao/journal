@@ -10,13 +10,13 @@ import {useShiro,setShiroStatus,shiroNight,hourNow,type ShiroItem} from './shiro
 const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function ShiroSuggests({state,mutate,now}:{state:State;mutate:Mutate;now:string}){
  const [items]=useShiro(now),[done,setDone]=useState<Record<number,{status:'accepted'|'dismissed';todo?:string}>>({});
+ const [offline,setOffline]=useState(false);
  if(shiroNight(hourNow()))return null;
  const onList=new Set((state.todos??[]).filter(t=>t.date===now&&!t.dismissed).map(t=>norm(t.text)));
  const rows=items.filter(i=>i.kind==='todo'&&(done[i.id]||!onList.has(norm(i.text))));
  if(!rows.length)return null;
  // If SHIRO can't be reached the tap still counts in Reboot (the task stays on the list); only "won't ask again"
  // may not have reached SHIRO, so the row says so plainly instead of failing silently.
- const [offline,setOffline]=useState(false);
  const tell=(ok:boolean)=>{if(!ok)setOffline(true);};
  const add=async(i:ShiroItem)=>{let id='';mutate(s=>{id=addTask(s,now,i.text).id;},'shiro suggestion');setDone(d=>({...d,[i.id]:{status:'accepted',todo:id}}));tell(await setShiroStatus(i.id,'accepted'));};
  const no=async(i:ShiroItem)=>{setDone(d=>({...d,[i.id]:{status:'dismissed'}}));tell(await setShiroStatus(i.id,'dismissed'));};
