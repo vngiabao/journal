@@ -23,7 +23,7 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
  const [items]=useShiro(now),brief=night?undefined:items.find(i=>i.kind==='brief'),event=night?undefined:items.find(i=>i.kind==='event'),todos=night?0:items.filter(i=>i.kind==='todo').length;
  const sayoLine=night?'Rest well. I’ll keep today safe until morning.':companionFor(state,now).line;
  // The one way in, from where the day stands.
- const action=night&&!closed?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
+ const action=night&&!closed&&ritual!=='evening'?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
   :closed?{label:'See my day',line:`${dayLine(j)}. Today is closed. See you in the morning.`}
   :ritual==='evening'?{label:'Close my day',line:`${dayLine(j)}. Closing the day takes two minutes.`}
   :ritual==='morning'?{label:'Plan my morning',line:`${dayLine(j)}. ${frog?'Your frog is waiting.':'Pick today’s frog.'}`}
@@ -54,7 +54,7 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
  const todayIdx=(new Date(now+'T12:00:00').getDay()+6)%7;
  return <div ref={root} className={`home-page ${night?'is-night':''}`} data-own-motion>
   <div className="home-rail" role="img" aria-label={`${j.weekCount} of 7 days shown up this week${j.today?', today included':', today not yet'}.`}>
-   {j.week.map((kept,i)=><span key={i} className={`hr-hook ${kept?'hr-crane':''} ${i===todayIdx?'is-today':''} ${i>todayIdx?'is-ahead':''}`} style={{['--n' as string]:i%3}}/>)}
+   {j.week.map((kept,i)=><span key={i} className={`hr-hook ${kept?'hr-crane':''} ${i===todayIdx?'is-today':''} ${i>todayIdx?'is-ahead':''}`} data-n={i%3}><i>{'MTWTFSS'[i]}</i></span>)}
   </div>
   <div className="home-door">
    <section className="home-front">

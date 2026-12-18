@@ -61,6 +61,7 @@ export function Today({state,mutate,now,go}:{state:State;mutate:Mutate;now:strin
   </header>
   <BondJourney state={state} mutate={mutate} now={now} size={showCard||short?'line':'strip'}/>
   {showCard&&ritual&&<RitualCard key={`${ritual}-${now}`} kind={ritual} state={state} mutate={mutate} now={now} go={go} hour={hour} onDone={done}/>}
+  {showCard&&ritual==='morning'&&<ShiroSuggests state={state} mutate={mutate} now={now}/>}
   {showCard?<p className="ritual-escape"><button type="button" className="text-button" onClick={()=>skip(true)}>{ritual==='morning'?'Skip the plan and show my list':'Skip the check-in and show my list'}</button></p>
   :<div ref={doing} className="today-doing">
    <div ref={doCol} className="today-do">

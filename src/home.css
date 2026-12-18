@@ -10,20 +10,26 @@
 .home-page.is-night{background:linear-gradient(#14283c2e,#14283c47),url('/art/kit/ground-paper.webp') 0 0/256px 256px repeat,var(--paper-deep)}
 /* This week: Monday to Sunday on the painted rail. A crane for each day shown up, half-folded paper for today until
    then, an empty hook for the rest. */
-.home-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;padding-top:10px;margin-right:calc(var(--sayo-h) * .2);
+.home-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;padding-top:10px;margin-top:24px;margin-right:calc(var(--sayo-h) * .2);
  background:url('/art/kit/rail.webp') center 2px/100% 12px no-repeat}
 .hr-hook{width:var(--crane);height:calc(var(--crane) * 1.3);background:url('/art/kit/hook-empty.webp') center top/auto 36% no-repeat}
 .hr-hook.is-ahead{opacity:.55}
 .hr-hook.hr-crane{background-image:url('/art/kit/crane-hang-3.webp');background-size:contain;cursor:default}
-.hr-hook.hr-crane[style*='--n:1']{background-image:url('/art/kit/crane-hang-1.webp')}
-.hr-hook.hr-crane[style*='--n:2']{background-image:url('/art/kit/crane-hang-2.webp')}
+.hr-hook.hr-crane[data-n='1']{background-image:url('/art/kit/crane-hang-1.webp')}
+.hr-hook.hr-crane[data-n='2']{background-image:url('/art/kit/crane-hang-2.webp')}
+/* Day letters under each hook, so an empty week still reads as a week. */
+.hr-hook{position:relative}
+.hr-hook i{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:700 var(--fs-label)/1 var(--sans);font-style:normal;color:var(--ink-soft)}
+.hr-hook.is-today i{color:var(--gold)}
 .hr-hook.is-today:not(.hr-crane){background:url('/art/kit/hook-empty.webp') center top/auto 36% no-repeat,url('/art/kit/tile-half.webp') center 34%/56% auto no-repeat}
 /* The door */
 .home-door{align-self:end;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);justify-items:start;max-width:calc(100% - var(--sayo-h) * .62 - var(--s-6));padding-bottom:var(--s-6)}
 .home-front .dateline{margin:0 0 var(--s-1)}
-.home-greet{font-size:clamp(44px,3.4vw,64px);line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--s-3);font-weight:500}
+.home-greet{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--s-3);font-weight:500}
 .home-line{font-size:var(--fs-body);line-height:1.45;margin:0 0 var(--s-5);color:var(--ink-soft);max-width:40ch}
 .home-go{min-height:56px;padding-inline:var(--s-7);font-size:var(--fs-ui)}
+.home-go:focus-visible{outline:none !important;box-shadow:inset 0 0 0 3px var(--sky),inset 0 0 0 5px var(--blue-deeper) !important}
+.is-night .dateline{color:var(--ink) !important}
 /* SHIRO's note: the contest's paper slip, hung on one hook. */
 .home-note{position:relative;width:min(100%,440px);border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
 .home-note{margin-top:var(--s-6)}
@@ -39,5 +45,5 @@
 .home-sayo img{height:100%;width:auto;display:block}
 .is-night .home-sayo{height:calc(var(--sayo-h) * .62)}
 @media (max-width:1100px){.home-page{--sayo-h:min(46vh,420px)}.home-door{max-width:100%;padding-right:calc(var(--sayo-h) * .62)}}
-@media (max-width:720px){.home-page{margin:0;padding:var(--s-5);--crane:40px}.home-door{padding-right:0}.home-sayo{position:static;justify-self:end;height:220px;grid-row:3}.home-greet{font-size:34px}}
+@media (max-width:720px){.home-page{margin:0;padding:var(--s-5);--crane:40px}.home-door{padding-right:0;max-width:100%}.home-sayo{top:calc(var(--crane) * 1.3 + 40px);bottom:auto;right:12px;height:170px}.home-front{padding-right:120px}.home-greet{font-size:34px}}
 @media (prefers-reduced-motion:reduce){.hr-hook{transition:none}}

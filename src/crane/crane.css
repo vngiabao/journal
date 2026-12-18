@@ -403,9 +403,11 @@ h3 { font-size: 21px !important; }
 #main .ritual-card{border-style:solid !important;border-width:26px 34px !important;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch !important;
  background:transparent !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important}
 #main .ritual-card > *{margin-inline:-14px}
-#main .ritual-card > *, #main .ritual-card .rs-foot, #main .ritual-card [class^="rs-"]{background:transparent !important;box-shadow:none !important}
+#main .ritual-card > *:not(.rs-side), #main .ritual-card .rs-foot{background:transparent !important;box-shadow:none !important}
+/* The evening's navy side panel stays (its night text needs it). */
+#main .ritual-card .rs-side{border-radius:var(--r-card)}
 /* A disabled primary reads as "not yet", not as dead grey. */
-#main .ritual-card .button:disabled{background:var(--blue) !important;color:var(--sheet) !important;opacity:1 !important;cursor:not-allowed}
+#main .ritual-card .button:disabled,#main .ritual-card .button[aria-disabled='true']{background:var(--blue) !important;color:var(--sheet) !important;opacity:1 !important;cursor:not-allowed}
 /* SHIRO suggests: rows on the contest's painted planks; Add to today is the one action, Not today stays quiet. */
 .shiro-suggests{margin-top:var(--s-6)}
 .shiro-suggests h2{font-size:var(--fs-body);margin:0 0 var(--s-3)}
