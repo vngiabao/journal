@@ -13,8 +13,8 @@ Nothing ships until Bao says yes to this exact action. Approving the Codex comma
 ## What and where
 - **Repo:** `vngiabao/journal` (GitHub account `vngiabao`, never AStoryAdmin). Local folder:
   `C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot`.
-- **Branch:** `redesign-board-journal-pups`. Ship at commit `c51a0414bd7ddbb6fc9094223b1fa629991ca61b`, or at the
-  branch head if the only later commits are docs. Check with `git log --oneline c51a041..HEAD -- src public worker`:
+- **Branch:** `redesign-board-journal-pups`. Ship at commit `ecad7b3bbbcf32d1fa799ad2d83729cfef1833b5` (ecad7b3), or at the
+  branch head if the only later commits are docs. Check with `git log --oneline ecad7b3..HEAD -- src public worker`:
   it must print nothing.
 - **Deploy branch:** `main` on origin. It's at `cbf168c242a34c51b6977c664e84ec6265b2bc04` (Dec 1), an ancestor of
   the branch, so this is a fast-forward. No merge commit and no force push.
@@ -34,7 +34,7 @@ Nothing ships until Bao says yes to this exact action. Approving the Codex comma
   - bao-design-review PASS;
   - skills-steward APPLIED;
   - impeccable critique 32/40;
-  - hallmark pre-deploy audit (`build-check/hallmark-audit-predeploy.md`).
+  - hallmark pre-deploy audit (`build-check/hallmark-audit-predeploy.md`: 0 critical; its 2 majors were fixed in ecad7b3).
 - **Real Edge windows:** 1366x768, 1920x1000, 2560x1300, 390x844 (phone emulation) and an emulated 80% zoom. The
   screenshots and `REPORT.txt` are in `docs/design-concepts/2026-12-18-shiro-sayo-upgrade/evidence-edge/`.
   - No page errors.
@@ -52,7 +52,7 @@ Stop at the first error and report it. Don't edit code. Never print or commit se
    aren't in `dist/`.
 3. `git fetch origin`, then
    `git merge-base --is-ancestor origin/main redesign-board-journal-pups && echo FF-OK`. It must print FF-OK.
-4. `git log --oneline c51a041..redesign-board-journal-pups -- src public worker` must print nothing. If it prints
+4. `git log --oneline ecad7b3..redesign-board-journal-pups -- src public worker` must print nothing. If it prints
    anything, stop and report.
 5. `npm test`: expect 157 passed.
 6. Record the version that's live now, for rollback: `npx wrangler deployments list --name project-reboot`. Note
