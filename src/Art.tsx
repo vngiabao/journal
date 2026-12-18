@@ -2,6 +2,7 @@ import type {ReactNode} from 'react';
 import type {State} from './model';
 import {dayState,dayMoments} from './engine';
 import {addDays} from './dates';
+import {hourNow} from './shiro';
 
 // Original illustrations generated for Project Reboot (no third-party characters). Files live in /public/art.
 export type Scene='morning'|'evening'|'night'|'journey'|'board'|'review';
@@ -11,17 +12,19 @@ export function SceneHero({scene,children,className=''}:{scene:Scene;children:Re
  return <div className={`page-heading scene-hero scene-${scene} ${className}`} style={{['--scene' as string]:`url(/art/scene-${scene}.webp)`}}>{children}</div>;
 }
 
-export type Mood='wave'|'cheer'|'comfort'|'write';
+export type Mood='wave'|'cheer'|'comfort'|'write'|'rest';
 const HARD=new Set(['Doubt','Burnout','Setback','Rejection','Sick','Lonely','Anxious']);
 
 // Sayo, the companion (Bao, Dec 1 2026: "can add sayo to reboot too"), reads the day and picks a mood. Only real records decide it.
 // Her art is the approved set from the Figma contest build (public/art/sayo), placed as-is.
-const SAYO_MOOD:Record<Mood,string>={wave:'wave',cheer:'cheer',comfort:'letgo',write:'note'};
+const SAYO_MOOD:Record<Mood,string>={wave:'wave',cheer:'cheer',comfort:'letgo',write:'note',rest:'wind-down'};
 export function companionFor(state:State,now:string):{mood:Mood;line:string}{
  const name=state.settings.name?.trim(),daily=state.goals.filter(g=>g.status==='active'&&g.type==='daily'),kept=daily.filter(g=>dayState(g,state.logs,now)==='success').length;
  const recent=state.journey.filter(m=>m.date>=addDays(now,-2)&&m.date<=now).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const hard=recent&&(recent.delta<0||dayMoments(recent).some(x=>x.tag&&HARD.has(x.tag)));
- const hour=new Date().getHours(),wroteToday=state.journals.some(j=>j.date===now&&j.kind==='daily'&&j.text.trim());
+ const hour=hourNow(),wroteToday=state.journals.some(j=>j.date===now&&j.kind==='daily'&&j.text.trim());
+ // Night (Dec 18 upgrade): one voice on Home and Today. Close the day if it's open, otherwise rest.
+ if(hour>=21||hour<5)return (state.rituals??[]).find(r=>r.date===now)?.evening?{mood:'rest',line:'Rest well. I’ll keep today safe until morning.'}:{mood:'rest',line:'Two minutes to close the day, then rest. I’ll keep it safe.'};
  if(daily.length&&kept===daily.length)return {mood:'cheer',line:`Every promise kept today${name?`, ${name}`:''}! I’ll carry this one to the archive myself.`};
  if(hard)return {mood:'comfort',line:'Hard days are part of the road too. One small promise today is plenty.'};
  if(hour>=19&&!wroteToday)return {mood:'write',line:'Before bed, a few lines in the journal? I’ll keep them safe for future you.'};
