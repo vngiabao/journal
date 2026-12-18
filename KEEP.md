@@ -31,6 +31,7 @@ Rows are taken from the recorded rulings in DESIGN-APPROVED.md, DESIGN.md ("The 
 | K15 | **The Reboot Sayo icon (picked):** a paper crane with a zigzag crease on her head while she peeks up from below, ahoge as the rising zigzag arrow, navy tile. The peek is fine (she peeks from below with the crane; not a floating head) | "first and second is cute"; then "2nd so cute" (Dec 18) | docs/design-concepts/2026-12-18-shiro-sayo-upgrade/icon/ | option-2-crane-peek-gemini-preview.png |
 | K16 | **Bao's four picks (approved):** Home's wall on big screens carries the day (frog first, then the next three) as a second slip beside SHIRO's note; Today's list rows are the same painted plank as SHIRO's rows; Today reads on seven type sizes (14, 16, 18, 20, 26, 34, 44); the Board at 1366 stays 3 across so row.square numbers read in order | "Approve/ask brain" (Dec 18, relayed by the Brain chat: the four picks from the hand-over) | src/Home.tsx, src/home.css, src/crane/crane.css | - |
 | K17 | **Home on big screens, option B (picked):** from 1900 px wide the day (frog, then the next three) is a second column beside the greeting, level with the date line; the rail stays the one week view. Option A (the day slip beside SHIRO's note) archived | "B + polish pass" (Dec 18, relayed by the Brain chat) | src/Home.tsx, src/home.css; docs/design-concepts/2026-12-18-shiro-sayo-upgrade/home-fill/ | filled-1920x1000.png |
+| K18 | **Home, the morning comp (picked), with the sidebar and main background a bit closer to the old Reboot.** Everything else he liked stays: the cranes, Sayo, SHIRO's note, the layout. The sidebar stays deep navy (Dec 1). The Today-strip fill for wide windows stays a separate, labelled option | "I like first one more, but the color of the left bar and main should be a bit closer to the old reboot" (Dec 18, relayed by the Brain chat) | src/tokens.css, src/crane/crane.css (sidebar), src/home.css | - |
 
 ## Never again
 | What | Bao's words, date |
@@ -46,6 +47,7 @@ Rows are taken from the recorded rulings in DESIGN-APPROVED.md, DESIGN.md ("The 
 | Icon option: a crane hanging from a rail with her blue rose, no face | not picked (Dec 18: he liked only 1 and 2) |
 | Guilt meters ("Getting started x/y", "where to next" checklists) | Oct 30 ritual ruling |
 | Old Sayo art from anywhere but `Shiro/assets/sayo/current/` | "note that the figma accidentally bring up the old sayo" (Nov 26) |
+| **UI chrome made from images**: stretched pictures used as cards, planks, slips, buttons, tabs, rings or the rail, with text placed on top (the Board cells `kit2/cell-*.webp`, `plank.webp`, `slip.webp`, `button.webp`, `tab-*.webp`, `ring-*.webp`, the rail images). Rule: no UI chrome from images; text never sits on a picture. Pictures stay only for real illustration (Sayo, the cranes as art, the dog, the scenes) | "what the heck is this design? This is text on image, not frontend design from code" (Dec 18, looking at the live Board) |
 
 ## Open (for the Dec 18 upgrade, not Bao's words yet)
 - `public/art/chibi-*.webp` and `public/art/bao-*.webp` are still in the repo after K5. Check whether any code still

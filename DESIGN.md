@@ -151,6 +151,16 @@ components:
 - **Type steps:** 44 page title (34 on phones), 34 tally, 26 headline, 21 title, 20 reading, 18 rows, 16 meta, 14 label. Display exceptions on purpose: the journal's big date numeral and the Horizon map's drawn names (SVG, sized by the map).
 
 
+### Bao's rulings, Dec 18 2026 (evening)
+- **Bao said:** "what the heck is this design? This is text on image, not frontend design from code" (looking at
+  the live Board). Rule: no UI chrome from images; text never sits on a picture. Cards, planks, slips, buttons,
+  tabs, rings and the rail are built in CSS/SVG from the palette. Pictures are only for real illustration (Sayo,
+  the cranes as art, Bond, the scenes). The rebuild plan is in
+  `docs/design-concepts/2026-12-18-code-chrome-rebuild/PLAN.md`.
+- **Bao said:** "I like first one more, but the color of the left bar and main should be a bit closer to the old
+  reboot" (Home comps; he picked the morning one). Only the sidebar and main background colours move toward the old
+  Reboot. The sidebar stays deep navy (Dec 1: "i like the darker blue better").
+
 ## Overview
 
 **Creative North Star: "Personal website companion"**
