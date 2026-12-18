@@ -490,8 +490,13 @@ main:has(> .home-page) > .page-footer{display:none}
 }
 /* Pick 3: Today reads on seven sizes only: 14 label, 16 meta, 18 ui, 20 body, 26 heading, 34 tally, 44 greeting. */
 .todo-list.big .todo-text { font-size: var(--fs-body) !important; }
-h3 { font-size: var(--fs-body) !important; }
+.today-page h3 { font-size: var(--fs-body) !important; }
 #main .today-page .day-quote blockquote, #main .today-quote .day-quote blockquote { font-size: var(--fs-body) !important; }
 .today-page .bs-line { font-size: 26px !important; }
 .today-page .bs-flag-label b { font-size: var(--fs-body) !important; }
 #main .today-top .rh-becoming, #main .today-top .rh-edit-form textarea, #main .rs-sub { font-size: 26px !important; }
+/* Narrow lists (the gym card, phone rows): the plank's painted ends thin out so names keep their width; the gym
+   name and its sets keep a gap. */
+.exercise-list > li { border-width: 0 12px 0 8px !important; border-image-width: 0 12px 0 8px !important; padding-inline: var(--s-2) !important; }
+.exercise-list .check-action { column-gap: var(--s-3); }
+@media (max-width:650px){ .todo-list > li:not(.rewrite-row), .promise-list > .promise { border-width: 0 12px 0 8px !important; border-image-width: 0 12px 0 8px !important; padding-inline: var(--s-2) !important; } }

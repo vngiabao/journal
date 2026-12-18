@@ -24,7 +24,7 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
  const sayoLine=companionFor(state,now).line;
  // Bao's pick, Dec 18: on big screens the open wall carries the day itself, the frog first and the next three, as a
  // second paper slip beside the door. Daytime only; tasks stay read-only here and open on Today.
- const chosen=todaysTasks(state,now).find(t=>t.frog),dayFrog=chosen??(frog&&!frog.done?frog:undefined),next=afterFrog(state,now).filter(t=>t.id!==dayFrog?.id).slice(0,3);
+ const chosen=todaysTasks(state,now).find(t=>t.frog),dayFrog=chosen??(frog&&!frog.done?frog:undefined),next=afterFrog(state,now).filter(t=>t.id!==dayFrog?.id&&!t.auto).slice(0,3);
  const showDay=!night&&!closed&&(!!dayFrog||next.length>0);
  // The one way in, from where the day stands.
  const action=night&&!closed&&ritual!=='evening'?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
@@ -75,7 +75,7 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
     {todos>0&&<button type="button" className="text-button" onClick={()=>go('Today')}>{todos} {todos===1?'suggestion':'suggestions'} for today</button>}
    </aside>:<aside className="home-note is-sayo" aria-label="Sayo"><p className="hn-say">{sayoLine}</p></aside>}
    {showDay&&<section className="home-day" aria-label="Today's frog and next three">
-    {dayFrog&&<><p className="hd-label">{chosen?'Today’s frog':'Frog, if you pick it'}</p><p className="hd-frog">{dayFrog.text}</p></>}
+    {dayFrog&&<><p className="hd-label">{chosen?.done?'Frog done':chosen?'Today’s frog':'Suggested frog'}</p><p className="hd-frog">{dayFrog.text}</p></>}
     {next.length>0&&<><p className="hd-label">Then</p><ol className="hd-next">{next.map(t=><li key={t.id}>{t.text}</li>)}</ol></>}
    </section>}
   </div>

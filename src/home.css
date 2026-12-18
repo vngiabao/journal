@@ -48,9 +48,9 @@
 @media (max-width:1100px){.home-page{--sayo-h:min(46vh,420px)}.home-door{max-width:100%;padding-right:calc(var(--sayo-h) * .62)}}
 @media (max-width:720px){.home-page{margin:0;padding:var(--s-5);--crane:40px}.home-door{padding-right:0;max-width:100%}.home-sayo{top:6px;bottom:auto;right:8px;height:118px}.home-rail{margin-right:96px}.home-front{padding-right:0}.home-greet{font-size:34px}}
 /* Bao's pick, Dec 18: on big screens the wall carries the day (frog first, then the next three) as a second slip
-   beside the door, so the window is used and the next step is in sight. Hidden below 1500 x 820, where the door alone fits. */
+   beside the door, so the window is used and the next step is in sight. Hidden below 1680 x 820, where Sayo needs the room. */
 .home-day{display:none}
-@media (min-width:1500px) and (min-height:820px){
+@media (min-width:1680px) and (min-height:820px){
  .home-door{grid-template-columns:max-content minmax(340px,440px);grid-template-areas:'front .' 'note day';column-gap:var(--s-7);align-items:end;align-self:center}
  .home-greet{font-size:54px}
  .home-front{grid-area:front}.home-note{grid-area:note}
