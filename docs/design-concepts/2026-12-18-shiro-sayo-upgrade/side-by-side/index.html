@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Reboot: before and after (Dec 18)</title>
+<style>
+ body{margin:0;padding:40px;background:#eef2f6;color:#183048;font:18px/1.5 "Zen Maru Gothic",system-ui,sans-serif}
+ h1{font-size:32px;margin:0 0 8px}
+ p.lede{font-size:20px;margin:0 0 32px;max-width:70ch}
+ h2{font-size:24px;margin:48px 0 16px}
+ .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+ .pair.phone{grid-template-columns:repeat(3,minmax(0,360px));justify-content:start}
+ figure{margin:0}
+ figcaption{font-size:16px;margin:0 0 8px;font-weight:700}
+ img{display:block;width:100%;height:auto;border:1px solid #c9d6e2;border-radius:8px;background:#fff}
+ ul{font-size:18px;max-width:80ch}
+</style>
+</head>
+<body>
+<h1>Project Reboot: before and after</h1>
+<p class="lede">Same SAMPLE data in both, at the same hour (2:50 am, so both greet with "Still up"). Before is the
+production code (main, Oct 12). After is the Dec 18 build (commit eddd7f5). Both ran on test ports, never on the real-data site.</p>
+
+<h2>Laptop window, 1366 × 650</h2>
+<div class="pair">
+ <figure><figcaption>Before: Today</figcaption><img src="old-laptop-today.png" alt="Before: Today at 1366 by 650"></figure>
+ <figure><figcaption>After: Home (new front door)</figcaption><img src="new-now-laptop-home.png" alt="After: Home at 1366 by 650"></figure>
+</div>
+<div class="pair" style="margin-top:24px">
+ <figure><figcaption>Before: Today</figcaption><img src="old-laptop-today.png" alt="Before: Today at 1366 by 650"></figure>
+ <figure><figcaption>After: Today</figcaption><img src="new-now-laptop-today.png" alt="After: Today at 1366 by 650"></figure>
+</div>
+<div class="pair" style="margin-top:24px">
+ <figure><figcaption>Before: Board</figcaption><img src="old-laptop-reboot-board.png" alt="Before: Board at 1366 by 650"></figure>
+ <figure><figcaption>After: Board</figcaption><img src="new-now-laptop-reboot-board.png" alt="After: Board at 1366 by 650"></figure>
+</div>
+
+<h2>Large window, 1920 × 1000</h2>
+<div class="pair">
+ <figure><figcaption>Before: Today</figcaption><img src="old-desktop-today.png" alt="Before: Today at 1920 by 1000"></figure>
+ <figure><figcaption>After: Home</figcaption><img src="new-now-desktop-home.png" alt="After: Home at 1920 by 1000"></figure>
+</div>
+<div class="pair" style="margin-top:24px">
+ <figure><figcaption>Before: Today</figcaption><img src="old-desktop-today.png" alt="Before: Today at 1920 by 1000"></figure>
+ <figure><figcaption>After: Today</figcaption><img src="new-now-desktop-today.png" alt="After: Today at 1920 by 1000"></figure>
+</div>
+<div class="pair" style="margin-top:24px">
+ <figure><figcaption>Before: Board</figcaption><img src="old-desktop-reboot-board.png" alt="Before: Board at 1920 by 1000"></figure>
+ <figure><figcaption>After: Board</figcaption><img src="new-now-desktop-reboot-board.png" alt="After: Board at 1920 by 1000"></figure>
+</div>
+
+<h2>Phone, 390 × 844</h2>
+<div class="pair phone">
+ <figure><figcaption>Before: Today</figcaption><img src="old-phone-today.png" alt="Before: Today on a phone"></figure>
+ <figure><figcaption>After: Home</figcaption><img src="new-now-phone-home.png" alt="After: Home on a phone"></figure>
+ <figure><figcaption>After: Today</figcaption><img src="new-now-phone-today.png" alt="After: Today on a phone"></figure>
+</div>
+<div class="pair phone" style="margin-top:24px">
+ <figure><figcaption>Before: Board</figcaption><img src="old-phone-reboot-board.png" alt="Before: Board on a phone"></figure>
+ <figure><figcaption>After: Board</figcaption><img src="new-now-phone-reboot-board.png" alt="After: Board on a phone"></figure>
+</div>
+
+<h2>Known gaps (not fixed; the build is frozen for your review)</h2>
+<ul>
+ <li>On short phones (375 × 667), the step's help line and text field sit under the pinned button row until you scroll. The button itself is visible.</li>
+ <li>On a first visit, the board's tour stays on top when you move to Today.</li>
+ <li>Today's list rows are still the old flat cards, next to SHIRO's painted planks.</li>
+ <li>Today uses about 10 type sizes on desktop (the target is 7).</li>
+ <li>At 1366 the board runs 3 tags across (12 rows), so the row.square numbers stay in order. That makes the board about 4.7 windows tall.</li>
+ <li>Home leaves an open wall at 1920 and 2560 (screen-check flags 29% and 42% empty).</li>
+</ul>
+</body>
+</html>
