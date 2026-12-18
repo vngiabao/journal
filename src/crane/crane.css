@@ -187,7 +187,7 @@ em, i, cite { font-style: normal; }
 .speech cite { text-transform: none !important; letter-spacing: 0 !important; }
 
 /* The ritual's art (frog Sayo and Sayo's poses) at a size you can see from across the desk. */
-@media (min-width: 1000px) { .ritual-card img[src*='/art/frog/'], .ritual-card img[src*='/art/sayo/'] { height: 180px !important; width: auto !important; } }
+@media (min-width: 1000px) { .ritual-card img.rs-art[src*='/art/frog/'], .ritual-card img.rs-art[src*='/art/sayo/'] { height: 180px !important; width: auto !important; } }
 
 /* ---------- The board as the crane wall: 36 paper tags on hooks, one per commitment ---------- */
 .bingo-card .classic-board { gap: 10px; border: 0 !important; padding-top: 4px; }
@@ -439,9 +439,19 @@ h3 { font-size: 21px !important; }
    corner Sayo steps aside and the card (with its skip link) moves up; the sidebar's bottom quote yields so every
    control fits a 650px window. */
 @media (min-width:721px) and (max-height:700px){.sidebar-bottom > p{display:none !important}}
-/* The ritual's way out lives in the card's action row, pushed to the far end; on short windows Sayo stays, smaller,
-   beside the greeting instead of disappearing (design review, Dec 18). */
+/* The ritual's way out lives in the card's action row, pushed to the far end. */
 .rs-foot .rs-escape{margin-left:auto;font-size:var(--fs-small,16px)}
-@media (min-width:721px) and (max-height:760px){.has-ritual .sayo-corner img{max-height:104px;width:auto}.has-ritual .sayo-corner{transform:none}}
-/* Phone: the action row is pinned above the tab bar and slides over the step's content, so it keeps a solid sheet. */
-@media (max-width:720px){#main .ritual-card .rs-foot{background:var(--sheet) !important;box-shadow:0 -1px 0 var(--line) !important}}
+/* Final review batch, Dec 18 (bao-design-review on sample data):
+   - the pinned action row slides over the step's content at any size, so it keeps a solid sheet and a hairline;
+   - while the step card shows, Sayo speaks only through the card (one Sayo per view; the phone's next step moves up);
+   - the board's 36 tags keep readable words: 4 across up to 1500px, 2 on the phone, and the wall stops growing at 1500px;
+   - SHIRO's planks keep their actions near the words on very wide windows;
+   - Home is the whole window, so the night veil covers it edge to edge. */
+#main .ritual-card .rs-foot{background:var(--sheet) !important;box-shadow:0 -1px 0 var(--line) !important}
+.has-ritual .sayo-corner{display:none !important}
+@media (max-width:1500px){.bingo-card .classic-board{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+@media (max-width:650px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.bingo-card .classic-board{max-width:1500px}
+.shiro-suggests{max-width:1100px}
+main:has(> .home-page){max-width:none !important;margin:0 !important}
+.home-page{min-height:100vh}

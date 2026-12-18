@@ -25,7 +25,7 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
  // The one way in, from where the day stands.
  const action=night&&!closed&&ritual!=='evening'?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
   :closed?{label:'See my day',line:`${dayLine(j)}. Today is closed. See you in the morning.`}
-  :ritual==='evening'?{label:'Close my day',line:`${dayLine(j)}. Closing the day takes two minutes.`}
+  :ritual==='evening'?{label:'Close my day',line:`${dayLine(j)}.`}
   :ritual==='morning'?{label:'Plan my morning',line:`${dayLine(j)}. ${frog?'Your frog is waiting.':'Pick today’s frog.'}`}
   :{label:'Open today',line:`${dayLine(j)}. ${frog&&!frog.done?`Frog first: ${frog.text}`:'Today is planned.'}`};
  const root=useRef<HTMLDivElement>(null),img=useRef<HTMLImageElement>(null);
