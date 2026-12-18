@@ -440,3 +440,5 @@ h3 { font-size: 21px !important; }
    control fits a 650px window. */
 @media (min-width:721px) and (max-height:760px){.has-ritual .sayo-corner{display:none !important}.has-ritual .today-top{min-height:0 !important}}
 @media (min-width:721px) and (max-height:700px){.sidebar-bottom > p{display:none !important}}
+/* Short windows: the way out of the step card sits above it (right-aligned under Bond's strip), on the first screen. */
+@media (min-width:721px) and (max-height:760px){.has-ritual > .ritual-card,.has-ritual > .shiro-suggests{order:3}.has-ritual > .ritual-escape{order:2;align-self:flex-end;margin:-8px 0 -4px !important}}
