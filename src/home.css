@@ -62,15 +62,21 @@
  .hd-next{margin:0;padding-left:0;list-style:none;font-size:var(--fs-ui);line-height:1.4;color:var(--ink)}
  .hd-next li+li{margin-top:var(--s-1)}
 }
-/* Brain's pick, Dec 18: from 1900px wide the day strip becomes a second column beside the greeting, its top level
-   with the date line, so the middle of the wall carries the day (frog, then the next three). The rail above stays
-   the one week view. */
+/* Option B (Bao picked, Dec 18: "B + polish pass"): from 1900px wide the day is a second column beside the greeting,
+   level with the date line. Polish: it drops the paper-slip frame and reads as Today's own planks (the frog, then the
+   next three), so SHIRO's note stays the one paper slip and no box edge steps against it; the gap between the columns
+   grows with the screen so the door reaches toward Sayo on very wide walls. */
 @media (min-width:1900px) and (min-height:820px){
- .home-door{grid-template-columns:max-content minmax(400px,480px);grid-template-areas:'front day' 'note day';column-gap:var(--s-9)}
- .home-day{align-self:start;margin-top:0;padding-block:var(--s-2)}
- .hd-frog{font-size:26px;margin-bottom:var(--s-5)}
+ .home-door{grid-template-columns:max-content minmax(400px,540px);grid-template-areas:'front day' 'note day';column-gap:clamp(64px,5vw,140px)}
+ .home-day{align-self:start;margin-top:0;padding:0;border:0;border-image:none;width:100%}
+ .home-day::before{display:none}
+ .home-day>*{margin-inline:0}
+ .hd-label{margin:0 0 var(--s-2)}
+ .hd-frog,.hd-next li{display:flex;align-items:center;min-height:56px;margin:0 0 var(--s-2);padding:var(--s-2) var(--s-3);
+  border-style:solid;border-width:0 22px 0 14px;border-image:url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch;color:var(--ink)}
+ .hd-frog{font-size:26px;font-weight:600;min-height:64px;margin-bottom:var(--s-5)}
  .hd-next{font-size:var(--fs-body)}
- .hd-next li+li{margin-top:var(--s-2)}
+ .hd-next li+li{margin-top:0}
 }
 /* Very large screens: the door (greeting, notes, the day) grows with the wall, so it reads in proportion. */
-@media (min-width:2200px) and (min-height:1100px){.home-door{zoom:1.25}}
+@media (min-width:2200px) and (min-height:1100px){.home-door{zoom:1.25;grid-template-columns:max-content minmax(400px,600px)}}
