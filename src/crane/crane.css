@@ -500,3 +500,8 @@ main:has(> .home-page) > .page-footer{display:none}
 .exercise-list > li { border-width: 0 12px 0 8px !important; border-image-width: 0 12px 0 8px !important; padding-inline: var(--s-2) !important; }
 .exercise-list .check-action { column-gap: var(--s-3); }
 @media (max-width:650px){ .todo-list > li:not(.rewrite-row), .promise-list > .promise { border-width: 0 12px 0 8px !important; border-image-width: 0 12px 0 8px !important; padding-inline: var(--s-2) !important; } }
+/* Finished rows keep their check in the same column as open rows (the plank's padding had dropped the indent that
+   stands in for the open rows' priority slot); a closed day resets it, as before. */
+@media (min-width:651px){ #main .todo-list.big > li.done { padding-left: calc(var(--s-3) + 44px + var(--s-3)) !important; } }
+#main .today-page .today-list.is-closed .todo-list.big > li.done { padding-left: var(--s-3) !important; }
+@media (max-width:650px){ #main .todo-list.big > li.done:not(:where(.is-closed *)) { padding-left: calc(var(--s-2) + 12px) !important; } }

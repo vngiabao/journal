@@ -72,7 +72,7 @@
 #main .rs-list li{display:flex;align-items:center;gap:var(--s-4);min-height:66px;padding:var(--s-2) 0;border-bottom:1px solid var(--line)}
 #main .rs-list li:last-child{border-bottom:0}
 #main .rs-num{flex:none;width:28px;font:500 34px/1 var(--serif);color:var(--gold-text);font-variant-numeric:lining-nums}
-#main .rs-task{flex:1;min-width:0;font:500 23px/1.25 var(--serif);color:var(--ink);overflow-wrap:anywhere;white-space:normal;text-align:left}
+#main .rs-task{flex:1;min-width:0;font:500 var(--fs-body)/1.25 var(--serif);color:var(--ink);overflow-wrap:anywhere;white-space:normal;text-align:left}
 #main .rs-list li.done .rs-task{color:var(--ink-soft)}
 #main .rs-list li.done svg{color:var(--green)}
 #main .rs-later{min-height:44px;font-size:var(--fs-meta);color:var(--ink-soft)}
@@ -85,7 +85,7 @@
 #main .rs-choice:active{transform:scale(.99)}
 #main .rs-choice.on{border-color:var(--frog);background:var(--frog-wash)}
 @media(hover:hover) and (pointer:fine){#main .rs-choice:not(.on):hover{border-color:var(--ink-soft);background:var(--sheet-hover)}}
-#main .rs-choice-text{flex:1;min-width:0;font:500 23px/1.25 var(--serif)}
+#main .rs-choice-text{flex:1;min-width:0;font:500 var(--fs-body)/1.25 var(--serif)}
 #main .rs-choice .prio-chip{width:32px;height:32px;font-size:var(--fs-meta)}
 /* A leftover from an earlier day, offered again as the frog: its day, quietly, under the words. */
 #main .rs-choice-from{display:block;margin-top:2px;font:550 var(--fs-label)/1.3 var(--sans);letter-spacing:.01em;color:var(--ink-soft)}
@@ -129,7 +129,7 @@
 #main .rs-left-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);min-width:0}
 #main .rs-left{align-self:stretch;display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 #main .rs-left-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-5);min-height:64px;padding:var(--s-2) 0;border-bottom:1px solid var(--line)}
-#main .rs-left-text{flex:1 1 260px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin:0;font:500 23px/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere}
+#main .rs-left-text{flex:1 1 260px;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin:0;font:500 var(--fs-body)/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere}
 #main .rs-left-text .frog-glyph{align-self:center;width:26px;height:26px}
 #main .rs-left-text small{font:550 var(--fs-label)/1.3 var(--sans);letter-spacing:.01em;color:var(--ink-soft);white-space:nowrap}
 #main .rs-left-acts{flex:none;display:flex;align-items:center;gap:0 var(--s-5)}
