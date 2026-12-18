@@ -8,7 +8,7 @@
    so it restyles the existing pages without touching their logic. Bond keeps chasing the cursor (Pet.tsx untouched). */
 
 :root {
-  --ground: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat var(--paper);
+  --ground: var(--paper);
   --ink-line: #18183033;
   --card-shadow: 0 1px 0 #1818300d, 0 14px 30px -22px #18304866;
   --cover-shadow: 0 2px 0 #18183014, 0 30px 60px -30px #183048aa;
@@ -31,19 +31,13 @@ em, i, cite { font-style: normal; }
   background: transparent !important;
   box-shadow: none !important;
   border-radius: 0 !important;
-  border-style: solid;
-  border-width: 0 14px;
-  border-image: url('/art/kit/tab-1.webp') 0 46 fill / 0 14px stretch;
 }
 .sidebar nav .current, .sidebar-bottom .current { font-weight: 900 !important; background: transparent !important; box-shadow: none !important; }
 .sidebar nav .current::after { display: none; }
 
 /* ---------- Buttons: the navy-framed octagon, and the small sea-blue frame ---------- */
 .button:not(.danger-button):not(.secondary) {
-  border-style: solid;
-  border-color: transparent;
-  border-width: 0 20px;
-  border-image: url('/art/kit/button.webp') 0 100 fill / 0 20px stretch;
+  border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--ink);
@@ -53,11 +47,8 @@ em, i, cite { font-style: normal; }
   box-shadow: none;
 }
 .button.secondary {
-  border-style: solid;
-  border-color: transparent;
-  border-width: 0 14px;
-  border-image: url('/art/kit/tab-3.webp') 0 50 fill / 0 14px stretch;
-  border-radius: 0;
+  border: 1.5px solid var(--ink-pen);
+  border-radius: 10px;
   background: transparent;
   color: var(--ink);
   font-weight: 700;
@@ -81,15 +72,17 @@ em, i, cite { font-style: normal; }
   border-radius: 14px;
   box-shadow: var(--card-shadow);
 }
-.reflection-strip.night-card { background: var(--sheet) url('/art/kit/home-ground.webp') center / cover no-repeat; color: var(--ink); }
+.reflection-strip.night-card { background: var(--sheet); color: var(--ink); }
 .reflection-strip.night-card * { color: var(--ink); }
 
 /* ---------- Checks: the paper ring; kept holds a crane ---------- */
 .check-box {
   width: 36px; min-width: 36px; height: 36px;
-  border: 0 !important;
-  background: url('/art/kit/ring-empty.webp') center / contain no-repeat !important;
+  border: 2px solid var(--ink-pen) !important;
+  border-radius: 50% !important;
+  background: var(--sheet) !important;
   box-shadow: none !important;
+  display: grid; place-items: center;
 }
 .check-box svg { opacity: 0; }
 
@@ -97,8 +90,7 @@ em, i, cite { font-style: normal; }
 .speech { position: relative; isolation: isolate; background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ink); }
 .speech::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  border-style: solid; border-width: 14px 22px;
-  border-image: url('/art/kit/bubble.webp') 40 80 fill / 14px 22px stretch;
+  background: var(--sheet); border: 1.5px solid var(--ink-line); border-radius: 14px;
 }
 .speech::after { display: none !important; }
 .speech cite { color: var(--gold-text); font-weight: 700; }
@@ -116,7 +108,7 @@ em, i, cite { font-style: normal; }
 
 /* ---------- The journal: the navy cloth cover from the kit, white leaves ---------- */
 .book {
-  background: var(--blue) url('/art/kit/book-cover.webp') center / cover no-repeat !important;
+  background: var(--blue) !important;
   box-shadow: var(--cover-shadow);
 }
 .book::before { border-color: var(--cover-stitch) !important; }
@@ -168,7 +160,11 @@ em, i, cite { font-style: normal; }
 .crane-rail.small { width: 240px; }
 .crane-rail.big { width: 440px; }
 .crane-rail-hooks { position: relative; display: block; width: 100%; aspect-ratio: 1186 / 200;
-  background: url('/art/kit2/rail-empty.webp') center / 100% 100% no-repeat; }
+  background: linear-gradient(var(--ink-pen), var(--ink-pen)) center 16% / 98% 2px no-repeat; }
+.crane-rail-hooks::before, .crane-rail-hooks::after { content: ''; position: absolute; top: 9%; width: 9px; height: 9px; border: 2px solid var(--ink-pen); border-radius: 50%; background: var(--sheet); }
+.crane-rail-hooks::before { left: 0; } .crane-rail-hooks::after { right: 0; }
+/* Each day hangs from a hook drawn in code; a kept day's crane is art on that hook. */
+.rail-day::before { content: ''; position: absolute; left: 50%; top: -20%; width: 7px; height: 22%; border: 1.5px solid var(--ink-pen); border-top: 0; border-radius: 0 0 5px 5px; transform: translateX(-50%); }
 .rail-day { position: absolute; top: 30%; width: 16.5%; height: 70%; background: none center top / 100% auto no-repeat; }
 .rail-day.d1 { left: 1.8%; } .rail-day.d2 { left: 15.3%; } .rail-day.d3 { left: 28.9%; } .rail-day.d4 { left: 42.5%; }
 .rail-day.d5 { left: 56%; } .rail-day.d6 { left: 69.5%; } .rail-day.d7 { left: 81.5%; }
@@ -176,7 +172,7 @@ em, i, cite { font-style: normal; }
 .rail-day.on.d3 { background-image: url('/art/kit2/rail-crane-3.webp'); } .rail-day.on.d4 { background-image: url('/art/kit2/rail-crane-4.webp'); }
 .rail-day.on.d5 { background-image: url('/art/kit2/rail-crane-5.webp'); } .rail-day.on.d6 { background-image: url('/art/kit2/rail-crane-6.webp'); }
 .rail-day.on.d7 { background-image: url('/art/kit2/rail-crane-2.webp'); }
-.rail-day.today:not(.on) { background-image: url('/art/kit2/rail-half.webp'); }
+.rail-day.today:not(.on) { background: url('/art/kit/tile-half.webp') center 24% / 62% auto no-repeat; }
 .bond-week-letters { position: relative; display: block; height: 22px; width: 100%; color: var(--gold-text); font-weight: 700; font-size: var(--fs-label); }
 .bond-week-letters > span { position: absolute; width: 16.5%; text-align: center; }
 .bond-week-letters .d1 { left: 1.8%; } .bond-week-letters .d2 { left: 15.3%; } .bond-week-letters .d3 { left: 28.9%; } .bond-week-letters .d4 { left: 42.5%; }
@@ -192,14 +188,16 @@ em, i, cite { font-style: normal; }
 /* ---------- The board as the crane wall: 36 paper tags on hooks, one per commitment ---------- */
 .bingo-card .classic-board { gap: 10px; border: 0 !important; padding-top: 4px; }
 .bingo-card .goal-tile {
-  border: 0 !important;
-  background: url('/art/kit2/cell-white.webp') center / 100% 100% no-repeat !important;
+  border: 1.5px solid var(--ink-line) !important;
+  border-radius: 10px !important;
+  /* The tag's punched hole, drawn in code at the top centre. */
+  background: radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--sheet) !important;
   padding: 28px 14px 12px !important;
-  box-shadow: none !important;
+  box-shadow: var(--card-shadow) !important;
 }
-.bingo-card .goal-tile.ring-1 { background-image: url('/art/kit2/cell-ice.webp') !important; }
-.bingo-card .goal-tile.ring-2 { background-image: url('/art/kit2/cell-pink.webp') !important; }
-.bingo-card .goal-tile::before { inset: 24px 6px 6px !important; height: auto !important; border-radius: 4px; }
+.bingo-card .goal-tile.ring-1 { background: radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--sky) !important; }
+.bingo-card .goal-tile.ring-2 { background: radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--blush) !important; }
+.bingo-card .goal-tile::before { inset: 0 !important; height: auto !important; border-radius: 9px; }
 .bingo-card .goal-tile.open { box-shadow: none !important; outline: 3px solid var(--gold); outline-offset: -3px; }
 .bingo-card .bingo-letters, .bingo-card .classic-letters { color: var(--blue); font-weight: 900; }
 
@@ -233,8 +231,7 @@ em, i, cite { font-style: normal; }
    original, but this is too bright"). Navy cloth with the washi grain multiplied in, light words; the current
    place keeps its white octagon frame, so it reads as the one lit tag on the dark strip. ---------- */
 .sidebar {
-  background: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat, var(--blue-deeper) !important;
-  background-blend-mode: multiply !important;
+  background: linear-gradient(180deg, var(--sidebar-top), var(--sidebar-bottom)) !important;
   border-right: 0 !important;
   color: var(--cover-text);
 }
@@ -254,20 +251,17 @@ em, i, cite { font-style: normal; }
 
 /* ---------- Rows: each to-do and promise is a painted plank (the contest's slip recipe) ---------- */
 .todo-list > li:not(.rewrite-row), .promise-list > .promise {
-  border-style: solid !important;
-  border-color: transparent !important;
-  border-width: 0 22px 0 14px !important;
-  border-image: url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  border: 1.5px solid var(--ink-line) !important; border-image: none !important; border-radius: 10px !important; background: var(--sheet) !important;
   min-height: 56px;
   margin-bottom: 8px;
   padding-inline: 6px;
 }
 .todo-list > li.done { opacity: .72; }
 .todo-list > li.done .check-box, .check-action.checked .check-box, .promise.success .check-box {
-  background-image: url('/art/kit/ring-kept.webp') !important;
+  background: var(--green) !important; border-color: var(--green) !important; color: var(--sheet) !important;
 }
+.todo-list > li.done .check-box svg, .check-action.checked .check-box svg, .promise.success .check-box svg,
+.exercise-list .done .check-box svg, .exercise-list [aria-pressed=true] .check-box svg { opacity: 1; color: var(--sheet); }
 /* The planks are the rows; the list behind them is not another card. */
 .today-list .todo-list, .today-list ul.todo-list { border: 0 !important; box-shadow: none !important; background: transparent !important; }
 
@@ -279,7 +273,7 @@ em, i, cite { font-style: normal; }
 .sakuga-keep-fleck { position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border: 1.5px solid var(--ink); border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { #sakuga-layer { display: none; } }
 /* The tag's hook ends about 38% down the painting at any size, so the words start there. */
-.bingo-card .goal-tile { padding-top: max(50px, 37%) !important; }
+.bingo-card .goal-tile { padding-top: 30px !important; }
 /* The journal's month picker stays light words on the navy cover. */
 .month-toggle { font-weight: 700; }
 
@@ -288,14 +282,10 @@ em, i, cite { font-style: normal; }
 
 /* Gym rows share the to-do planks, so one screen has one row language (critique P2). */
 .exercise-list > li {
-  border-style: solid !important;
-  border-color: transparent !important;
-  border-width: 0 22px 0 14px !important;
-  border-image: url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch !important;
-  background: transparent !important;
+  border: 1.5px solid var(--ink-line) !important; border-image: none !important; border-radius: 10px !important; background: var(--sheet) !important;
   margin-bottom: 6px;
 }
-.exercise-list .done .check-box, .exercise-list [aria-pressed=true] .check-box { background-image: url('/art/kit/ring-kept.webp') !important; }
+.exercise-list .done .check-box, .exercise-list [aria-pressed=true] .check-box { background: var(--green) !important; border-color: var(--green) !important; }
 
 /* ===== Review fixes, Dec 1 2026 (bao-design-review) ===== */
 
@@ -316,14 +306,13 @@ em, i, cite { font-style: normal; }
 .button:not(.danger-button):not(.secondary):not(:where(.todo-add, .training, .settings-section, .promises, .empty-commitments) .button):disabled { background: var(--line-strong) !important; color: var(--ink-soft) !important; opacity: 1; }
 .button.secondary, .todo-add .button, .training .button, .settings-section .button:not(.danger-button),
 .bingo-card ~ * .button, button.filters, .filter-button {
-  border-style: solid !important;
-  border-color: transparent !important;
-  border-width: 0 14px !important;
-  border-image: url('/art/kit/tab-3.webp') 0 50 fill / 0 14px stretch !important;
+  border: 1.5px solid var(--ink-pen) !important;
+  border-image: none !important;
+  border-radius: 10px !important;
   background: transparent !important;
   color: var(--ink) !important;
-  clip-path: none;
-  padding-inline: 8px;
+  clip-path: none !important;
+  padding-inline: 20px !important;
 }
 
 /* 2. One type scale: 44/34 page title, 26 section, 21 card title, 20 reading, 18 rows, 16 meta, 14 label. */
@@ -373,14 +362,13 @@ h3 { font-size: 21px !important; }
   padding-inline: 26px !important;
 }
 .promises .button, .empty-commitments .button {
-  border-style: solid !important;
-  border-color: transparent !important;
-  border-width: 0 14px !important;
-  border-image: url('/art/kit/tab-3.webp') 0 50 fill / 0 14px stretch !important;
+  border: 1.5px solid var(--ink-pen) !important;
+  border-image: none !important;
+  border-radius: 10px !important;
   background: transparent !important;
   color: var(--ink) !important;
   clip-path: none !important;
-  padding-inline: 8px !important;
+  padding-inline: 18px !important;
 }
 /* Stray sizes onto the scale (44/34/26/21/20/18/16/14). */
 .today-head .rh-becoming, .bond-line .bl-day, .bl-day { font-size: 26px !important; }
@@ -395,9 +383,8 @@ h3 { font-size: 21px !important; }
 
 /* ---------- Dec 18, 2026 upgrade: best of both (Bao: "renovate from there, not just stripping") ---------- */
 /* The step card sits on the contest's paper slip (curled corners), the OG layout inside it untouched. */
-#main .ritual-card{border-style:solid !important;border-width:26px 34px !important;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch !important;
- background:transparent !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important}
-#main .ritual-card > *{margin-inline:-14px}
+#main .ritual-card{border:1.5px solid var(--ink-pen) !important;border-image:none !important;
+ background:var(--sheet) !important;box-shadow:var(--card-shadow) !important;border-radius:18px !important;overflow:clip !important}
 #main .ritual-card > *:not(.rs-side), #main .ritual-card .rs-foot{background:transparent !important;box-shadow:none !important}
 /* The evening's navy side panel stays (its night text needs it). */
 #main .ritual-card .rs-side{border-radius:var(--r-card)}
@@ -408,12 +395,12 @@ h3 { font-size: 21px !important; }
 .shiro-suggests h2{font-size:var(--fs-body) !important;margin:0 0 var(--s-3)}
 .shiro-suggests ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
 .ss-row{display:flex;align-items:center;gap:var(--s-4);min-height:56px;padding:var(--s-1) var(--s-2) var(--s-1) var(--s-3);font-size:var(--fs-ui);
- border-style:solid;border-width:0 22px 0 14px;border-image:url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch}
+ border:1.5px solid var(--ink-line);border-radius:10px;background:var(--sheet)}
 .ss-text{flex:1;display:flex;flex-direction:column;gap:2px}
 .ss-text small{font-size:var(--fs-label);color:var(--ink-soft)}
 .ss-row .text-button{min-height:44px;white-space:nowrap}
 .ss-row .ss-no{color:var(--ink-soft)}
-.ss-row .ss-add{min-height:44px;padding:0 var(--s-4);text-decoration:none;color:var(--ink);font-weight:700;border-style:solid;border-width:0 12px;border-image:url('/art/kit/tab-3.webp') 0 46 fill / 0 12px stretch}
+.ss-row .ss-add{min-height:44px;padding:0 var(--s-4);text-decoration:none;color:var(--ink);font-weight:700;border:1.5px solid var(--ink-pen);border-radius:10px}
 .ss-row.is-accepted,.ss-row.is-dismissed{font-size:var(--fs-meta);color:var(--ink-soft)}
 .ss-row.is-accepted span,.ss-row.is-dismissed span{flex:1}
 
@@ -482,10 +469,7 @@ main:has(> .home-page) > .page-footer{display:none}
 /* ===== Bao's picks, Dec 18 2026 (approved via the Brain: "Approve/ask brain") =====
    Pick 2: Today's list rows are the same painted plank as SHIRO's rows, so the page speaks one row language. */
 .todo-list > li:not(.rewrite-row), .promise-list > .promise, .exercise-list > li {
-  border-style: solid !important; border-color: transparent !important;
-  border-width: 0 22px 0 14px !important;
-  border-image: url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch !important;
-  border-radius: 0 !important; background: transparent !important;
+  border: 1.5px solid var(--ink-line) !important; border-image: none !important; border-radius: 10px !important; background: var(--sheet) !important;
   padding-inline: var(--s-3) var(--s-2) !important; min-height: 56px;
 }
 /* Pick 3: Today reads on seven sizes only: 14 label, 16 meta, 18 ui, 20 body, 26 heading, 34 tally, 44 greeting. */
@@ -497,11 +481,14 @@ main:has(> .home-page) > .page-footer{display:none}
 #main .today-top .rh-becoming, #main .today-top .rh-edit-form textarea, #main .rs-sub { font-size: 26px !important; }
 /* Narrow lists (the gym card, phone rows): the plank's painted ends thin out so names keep their width; the gym
    name and its sets keep a gap. */
-.exercise-list > li { border-width: 0 12px 0 8px !important; border-image-width: 0 12px 0 8px !important; padding-inline: var(--s-2) !important; }
+.exercise-list > li { padding-inline: var(--s-2) !important; }
 .exercise-list .check-action { column-gap: var(--s-3); }
-@media (max-width:650px){ .todo-list > li:not(.rewrite-row), .promise-list > .promise { border-width: 0 12px 0 8px !important; border-image-width: 0 12px 0 8px !important; padding-inline: var(--s-2) !important; } }
+@media (max-width:650px){ .todo-list > li:not(.rewrite-row), .promise-list > .promise { padding-inline: var(--s-2) !important; } }
 /* Finished rows keep their check in the same column as open rows (the plank's padding had dropped the indent that
    stands in for the open rows' priority slot); a closed day resets it, as before. */
 @media (min-width:651px){ #main .todo-list.big > li.done { padding-left: calc(var(--s-3) + 44px + var(--s-3)) !important; } }
 #main .today-page .today-list.is-closed .todo-list.big > li.done { padding-left: var(--s-3) !important; }
 @media (max-width:650px){ #main .todo-list.big > li.done:not(:where(.is-closed *)) { padding-left: calc(var(--s-2) + 12px) !important; } }
+/* Code chrome (Bao, Dec 18: "for the ones with text or interactive on it, it supposed to be done with code"):
+   the current place in the sidebar is a white tab drawn in code on the navy bar. */
+.sidebar nav .current, .sidebar-bottom .current { background: var(--sheet) !important; border-radius: 10px !important; box-shadow: inset 0 0 0 1.5px var(--ink-line) !important; }

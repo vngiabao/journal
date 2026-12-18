@@ -730,7 +730,7 @@ h3{font-size:24px;font-weight:500}
 
 /* ===== Illustrated world =====
    Original watercolor scenes as page banners, Bao (your own character) reacting to the day, chibi Bao for small moments, a painted night sky on the cover. */
-.sidebar{background:linear-gradient(180deg,var(--night-35),var(--night-90) 62%),url(/art/sidebar-night.webp) center top/cover no-repeat,var(--blue-deeper)}
+.sidebar{background:linear-gradient(180deg,var(--night-35),var(--night-90) 62%),var(--blue-deeper)}
 .scene-hero{position:relative;overflow:hidden;border-radius:var(--r-card);border:1px solid var(--line);box-shadow:var(--shadow-2);min-height:280px;padding:var(--s-8) var(--s-8) var(--s-7);margin:0 0 var(--s-7);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,var(--paper) 0%,var(--paper-92) 30%,var(--paper-40) 58%,var(--paper-0) 78%),var(--scene) center/cover no-repeat,var(--paper)}
 .scene-hero>h1,.scene-hero>p,.scene-hero>div:first-child{position:relative;z-index:1;max-width:min(560px,58%)}
 .scene-hero>p{color:var(--ink-soft)}
@@ -747,7 +747,7 @@ h3{font-size:24px;font-weight:500}
 .speech cite{display:block;margin-top:var(--s-1);font:var(--fs-label) var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--violet-text)}
 .scene-hero .companion img{height:230px}
 .today-intro .companion img{height:290px}
-.reflection-strip.night-card{background:linear-gradient(90deg,var(--night-90),var(--night-35)),url(/art/scene-night.webp) center/cover no-repeat;border:0;min-height:180px}
+.reflection-strip.night-card{background:linear-gradient(90deg,var(--night-90),var(--night-35));border:0;min-height:180px}
 .reflection-strip.night-card h3{color:var(--sheet)}
 .reflection-strip.night-card p{color:var(--cover-muted)}
 .reflection-strip.night-card .secondary{background:var(--metal);border-color:var(--metal);color:var(--ink)}

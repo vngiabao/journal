@@ -5,25 +5,34 @@
    note sit lower left on one left edge; Sayo stands on the right. */
 .home-page{position:relative;min-height:calc(100vh - 20px);margin:-48px -48px 0;padding:var(--s-7) 48px var(--s-8);
  display:grid;grid-template-rows:auto 1fr;gap:var(--s-6);overflow:hidden;
- background:linear-gradient(to bottom,transparent calc(100% - 80px),var(--paper) 100%),url('/art/kit/home-ground.webp') center top/cover no-repeat;
+ /* The wall, drawn in code (Bao, Dec 18: text never sits on a picture): the paper colour with the morning window's
+    light falling across it as soft bands. */
+ --wall-shade:#1830480c;--wall-shade-soft:#18304807;
+ --wall:linear-gradient(118deg,transparent 20%,var(--wall-shade) 23%,var(--wall-shade) 27%,transparent 30%),
+  linear-gradient(118deg,transparent 38%,var(--wall-shade-soft) 41%,var(--wall-shade-soft) 44%,transparent 47%),
+  linear-gradient(90deg,transparent 7%,var(--wall-shade-soft) 8.5%,var(--wall-shade-soft) 10%,transparent 11.5%);
+ background:var(--wall),var(--paper);
  --sayo-h:min(64vh,640px);--crane:clamp(56px,5vw,108px)}
 /* Night keeps the wall and its window under a navy veil (tokens below), never a flat grey. */
 .home-page{--night-veil-top:#14283c33;--night-veil-bottom:#14283c59}
-.home-page.is-night{background:linear-gradient(var(--night-veil-top),var(--night-veil-bottom)),url('/art/kit/home-ground.webp') center top/cover no-repeat,var(--paper-deep)}
+.home-page.is-night{background:linear-gradient(var(--night-veil-top),var(--night-veil-bottom)),var(--wall),var(--paper-deep)}
 /* This week: Monday to Sunday on the painted rail. A crane for each day shown up, half-folded paper for today until
    then, an empty hook for the rest. */
 .home-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;padding-top:10px;margin-top:24px;margin-right:calc(var(--sayo-h) * .2);
- background:url('/art/kit/rail.webp') center 2px/100% 12px no-repeat}
-.hr-hook{width:var(--crane);height:calc(var(--crane) * 1.3);background:url('/art/kit/hook-empty.webp') center top/auto 36% no-repeat}
+ background:linear-gradient(var(--ink-pen),var(--ink-pen)) center 7px/100% 2.5px no-repeat}
+.hr-hook{width:var(--crane);height:calc(var(--crane) * 1.3)}
+/* The hook, drawn in code: a J of ink from the rail. Kept days hang the crane art below it. */
+.hr-hook::before{content:'';position:absolute;left:50%;top:6px;width:9px;height:calc(var(--crane) * .34);border:2px solid var(--ink-pen);border-top:0;border-radius:0 0 7px 7px;transform:translateX(-50%)}
 .hr-hook.is-ahead{opacity:.55}
-.hr-hook.hr-crane{background-image:url('/art/kit/crane-hang-3.webp');background-size:contain;cursor:default}
+.hr-hook.hr-crane{background:url('/art/kit/crane-hang-3.webp') center bottom/contain no-repeat;cursor:default}
+.hr-hook.hr-crane::before{display:none}
 .hr-hook.hr-crane[data-n='1']{background-image:url('/art/kit/crane-hang-1.webp')}
 .hr-hook.hr-crane[data-n='2']{background-image:url('/art/kit/crane-hang-2.webp')}
 /* Day letters under each hook, so an empty week still reads as a week. */
 .hr-hook{position:relative}
 .hr-hook i{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:700 var(--fs-label)/1 var(--sans);font-style:normal;color:var(--ink-soft)}
 .hr-hook.is-today i{color:var(--gold)}
-.hr-hook.is-today:not(.hr-crane){background:url('/art/kit/hook-empty.webp') center top/auto 36% no-repeat,url('/art/kit/tile-half.webp') center 34%/56% auto no-repeat}
+.hr-hook.is-today:not(.hr-crane){background:url('/art/kit/tile-half.webp') center 34%/56% auto no-repeat}
 /* The door */
 .home-door{align-self:end;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);justify-items:start;max-width:calc(100% - var(--sayo-h) * .62 - var(--s-6));padding-bottom:var(--s-6)}
 .home-front .dateline{margin:0 0 var(--s-1)}
@@ -32,10 +41,10 @@
 .home-go:focus-visible{outline:none !important;box-shadow:inset 0 0 0 4px var(--sky),inset 0 0 0 7px var(--blue-deeper) !important}
 .is-night .dateline{color:var(--ink) !important}
 /* SHIRO's note: the contest's paper slip, hung on one hook. */
-.home-note{position:relative;width:min(100%,440px);border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
+.home-note{position:relative;width:min(100%,440px);border:1.5px solid var(--ink-pen);border-radius:18px;background:var(--sheet);box-shadow:var(--card-shadow);padding:var(--s-5) var(--s-6)}
 .home-note{margin-top:var(--s-6)}
-.home-note::before{content:'';position:absolute;left:18px;top:-48px;width:15px;height:46px;background:url('/art/kit/hook-empty.webp') center/contain no-repeat;transform:rotate(-6deg)}
-.home-note>*{margin-inline:-14px}
+.home-note::before{content:'';position:absolute;left:28px;top:-16px;width:12px;height:34px;border:2px solid var(--ink-pen);border-radius:7px;background:transparent;transform:rotate(-6deg)}
+.home-note>*{margin-inline:0}
 .hn-from{font-size:var(--fs-label);font-weight:700;color:var(--gold-text);margin-block:0 var(--s-1)}
 .hn-say{font-size:var(--fs-body);line-height:1.4;margin-block:0 var(--s-2);color:var(--ink)}
 .hn-cal{font-size:var(--fs-meta);color:var(--ink);margin-block:0 var(--s-1)}
@@ -54,9 +63,9 @@
  .home-door{grid-template-columns:max-content minmax(340px,440px);grid-template-areas:'front .' 'note day';column-gap:var(--s-7);align-items:end;align-self:center}
  .home-greet{font-size:54px}
  .home-front{grid-area:front}.home-note{grid-area:note}
- .home-day{grid-area:day;align-self:stretch;justify-self:stretch;margin-top:var(--s-6);display:block;position:relative;border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
- .home-day::before{content:'';position:absolute;left:18px;top:-48px;width:15px;height:46px;background:url('/art/kit/hook-empty.webp') center/contain no-repeat;transform:rotate(4deg)}
- .home-day>*{margin-inline:-14px}
+ .home-day{grid-area:day;align-self:stretch;justify-self:stretch;margin-top:var(--s-6);display:block;position:relative;border:1.5px solid var(--ink-pen);border-radius:18px;background:var(--sheet);box-shadow:var(--card-shadow);padding:var(--s-5) var(--s-6)}
+ .home-day::before{content:'';position:absolute;left:28px;top:-16px;width:12px;height:34px;border:2px solid var(--ink-pen);border-radius:7px;background:transparent;transform:rotate(4deg)}
+ .home-day>*{margin-inline:0}
  .hd-label{font-size:var(--fs-label);font-weight:700;color:var(--gold-text);margin:0 0 var(--s-1)}
  .hd-frog{font-size:var(--fs-body);line-height:1.35;color:var(--ink);margin:0 0 var(--s-4);font-weight:600}
  .hd-next{margin:0;padding-left:0;list-style:none;font-size:var(--fs-ui);line-height:1.4;color:var(--ink)}
@@ -68,12 +77,12 @@
    grows with the screen so the door reaches toward Sayo on very wide walls. */
 @media (min-width:1900px) and (min-height:820px){
  .home-door{grid-template-columns:max-content minmax(400px,540px);grid-template-areas:'front day' 'note day';column-gap:clamp(64px,5vw,140px)}
- .home-day{align-self:start;margin-top:0;padding:0;border:0;border-image:none;width:100%}
+ .home-day{align-self:start;margin-top:0;padding:0;border:0;border-image:none;width:100%;background:transparent;box-shadow:none}
  .home-day::before{display:none}
  .home-day>*{margin-inline:0}
  .hd-label{margin:0 0 var(--s-2)}
  .hd-frog,.hd-next li{display:flex;align-items:center;min-height:56px;margin:0 0 var(--s-2);padding:var(--s-2) var(--s-3);
-  border-style:solid;border-width:0 22px 0 14px;border-image:url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch;color:var(--ink)}
+  border:1.5px solid var(--ink-line);border-radius:10px;background:var(--sheet);color:var(--ink)}
  .hd-frog{font-size:26px;font-weight:600;min-height:64px;margin-bottom:var(--s-5)}
  .hd-next{font-size:var(--fs-body)}
  .hd-next li+li{margin-top:0}
