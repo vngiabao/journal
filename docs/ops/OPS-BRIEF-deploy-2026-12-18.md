@@ -51,7 +51,7 @@ Stop at the first error and report it. Don't edit code. Never print or commit se
 2. `git status --short`: tracked files must show no changes. Untracked docs and build-check files are fine; they
    aren't in `dist/`.
 3. `git fetch origin`, then
-   `git merge-base --is-ancestor origin/main redesign-board-journal-pups && echo FF-OK`. It must print FF-OK.
+   `git merge-base --is-ancestor origin/main redesign-board-journal-pups; if ($LASTEXITCODE -eq 0) { "FF-OK" }` (PowerShell 5.1 has no `&&`). It must print FF-OK.
 4. `git log --oneline ecad7b3..redesign-board-journal-pups -- src public worker` must print nothing. If it prints
    anything, stop and report.
 5. `npm test`: expect 157 passed.
