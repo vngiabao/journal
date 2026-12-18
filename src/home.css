@@ -25,7 +25,7 @@
 /* SHIRO's note: the contest's paper slip, hung on one hook. */
 .home-note{position:relative;width:min(100%,440px);border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
 .home-note::before{content:'';position:absolute;left:-14px;top:-62px;width:15px;height:46px;background:url('/art/kit/hook-empty.webp') center/contain no-repeat;transform:rotate(-6deg)}
-.home-note>*{margin-inline:-16px}
+.home-note>*{margin-inline:-24px}
 .hn-from{font-size:var(--fs-label);font-weight:700;color:var(--gold-text);margin-block:0 var(--s-1)}
 .hn-say{font-size:var(--fs-body);line-height:1.4;margin-block:0 var(--s-2);color:var(--ink)}
 .hn-cal{font-size:var(--fs-meta);color:var(--ink);margin-block:0 var(--s-1)}
