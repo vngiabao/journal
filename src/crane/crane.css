@@ -569,11 +569,12 @@ main:has(> .home-page) > .page-footer{display:none}
 .button:not(.secondary):focus-visible { outline: 3px solid var(--sky) !important; outline-offset: -7px !important; }
 
 /* Today, Bao's pick B (Dec 18: "today also B"): on wide windows the step card stays narrow and SHIRO's suggestions
-   sit in a column beside it, level with the card. */
-@media (min-width:1500px){
-  #main .today-page.has-ritual{display:grid;grid-template-columns:minmax(0,1080px) minmax(340px,560px);column-gap:var(--s-7);align-items:start}
+   sit in a column beside it, level with the card. From 1760 px only (below that the card would cramp); the card
+   takes the rest of the row so both edges meet the page's right edge. */
+@media (min-width:1760px){
+  #main .today-page.has-ritual{display:grid;grid-template-columns:minmax(0,1fr) clamp(464px,24vw,640px);column-gap:var(--s-7);align-items:start}
   #main .today-page.has-ritual > .today-top,#main .today-page.has-ritual > .bond-strip-wrap{grid-column:1 / -1}
-  #main .today-page.has-ritual > .ritual-card{grid-column:1}
+  #main .today-page.has-ritual > .ritual-card{grid-column:1;max-width:none}
   #main .today-page.has-ritual > .shiro-suggests{grid-column:2;grid-row:3;margin-top:0;max-width:none}
   #main .today-page.has-ritual > .shiro-suggests .ss-row{flex-wrap:wrap}
   #main .today-page.has-ritual > .shiro-suggests .ss-text{flex-basis:100%}
