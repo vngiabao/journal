@@ -26,7 +26,7 @@ export function companionFor(state:State,now:string):{mood:Mood;line:string}{
  // Night (Dec 18 upgrade): one voice on Home and Today. Close the day if it's open, otherwise rest.
  // After midnight the day has already turned: the evening check-in is gone and Today opens the morning plan, so
  // Sayo only sends you to rest (never to a check-in the page no longer offers).
- if(hour<5)return {mood:'rest',line:'It’s late. Sleep now; I’ll have the morning ready.'};
+ if(hour<5)return {mood:'rest',line:'Sleep now. I’ll have the morning ready.'};
  if(hour>=21)return (state.rituals??[]).find(r=>r.date===now)?.evening?{mood:'rest',line:'Rest well. I’ll keep today safe until morning.'}:{mood:'rest',line:'Two minutes to close the day, then rest. I’ll keep it safe.'};
  if(daily.length&&kept===daily.length)return {mood:'cheer',line:`Every promise kept today${name?`, ${name}`:''}! I’ll carry this one to the archive myself.`};
  if(hard)return {mood:'comfort',line:'Hard days are part of the road too. One small promise today is plenty.'};
