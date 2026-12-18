@@ -454,7 +454,7 @@ h3 { font-size: 21px !important; }
    Tags stay square on desktop so every title has its room; the card's frame follows the board (no empty frame). */
 .bingo-card{container-type:inline-size}
 .bingo-card .goal-tile{aspect-ratio:1 !important}
-@container (max-width:1240px){.bingo-card .classic-board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:4/3 !important}}
+@container (max-width:1189px){.bingo-card .classic-board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:4/3 !important}}
 @media (max-width:650px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:auto !important}
  .bingo-card .cell-name{display:-webkit-box !important;-webkit-line-clamp:3;font:500 var(--fs-label)/1.2 var(--sans);color:var(--ink)}.bingo-card .cell-short{display:none !important}}
 .shiro-suggests{max-width:1100px}
@@ -464,7 +464,7 @@ main:has(> .home-page){max-width:none !important;margin:0 !important}
 .home-page{min-height:100vh}
 /* Home is one window: the page footer (privacy, version) stays on the other pages, so nothing sits under the wall. */
 main:has(> .home-page) > .page-footer{display:none}
-@media (max-width:720px){main:has(> .home-page){padding:0 !important}.home-page{min-height:calc(100vh - var(--tabbar-h,72px))}}
+@media (max-width:720px){main:has(> .home-page){padding:0 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom)) !important}.home-page{min-height:calc(100dvh - 60px - var(--tabbar-h) - env(safe-area-inset-bottom))}}
 /* The step's art never pushes the choices under the pinned action row: smaller on the phone and on short windows. */
 @media (max-width:650px){#main .ritual-card img.rs-art{height:64px !important;width:auto !important}}
 @media (min-width:1000px) and (max-height:760px){#main .ritual-card img.rs-art{height:120px !important}}
@@ -476,3 +476,9 @@ main:has(> .home-page) > .page-footer{display:none}
  #main .ritual-card .rs-main{display:contents}
  #main .ritual-card .rs-controls{padding:var(--s-5) var(--rs-pad) 0}
  #main .ritual-card .rs-foot{margin:var(--s-5) 0 0}}
+/* Phone board: the card keeps the page's 16px edge and the "closest" line wraps inside it. Short desktop windows:
+   the step's art sits under its words (not pushed to the panel's foot, under the pinned row), and the pinned row
+   starts at the step column's edge so it never covers the question panel's corner. */
+@media (max-width:650px){.bingo-card{margin-inline:0 !important}.board-tally .closest{flex-basis:100%;overflow-wrap:anywhere}}
+@media (min-width:651px){#main .ritual-card .rs-foot{margin-left:0 !important;padding-left:0 !important}}
+@media (min-width:1000px) and (max-height:760px){#main .ritual-card .rs-art{margin-top:var(--s-2) !important}}
