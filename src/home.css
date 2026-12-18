@@ -51,7 +51,8 @@
    beside the door, so the window is used and the next step is in sight. Hidden below 1500 x 820, where the door alone fits. */
 .home-day{display:none}
 @media (min-width:1500px) and (min-height:820px){
- .home-door{grid-template-columns:max-content minmax(340px,440px);grid-template-areas:'front .' 'note day';column-gap:var(--s-7);align-items:end}
+ .home-door{grid-template-columns:max-content minmax(340px,440px);grid-template-areas:'front .' 'note day';column-gap:var(--s-7);align-items:end;align-self:center}
+ .home-greet{font-size:54px}
  .home-front{grid-area:front}.home-note{grid-area:note}
  .home-day{grid-area:day;align-self:stretch;justify-self:stretch;margin-top:var(--s-6);display:block;position:relative;border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
  .home-day::before{content:'';position:absolute;left:18px;top:-48px;width:15px;height:46px;background:url('/art/kit/hook-empty.webp') center/contain no-repeat;transform:rotate(4deg)}
@@ -61,3 +62,5 @@
  .hd-next{margin:0;padding-left:0;list-style:none;font-size:var(--fs-ui);line-height:1.4;color:var(--ink)}
  .hd-next li+li{margin-top:var(--s-1)}
 }
+/* Very large screens: the door (greeting, notes, the day) grows with the wall, so it reads in proportion. */
+@media (min-width:2200px) and (min-height:1100px){.home-door{zoom:1.25}}
