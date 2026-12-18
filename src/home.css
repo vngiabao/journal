@@ -44,6 +44,6 @@
 /* Sayo */
 .home-sayo{position:absolute;right:clamp(16px,3vw,72px);bottom:0;height:var(--sayo-h);pointer-events:none}
 .home-sayo img{height:100%;width:auto;display:block}
-.is-night .home-sayo{height:calc(var(--sayo-h) * .62)}
+@media (min-width:721px){.is-night .home-sayo{height:calc(var(--sayo-h) * .62)}}
 @media (max-width:1100px){.home-page{--sayo-h:min(46vh,420px)}.home-door{max-width:100%;padding-right:calc(var(--sayo-h) * .62)}}
 @media (max-width:720px){.home-page{margin:0;padding:var(--s-5);--crane:40px}.home-door{padding-right:0;max-width:100%}.home-sayo{top:6px;bottom:auto;right:8px;height:118px}.home-rail{margin-right:96px}.home-front{padding-right:0}.home-greet{font-size:34px}}
