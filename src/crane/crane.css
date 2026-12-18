@@ -565,4 +565,5 @@ main:has(> .home-page) > .page-footer{display:none}
 /* Keyboard focus shows inside the octagon (the clip would cut an outside ring). */
 .button.secondary:focus-visible, .todo-add .button:focus-visible, .training .button:focus-visible, button.filters:focus-visible,
 .filter-button:focus-visible, .promises .button:focus-visible, .empty-commitments .button:focus-visible, .ss-row .ss-add:focus-visible,
-.sidebar nav .current:focus-visible, .button:not(.secondary):focus-visible { outline: 3px solid var(--sky) !important; outline-offset: -7px !important; }
+.sidebar nav .current:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: -7px !important; }
+.button:not(.secondary):focus-visible { outline: 3px solid var(--sky) !important; outline-offset: -7px !important; }

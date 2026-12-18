@@ -106,3 +106,10 @@
 .hr-hook:not(.is-today)::before,.hr-hook.hr-crane::before{display:none}
 .hr-hook.is-today:not(.hr-crane)::after{inset:28% 18% 6%}
 @media (max-width:720px){.home-page{--crane:40px}}
+/* SHIRO's note is a scroll again (Bao's picked comp; settled by the Brain, Dec 18: drawn in code). Its top-left and
+   bottom-right corners roll up as paper curls, in place of the clip. */
+.home-note{border-radius:6px 14px 6px 14px}
+.home-note::before{left:-2px;top:-2px;width:26px;height:22px;transform:none;border:1.5px solid var(--ink-pen);border-radius:2px 60% 2px 60% / 2px 70% 2px 70%;
+ background:linear-gradient(135deg,var(--sky-2) 0 30%,var(--sheet) 75%)}
+.home-note::after{content:'';position:absolute;right:-2px;bottom:-2px;width:26px;height:22px;border:1.5px solid var(--ink-pen);border-radius:60% 2px 60% 2px / 70% 2px 70% 2px;
+ background:linear-gradient(315deg,var(--sky-2) 0 30%,var(--sheet) 75%);pointer-events:none}
