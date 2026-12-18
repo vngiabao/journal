@@ -91,3 +91,18 @@
 }
 /* Very large screens: the door (greeting, notes, the day) grows with the wall, so it reads in proportion. */
 @media (min-width:2200px) and (min-height:1100px){.home-door{zoom:1.25;grid-template-columns:max-content minmax(400px,600px)}}
+
+/* Layout pass (Dec 18, round 3): all seven days hang on the rail, larger, so the wall carries the week. Kept days hang
+   a sea or navy crane, missed days a white one, days ahead a pale one, and today (not yet kept) the half-folded one.
+   The crane art carries its own clip, so the drawn hook steps aside wherever art hangs. */
+.home-page{--crane:clamp(64px,6.2vw,128px)}
+.home-rail{background-size:100% 8px;background-position:center 3px}
+.hr-hook{height:calc(var(--crane) * 1.7);background-position:center top;background-size:contain;background-repeat:no-repeat}
+.hr-hook.hr-crane{background-image:url('/art/kit/crane-hang-3.webp')}
+.hr-hook.hr-crane[data-n='1']{background-image:url('/art/kit/crane-hang-2.webp')}
+.hr-hook.hr-crane[data-n='2']{background-image:url('/art/kit/crane-hang-3.webp')}
+.hr-hook:not(.hr-crane):not(.is-today):not(.is-ahead){background-image:url('/art/kit/crane-hang-1.webp')}
+.hr-hook.is-ahead{background-image:url('/art/kit/crane-hang-4.webp');opacity:.6}
+.hr-hook:not(.is-today)::before,.hr-hook.hr-crane::before{display:none}
+.hr-hook.is-today:not(.hr-crane)::after{inset:28% 18% 6%}
+@media (max-width:720px){.home-page{--crane:40px}}

@@ -540,3 +540,29 @@ main:has(> .home-page) > .page-footer{display:none}
 /* Short desktop windows: the step card's action row stays in the flow, so it never covers the field above it. */
 @media (min-width:721px) and (max-height:760px) { #main .ritual-card .rs-foot { position: static !important; } }
 .ritual-note .button.secondary::before { display: none; } /* the day's one filled step stays a filled navy octagon */
+
+/* Layout pass (Dec 18, round 3): the board is a framed wall of 36 tags; each tag hangs from a hook (a stem into its
+   punched hole). The frame is two drawn lines with a bolt at each corner. */
+.bingo-card .classic-board {
+  padding: 20px 18px 18px !important; border: 3px solid var(--blue) !important; border-radius: 14px;
+  background:
+    radial-gradient(circle at 12px 12px, var(--blue) 0 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--blue) 0 3.5px, transparent 4px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--blue) 0 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--blue) 0 3.5px, transparent 4px),
+    var(--sheet-2) !important;
+  box-shadow: inset 0 0 0 5px var(--sheet), inset 0 0 0 6.5px var(--ink-line);
+}
+.bingo-card .goal-tile { background: linear-gradient(var(--ink-pen), var(--ink-pen)) 50% 0 / 2px 8px no-repeat, radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--sheet) !important; }
+.bingo-card .goal-tile.ring-1 { background: linear-gradient(var(--ink-pen), var(--ink-pen)) 50% 0 / 2px 8px no-repeat, radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--sky) !important; }
+.bingo-card .goal-tile.ring-2 { background: linear-gradient(var(--ink-pen), var(--ink-pen)) 50% 0 / 2px 8px no-repeat, radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--blush) !important; }
+.board-tools-toggle { margin-left: auto; min-height: 44px; font-size: var(--fs-meta); }
+
+/* Today: the step card is narrower, so its two columns hold their content instead of spreading across the window. */
+#main .ritual-card { max-width: 1080px; }
+@media (min-width:721px) and (max-height:760px) { #main .rs-main { padding-top: var(--s-5) !important; gap: var(--s-4) !important; } }
+
+/* Keyboard focus shows inside the octagon (the clip would cut an outside ring). */
+.button.secondary:focus-visible, .todo-add .button:focus-visible, .training .button:focus-visible, button.filters:focus-visible,
+.filter-button:focus-visible, .promises .button:focus-visible, .empty-commitments .button:focus-visible, .ss-row .ss-add:focus-visible,
+.sidebar nav .current:focus-visible, .button:not(.secondary):focus-visible { outline: 3px solid var(--sky) !important; outline-offset: -7px !important; }
