@@ -92,7 +92,6 @@ em, i, cite { font-style: normal; }
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: var(--sheet); border: 1.5px solid var(--ink-line); border-radius: 14px;
 }
-.speech::after { display: none !important; }
 .speech cite { color: var(--gold-text); font-weight: 700; }
 
 /* ---------- The board: the crane wall ---------- */
@@ -104,7 +103,6 @@ em, i, cite { font-style: normal; }
 .bingo-lines line { stroke: var(--gold); }
 
 /* ---------- Scenes: the night paintings give way to the washi room ---------- */
-.scene-hero { --scene: url('/art/kit/home-ground.webp') !important; }
 
 /* ---------- The journal: the navy cloth cover from the kit, white leaves ---------- */
 .book {
@@ -492,3 +490,53 @@ main:has(> .home-page) > .page-footer{display:none}
 /* Code chrome (Bao, Dec 18: "for the ones with text or interactive on it, it supposed to be done with code"):
    the current place in the sidebar is a white tab drawn in code on the navy bar. */
 .sidebar nav .current, .sidebar-bottom .current { background: var(--sheet) !important; border-radius: 10px !important; box-shadow: inset 0 0 0 1.5px var(--ink-line) !important; }
+
+/* ===== The crane wall, drawn in code (Dec 18, after Bao's rule "for the ones with text or interactive on it, it
+   supposed to be done with code"; design review: rebuild the contest's world, not plain boxes) ===== */
+
+/* Outlined buttons and the current place: the contest's navy octagon ring, drawn as two clipped layers. */
+.button.secondary, .todo-add .button, .training .button, .settings-section .button:not(.danger-button),
+.bingo-card ~ * .button, button.filters, .filter-button, .promises .button, .empty-commitments .button, .ss-row .ss-add,
+.sidebar nav .current, .sidebar-bottom .current {
+  position: relative; isolation: isolate; border: 0 !important; border-radius: 0 !important;
+  background: var(--blue) !important; clip-path: polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px) !important; box-shadow: none !important;
+}
+.button.secondary::before, .todo-add .button::before, .training .button::before, .settings-section .button:not(.danger-button)::before,
+.bingo-card ~ * .button::before, button.filters::before, .filter-button::before, .promises .button::before, .empty-commitments .button::before,
+.ss-row .ss-add::before, .sidebar nav .current::before, .sidebar-bottom .current::before {
+  content: ''; position: absolute; inset: 3px; z-index: -1; background: var(--sheet); clip-path: polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button.secondary:not(:disabled):hover::before, .todo-add .button:not(:disabled):hover::before, .ss-row .ss-add:hover::before,
+  button.filters:hover::before, .filter-button:hover::before, .promises .button:hover::before, .training .button:hover::before { background: var(--sky); }
+}
+.button.secondary:active, .todo-add .button:active, .ss-row .ss-add:active, button.filters:active, .promises .button:active { transform: translateY(1px); }
+.button.secondary:disabled, .todo-add .button:disabled, .training .button:disabled { background: var(--line-strong) !important; color: var(--ink-soft) !important; cursor: not-allowed; }
+
+/* Rows: a paper strip with a folded top corner and a soft curl at the foot, in the ice paper. */
+.todo-list > li:not(.rewrite-row), .promise-list > .promise, .exercise-list > li, .ss-row, .home-day .hd-frog, .home-day .hd-next li {
+  position: relative;
+  background: linear-gradient(135deg, var(--paper-deep) 0 11px, var(--ink-line) 11px 12.5px, transparent 12.5px), var(--sheet-2) !important;
+  border: 1.5px solid var(--ink-line) !important;
+  border-radius: 3px 3px 16px 3px !important;
+}
+.home-day .hd-frog { background: linear-gradient(135deg, var(--paper-deep) 0 11px, var(--ink-line) 11px 12.5px, transparent 12.5px), var(--sheet) !important; border-color: var(--ink-pen) !important; }
+
+/* Check rings: an ink circle; a kept one fills green. Hover hints the green. */
+@media (hover: hover) and (pointer: fine) { .check-action:not(.checked):hover .check-box, li:not(.done) > .check-action:hover .check-box { border-color: var(--green) !important; } }
+
+/* Sayo's bubble keeps its tail, drawn in code. */
+.speech::after { content: ''; position: absolute; right: -9px; bottom: 22px; width: 16px; height: 16px; background: var(--sheet); border: 1.5px solid var(--ink-line); border-left: 0; border-bottom: 0; transform: rotate(45deg); }
+
+/* The board: a compact 6x6 of tags; each hangs from a drawn hook, and its crane shows the state (art, never under
+   the words): kept = the folded crane, in motion = the half-folded one, waiting = an empty hook. */
+.bingo-card .goal-tile { aspect-ratio: auto !important; min-height: 132px; padding: 30px 12px 12px !important; }
+@container (max-width:1189px) { .bingo-card .goal-tile { aspect-ratio: auto !important; min-height: 140px; } }
+.bingo-card .goal-tile { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.bingo-card .goal-tile.status-active::after { content: ''; position: absolute; right: 8px; bottom: 8px; width: 38px; height: 30px; background: url('/art/kit/tile-half.webp') center / contain no-repeat; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .bingo-card .goal-tile:hover { box-shadow: inset 0 0 0 2px var(--gold), var(--card-shadow) !important; transform: translateY(-1px); } }
+.bingo-card .goal-tile { transition: transform .16s var(--ease-out, ease-out), box-shadow .16s var(--ease-out, ease-out); }
+
+/* Short desktop windows: the step card's action row stays in the flow, so it never covers the field above it. */
+@media (min-width:721px) and (max-height:760px) { #main .ritual-card .rs-foot { position: static !important; } }
+.ritual-note .button.secondary::before { display: none; } /* the day's one filled step stays a filled navy octagon */

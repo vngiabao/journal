@@ -19,7 +19,9 @@
 /* This week: Monday to Sunday on the painted rail. A crane for each day shown up, half-folded paper for today until
    then, an empty hook for the rest. */
 .home-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;padding-top:10px;margin-top:24px;margin-right:calc(var(--sayo-h) * .2);
- background:linear-gradient(var(--ink-pen),var(--ink-pen)) center 7px/100% 2.5px no-repeat}
+ background:repeating-linear-gradient(115deg,var(--blue) 0 3px,var(--sky-2) 3px 5px) center 4px/100% 6px no-repeat;position:relative}
+.home-rail::before,.home-rail::after{content:'';position:absolute;top:-1px;width:16px;height:16px;border-radius:50%;background:var(--sheet);border:3px solid var(--blue)}
+.home-rail::before{left:-6px}.home-rail::after{right:-6px}
 .hr-hook{width:var(--crane);height:calc(var(--crane) * 1.3)}
 /* The hook, drawn in code: a J of ink from the rail. Kept days hang the crane art below it. */
 .hr-hook::before{content:'';position:absolute;left:50%;top:6px;width:9px;height:calc(var(--crane) * .34);border:2px solid var(--ink-pen);border-top:0;border-radius:0 0 7px 7px;transform:translateX(-50%)}
@@ -32,7 +34,7 @@
 .hr-hook{position:relative}
 .hr-hook i{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:700 var(--fs-label)/1 var(--sans);font-style:normal;color:var(--ink-soft)}
 .hr-hook.is-today i{color:var(--gold)}
-.hr-hook.is-today:not(.hr-crane){background:url('/art/kit/tile-half.webp') center 34%/56% auto no-repeat}
+.hr-hook.is-today:not(.hr-crane)::after{content:'';position:absolute;inset:34% 22% 0;background:url('/art/kit/tile-half.webp') center top/contain no-repeat;pointer-events:none}
 /* The door */
 .home-door{align-self:end;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-6);justify-items:start;max-width:calc(100% - var(--sayo-h) * .62 - var(--s-6));padding-bottom:var(--s-6)}
 .home-front .dateline{margin:0 0 var(--s-1)}
