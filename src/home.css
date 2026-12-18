@@ -113,3 +113,8 @@
  background:linear-gradient(135deg,var(--sky-2) 0 30%,var(--sheet) 75%)}
 .home-note::after{content:'';position:absolute;right:-2px;bottom:-2px;width:26px;height:22px;border:1.5px solid var(--ink-pen);border-radius:60% 2px 60% 2px / 70% 2px 70% 2px;
  background:linear-gradient(315deg,var(--sky-2) 0 30%,var(--sheet) 75%);pointer-events:none}
+
+/* Bao's pick B (Dec 18: "B stretch element better and less blank space"): the rail grows down, bigger cranes on
+   longer hooks, so the wall carries the week. And "sayo too big": Sayo comes down about a quarter. */
+@media (min-width:721px){.home-page{--crane:clamp(80px,8.4vw,176px);--sayo-h:min(48vh,480px)}.hr-hook{height:calc(var(--crane) * 1.9)}}
+@media (min-width:721px) and (max-width:1100px){.home-page{--sayo-h:min(38vh,340px)}}

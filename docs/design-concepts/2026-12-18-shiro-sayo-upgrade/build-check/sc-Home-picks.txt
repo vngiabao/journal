@@ -1,0 +1,35 @@
+1366x650: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 50% empty (biggest gap 31% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 55% empty (biggest gap 33% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 67% empty (biggest gap 50% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
+390x844: 1 font(s), 4 size(s), 7 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 25% empty (biggest gap 10% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\390x844.jpg
+
+WARN text-colours @ 1366x650: 8 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 1366x650: 1 left edge(s) nearly line up but miss: 24px vs 32px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+FAIL dead-space @ 1366x650: The first screen has an empty block of 31% of the screen (top-right); 50% of it is empty in all.
+  fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
+WARN narrow-strip @ 1366x650: Content spans 51% of the window width.
+  fix: Bao: no narrow strip on a big window. Widen, or add columns.
+WARN text-colours @ 1920x880: 8 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 1920x880: 1 left edge(s) nearly line up but miss: 24px vs 32px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+FAIL dead-space @ 1920x880: The first screen has an empty block of 33% of the screen (top-middle); 55% of it is empty in all.
+  fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
+WARN narrow-strip @ 1920x880: Content spans 36% of the window width.
+  fix: Bao: no narrow strip on a big window. Widen, or add columns.
+WARN text-colours @ 2560x1180: 8 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 2560x1180: 2 left edge(s) nearly line up but miss: 24px vs 32px; 322px vs 327px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+FAIL dead-space @ 2560x1180: The first screen has an empty block of 50% of the screen (top-middle); 67% of it is empty in all.
+  fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
+WARN narrow-strip @ 2560x1180: Content spans 31% of the window width.
+  fix: Bao: no narrow strip on a big window. Widen, or add columns.
+WARN text-colours @ 390x844: 7 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 390x844: 1 left edge(s) nearly line up but miss: 20px vs 23px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+
+RESULT: 3 FAIL, 11 WARN. Not done. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check at full size: the numbers are the floor, not the grade.

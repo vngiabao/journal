@@ -163,6 +163,9 @@ components:
 - **Bao said:** "I like first one more, but the color of the left bar and main should be a bit closer to the old
   reboot" (Home comps; he picked the morning one). Only the sidebar and main background colours move toward the old
   Reboot. The sidebar stays deep navy (Dec 1: "i like the darker blue better").
+- **Bao said:** "in both home sayo too big. B stretch element better and less blank space. today also B" (the
+  sheet for Bao). Home: the rail grows down (bigger cranes, longer hooks) and Sayo is smaller. Today: from 1500 px
+  wide the step card stays narrow and SHIRO's suggestions sit in a column beside it.
 
 ## Overview
 
