@@ -12,7 +12,8 @@ export const TOUR_FOR_PAGE:Record<string,TourId>={Today:'today',Journal:'journal
 export const TOUR_NAMES:Record<TourId,string>={today:'Today',journal:'Journal',horizon:'Horizon',progress:'Your line',review:'Weekly and monthly review',board:'Your board'};
 const keyOf=(id:TourId)=>id==='today'?'reboot-tour-v1':`reboot-tour-${id}`;
 export const TOUR_KEYS=(['today','journal','horizon','progress','review','board'] as TourId[]).map(keyOf);
-export const tourSeen=(id:TourId='today')=>{try{return localStorage.getItem(keyOf(id))==='done';}catch{return true;}};
+// Dev only: ?tour=off lets screen checks see a page without the first-visit tour on top.
+export const tourSeen=(id:TourId='today')=>{if(import.meta.env.DEV&&new URLSearchParams(location.search).get('tour')==='off')return true;try{return localStorage.getItem(keyOf(id))==='done';}catch{return true;}};
 const markSeen=(id:TourId)=>{try{localStorage.setItem(keyOf(id),'done');}catch{/* private browsing: it may show again next visit */}};
 // With no id, the tour for whatever page is open.
 export const startTour=(id?:TourId)=>window.dispatchEvent(new CustomEvent('reboot-tour',{detail:id}));
