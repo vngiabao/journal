@@ -16,6 +16,7 @@ import {Review} from './Review';
 import {Settings} from './Settings';
 import {Today} from './Today';
 import {Home} from './Home';
+import {PageBoundary} from './PageBoundary';
 import {Chibi,type ChibiPose} from './Art';
 import {PocketPets,usePocketPets} from './Pet';
 import {burst,inkStamp,installHoverPhysics} from './delight';
@@ -137,6 +138,7 @@ export default function App(){
    <nav className="tabbar" aria-label="Sections">{nav.filter(([key])=>key!=='Home').map(([key,,short,Icon])=>{const on=navKey(page)===key;return <button key={key} className={on?'current':''} aria-current={on?'page':undefined} onClick={()=>go(key)}><Icon size={22} strokeWidth={1.5}/><span>{short}</span></button>;})}</nav>
    <main id="main" key={page} ref={mainRef} className={page==='Horizon'||page==='Home'?'wide page-enter':'page-enter'}>
     {error&&<div className="error-banner" role="alert">{error}<button onClick={()=>setError('')}>Dismiss</button></div>}
+    <PageBoundary page={page}>
     {page==='Reboot Board'?<Board state={state} mutate={mutate} now={now}/>
     :page==='Journey'||page==='Review'?<><div className="page-heading"><h1>Progress<span className="title-period">.</span></h1><p>{page==='Journey'?'Doubt, small wins, restarts, breakthroughs. The line is uneven on purpose.':'Consistency, effort, results, and how it felt. None of it is a score.'}</p></div>
      <div className="segmented progress-tabs" role="group" aria-label="Progress views">{([['Journey','Your line'],['Review','Review']] as const).map(([k,n])=><button key={k} type="button" aria-pressed={page===k} className={page===k?'selected':''} onClick={()=>go(k)}>{n}</button>)}</div>
@@ -146,6 +148,7 @@ export default function App(){
     :page==='Settings'?<Settings state={state} mutate={mutate} replace={persist} now={now}/>
     :page==='Home'?<Home state={state} now={now} go={go}/>
     :<Today state={state} mutate={mutate} now={now} go={go}/>}
+    </PageBoundary>
     <footer className="page-footer"><span>Project Reboot</span><span>A personal commitment. An ongoing story.</span></footer>
    </main>
   </div>
