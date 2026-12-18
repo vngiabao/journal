@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reboot colours: before, after, and the old Reboot (1920)</title>
+<style>
+ body{margin:0;padding:40px;background:#eef2f6;color:#183048;font:18px/1.5 "Zen Maru Gothic",system-ui,sans-serif}
+ h1{font-size:32px;margin:0 0 8px}
+ p.lede{font-size:20px;margin:0 0 32px;max-width:76ch}
+ h2{font-size:24px;margin:40px 0 16px}
+ .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+ figure{margin:0}
+ figcaption{font-size:18px;margin:0 0 8px;font-weight:700}
+ img{display:block;width:100%;height:auto;border:1px solid #c9d6e2;border-radius:8px;background:#fff}
+ code{font-size:16px}
+</style>
+</head>
+<body>
+<h1>Sidebar and main colours, a bit closer to the old Reboot</h1>
+<p class="lede">Bao: "I like first one more, but the color of the left bar and main should be a bit closer to the old
+reboot". Preview only: the change was injected into the test page, and no file has changed yet. Sidebar: the old
+navy gradient <code>#172c49 → #13243d</code>, without the paper-grain picture. Main background: <code>#f0f4f8</code>,
+halfway between today's <code>#f4f7fa</code> and the old <code>#edf1f7</code>, without the grain.</p>
+
+<h2>Today, 1920 × 1000</h2>
+<div class="row">
+ <figure><figcaption>Now</figcaption><img src="before-today-1920.png" alt="Today now"></figure>
+ <figure><figcaption>After (preview)</figcaption><img src="after-today-1920.png" alt="Today with the new colours"></figure>
+ <figure><figcaption>Old Reboot (Oct 12)</figcaption><img src="old-reboot-today-1920.png" alt="The old Reboot's Today"></figure>
+</div>
+
+<h2>Home, 1920 × 1000</h2>
+<div class="row">
+ <figure><figcaption>Now</figcaption><img src="before-home-1920.png" alt="Home now"></figure>
+ <figure><figcaption>After (preview)</figcaption><img src="after-home-1920.png" alt="Home with the new colours"></figure>
+ <figure><figcaption>Old Reboot had no Home; its Today is shown above</figcaption></figure>
+</div>
+<p>On Home the wall picture still covers the main background, so only the sidebar changes there. Under Bao's new
+rule (no text on a picture), the wall becomes code in the rebuild, and then the main colour shows on Home too.</p>
+</body>
+</html>
