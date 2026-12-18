@@ -443,3 +443,5 @@ h3 { font-size: 21px !important; }
    beside the greeting instead of disappearing (design review, Dec 18). */
 .rs-foot .rs-escape{margin-left:auto;font-size:var(--fs-small,16px)}
 @media (min-width:721px) and (max-height:760px){.has-ritual .sayo-corner img{max-height:104px;width:auto}.has-ritual .sayo-corner{transform:none}}
+/* Phone: the action row is pinned above the tab bar and slides over the step's content, so it keeps a solid sheet. */
+@media (max-width:720px){#main .ritual-card .rs-foot{background:var(--sheet) !important;box-shadow:0 -1px 0 var(--line) !important}}
