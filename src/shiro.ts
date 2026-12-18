@@ -33,3 +33,5 @@ export async function setShiroStatus(id:number,status:'accepted'|'dismissed'|'op
 
 // At night SHIRO's day is over: no suggestions and no calendar lines that already passed; only a short brief line.
 export const shiroNight=(hour:number)=>hour>=21||hour<5;
+// Local development only: ?hour=9 previews another time of day (never in production builds).
+export const hourNow=()=>{try{const h=import.meta.env.DEV?Number(new URLSearchParams(location.search).get('hour')??NaN):NaN;return Number.isInteger(h)&&h>=0&&h<24?h:new Date().getHours();}catch{return new Date().getHours();}};

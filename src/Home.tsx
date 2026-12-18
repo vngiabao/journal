@@ -5,7 +5,7 @@ import {label} from './dates';
 import {journey,dayLine} from './bond/journey';
 import {activeRitual,ritualOf,suggestFrog} from './ritual/rules';
 import {companionFor} from './Art';
-import {useShiro,shiroNight} from './shiro';
+import {useShiro,shiroNight,hourNow} from './shiro';
 import './home.css';
 
 // Home, the front door (Dec 18, 2026 upgrade; DESIGN-TASTE "Every site opens on a home screen"). The contest's crane
@@ -14,8 +14,6 @@ import './home.css';
 const FRAMES=[...[1,2,3,4,5,6].map(n=>[`/art/sayo/opening/in-${n}.webp`,.09] as const),...[1,2,3].map(n=>[`/art/sayo/opening/set-${n}.webp`,.12] as const)];
 const SEEN='reboot-home-moment';
 
-// Local development only: ?hour=9 previews another time of day (never in production builds).
-const hourNow=()=>{try{const h=import.meta.env.DEV?Number(new URLSearchParams(location.search).get('hour')):NaN;return Number.isInteger(h)&&h>=0&&h<24?h:new Date().getHours();}catch{return new Date().getHours();}};
 function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
 
 export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}){

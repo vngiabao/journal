@@ -14,6 +14,7 @@ import {BondJourney} from './bond';
 import {RitualCard,RitualNote} from './ritual/Ritual';
 import {activeRitual} from './ritual/rules';
 import {Companion,companionFor} from './Art';
+import {ShiroSuggests} from './ShiroSuggests';
 
 function SayoCorner({state,now}:{state:State;now:string}){
  const {mood,line}=companionFor(state,now);
@@ -63,6 +64,7 @@ export function Today({state,mutate,now,go}:{state:State;mutate:Mutate;now:strin
   :<div ref={doing} className="today-doing">
    <div ref={doCol} className="today-do">
     <TodayList state={state} mutate={mutate} now={now} closed={closed} training={gym}/>
+    {!closed&&<ShiroSuggests state={state} mutate={mutate} now={now}/>}
     {promisesLeft&&promises}
    </div>
    <aside ref={sideCol} className="today-side">
