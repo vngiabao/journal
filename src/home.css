@@ -118,3 +118,5 @@
    longer hooks, so the wall carries the week. And "sayo too big": Sayo comes down about a quarter. */
 @media (min-width:721px){.home-page{--crane:clamp(80px,8.4vw,176px);--sayo-h:min(48vh,480px)}.hr-hook{height:calc(var(--crane) * 1.9)}}
 @media (min-width:721px) and (max-width:1100px){.home-page{--sayo-h:min(38vh,340px)}}
+/* Short windows (1366x650-ish): the longer hooks would push SHIRO's note and Sayo off the first screen. */
+@media (min-width:721px) and (max-height:760px){.home-page{--crane:clamp(80px,min(8.4vw,17vh),176px)}.hr-hook{height:calc(var(--crane) * 1.3)}}
