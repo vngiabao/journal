@@ -15,6 +15,7 @@ import {RitualCard,RitualNote} from './ritual/Ritual';
 import {activeRitual} from './ritual/rules';
 import {Companion,companionFor} from './Art';
 import {ShiroSuggests} from './ShiroSuggests';
+import {hourNow} from './shiro';
 
 function SayoCorner({state,now}:{state:State;now:string}){
  const {mood,line}=companionFor(state,now);
@@ -30,7 +31,7 @@ export function Today({state,mutate,now,go}:{state:State;mutate:Mutate;now:strin
  const active=state.goals.filter(g=>g.status==='active').sort((a,b)=>Number(b.pinned)-Number(a.pinned)||a.priority-b.priority);
  // On gym days the session joins the to-do list as a task, kept ticked as you go.
  useEffect(()=>{if(needsWorkoutTask(state,now))mutate(s=>{ensureWorkoutTask(s,now);},'workout task');},[now]);
- const hour=new Date().getHours(),ritual=activeRitual(state,now,hour);
+ const hour=hourNow(),ritual=activeRitual(state,now,hour);
  // Skipping a check-in hides it for this visit only; it never counts as showing up, and it never nags.
  // Morning and evening are skipped separately, so skipping the morning doesn't hide the evening.
  const skipKey=`reboot-ritual-skip-${now}-${ritual??'none'}`,[skips,setSkips]=useState<Record<string,boolean>>({});
@@ -131,4 +132,4 @@ function useBalance(on:boolean){
  return {doCol,sideCol,left};
 }
 
-function greeting(name?:string){const h=new Date().getHours(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
+function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}

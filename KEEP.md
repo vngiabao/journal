@@ -34,6 +34,7 @@ Rows are taken from the recorded rulings in DESIGN-APPROVED.md, DESIGN.md ("The 
 | What | Bao's words, date |
 |---|---|
 | An AI image of Bao (the chibi Bao) | "i dont wanna have my ai image on it" (Nov 26) |
+| The bingo line drawn through the board (the count stays) | "Remove it" (Nov 30, contest chat, asked what the blue bingo line through the cranes is; the bingo count and Sayo's cheer stayed) |
 | A light, bright sidebar | "this is too bright" (Dec 1) |
 | An in-motion lock-in on the board | "i dont like the in motion lock in" (Nov 28) |
 | The word "reboot" used as the board's name or theme | "the word reboot has nothing to do with the board" (Nov 28) |

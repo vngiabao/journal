@@ -20,8 +20,8 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
  const hour=hourNow(),night=shiroNight(hour),j=journey(state,now),ritual=activeRitual(state,now,hour);
  const closed=!!ritualOf(state,now)?.evening,frog=suggestFrog(state,now);
  const rest=night?'/art/sayo/sayo-wind-down.webp':'/art/sayo/opening/hello.webp';
- const [items]=useShiro(now),brief=items.find(i=>i.kind==='brief'),event=night?undefined:items.find(i=>i.kind==='event'),todos=night?0:items.filter(i=>i.kind==='todo').length;
- const {line:sayoLine}=companionFor(state,now);
+ const [items]=useShiro(now),brief=night?undefined:items.find(i=>i.kind==='brief'),event=night?undefined:items.find(i=>i.kind==='event'),todos=night?0:items.filter(i=>i.kind==='todo').length;
+ const sayoLine=night?'Rest well. I’ll keep today safe until morning.':companionFor(state,now).line;
  // The one way in, from where the day stands.
  const action=night&&!closed?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
   :closed?{label:'See my day',line:`${dayLine(j)}. Today is closed. See you in the morning.`}
