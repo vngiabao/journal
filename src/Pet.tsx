@@ -118,7 +118,7 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
  const root=useRef<HTMLDivElement>(null),hop=useRef<HTMLDivElement>(null);
  const [mood,setMoodState]=useState<Mood>('follow'),[move,setMove]=useState<'still'|'walk'|'run'>('still'),[bubble,setBubble]=useState<{text:string;key:number;side:'l'|'r'}|null>(null);
  // He starts out of view and steps in once the first look at the page has found him room.
- const live=useRef({target:window.innerWidth-W-48-(lead?90:0),running:false,px:null as number|null,lastActive:performance.now(),mood:'follow' as Mood,trail:0,upper:false,away:true,spots:[] as Span[],lo:0});
+ const live=useRef({target:window.innerWidth-W-48-(lead?90:0),running:false,px:null as number|null,lastActive:performance.now(),mood:'follow' as Mood,trail:0,upper:false,away:true,spots:[] as Span[],lo:0,perch:!lead});
  const [away,setAway]=useState(true);
  const timers=useRef({bubble:0,mood:0}),latest=useRef({state,now,onCheerDone});latest.current={state,now,onCheerDone};
  const api=useRef({setMood:(_m:Mood)=>{},say:(_t:string,_ms?:number)=>{},jump:(_h?:number,_n?:number)=>{},lookNow:():boolean=>false});
@@ -144,7 +144,14 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   const show=(m:'still'|'walk'|'run')=>{if(m!==shown){shown=m;setMove(m);}};
   // Where on the floor is he allowed to be? Worked out only when the page changes (a scroll, a resize, cards coming
   // and going), never in the frame loop. The answer is applied here; the frame loop below only writes.
+  // On Home he first rests beside the day's button, as in the picked comp (Dec 18; one Bond, MAIN's pick): lifted to
+  // its height until the cursor moves, then he drops to his floor and follows as always.
+  const perchSpot=()=>{const b=document.querySelector('.home-page .home-go');if(!b)return null;const r=b.getBoundingClientRect();
+   return r.width?{x:r.right+18,lift:Math.max(0,window.innerHeight-r.bottom)}:null;};
   const place=({lo,spots}:{lo:number;spots:Span[]})=>{
+   if(L.perch){const sp=perchSpot();
+    if(sp){L.lo=lo;L.spots=spots;P.x=sp.x;L.target=sp.x;L.running=false;if(L.away){L.away=false;setAway(false);}gsap.set(el,{y:-sp.lift});return;}
+    L.perch=false;gsap.set(el,{y:0});}
    L.lo=lo;L.spots=spots;const here=nearest(spots,P.x),gone=here===null;
    if(gone!==L.away){L.away=gone;setAway(gone);if(gone)setBubble(null);
     // Back in view (or arriving): he steps in where there is room rather than walking across what he avoids.
@@ -170,13 +177,14 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   const ro=new ResizeObserver(()=>changed());ro.observe(document.body);
   const scroll=()=>look();
   const visible=()=>{if(!document.hidden)look(0);};
+  const route=()=>{if(!lead&&/^#?Home$/.test(decodeURIComponent(location.hash))){L.perch=true;look(0);}};
   let lastX=NaN;
   const tick=(_t:number,dt:number)=>{
    // A follower trots a step behind the lead dog instead of chasing the pointer.
    if(lead&&!L.running&&free())L.target=lead.current.x-lead.current.face*78;
    // He stays put while the guided tour is open, so its spotlight can find him.
    // While he is out of view he waits where he is; he is placed on free floor when he steps back in.
-   if(touring()||L.away){if(shown!=='still'){L.running=false;show('still');}}
+   if(L.perch||touring()||L.away){if(shown!=='still'){L.running=false;show('still');}}
    else{
     // He stays on his own stretch of floor: never walks across a card to reach the cursor.
     const span=L.spots.find(([s,e])=>P.x>=s-1&&P.x<=e+1);
@@ -202,6 +210,7 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   function heel(){if(lead||L.px===null||L.mood==='private')return;const side=L.px>P.x+W/2?-1:1;L.target=L.px+side*58-W/2;}
   const pointer=(e:PointerEvent)=>{
    L.lastActive=performance.now();if(L.mood==='rest'||L.mood==='sleep')wake();
+   if(L.perch){L.perch=false;gsap.to(el,{y:0,duration:.35,ease:'power2.in',onComplete:()=>look(0)});}
    L.px=e.clientX;if(!L.running)heel();
    const inside=hit(e.clientX,e.clientY);if(!inside&&!hovering)return;hovering=inside;
    const under=inside?document.elementFromPoint(e.clientX,e.clientY):null;
@@ -226,8 +235,8 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   a.lookNow=()=>{place(readFloor());return !L.away;};
   gsap.ticker.add(tick);look(0);
   document.addEventListener('pointermove',pointer,{passive:true});document.addEventListener('click',click);document.addEventListener('focusin',focusIn);document.addEventListener('focusout',focusOut);window.addEventListener('keydown',key);window.addEventListener('resize',resize);
-  document.addEventListener('scroll',scroll,{passive:true,capture:true});document.addEventListener('visibilitychange',visible);
-  return()=>{gsap.ticker.remove(tick);clearInterval(idle);clearTimeout(timers.current.bubble);clearTimeout(timers.current.mood);clearTimeout(wait);clearTimeout(again);
+  document.addEventListener('scroll',scroll,{passive:true,capture:true});document.addEventListener('visibilitychange',visible);window.addEventListener('hashchange',route);
+  return()=>{window.removeEventListener('hashchange',route);gsap.ticker.remove(tick);clearInterval(idle);clearTimeout(timers.current.bubble);clearTimeout(timers.current.mood);clearTimeout(wait);clearTimeout(again);
    if(job?.idle!==undefined)window.cancelIdleCallback(job.idle);if(job?.timer!==undefined)clearTimeout(job.timer);mo.disconnect();ro.disconnect();a.lookNow=()=>false;
    document.removeEventListener('pointermove',pointer);document.removeEventListener('click',click);document.removeEventListener('focusin',focusIn);document.removeEventListener('focusout',focusOut);window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);
    document.removeEventListener('scroll',scroll,{capture:true});document.removeEventListener('visibilitychange',visible);};
