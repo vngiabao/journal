@@ -435,3 +435,8 @@ h3 { font-size: 21px !important; }
 #main .ritual-card button.button:disabled,#main .ritual-card .todo-add .button:disabled{background:var(--blue) !important;color:var(--sheet) !important;border-color:var(--blue) !important;opacity:1 !important}
 @media (min-width:721px) and (max-height:760px){.sidebar-bottom > p{font-size:var(--fs-meta) !important;line-height:1.3 !important}.sidebar .brand{margin-bottom:2px !important}}
 .page-error{padding:var(--s-8) 0;max-width:60ch}.page-error p{font-size:var(--fs-body)}
+/* Short desktop windows (design review/steward, Dec 18): while the step card is open, its own Sayo speaks, so the
+   corner Sayo steps aside and the card (with its skip link) moves up; the sidebar's bottom quote yields so every
+   control fits a 650px window. */
+@media (min-width:721px) and (max-height:760px){.has-ritual .sayo-corner{display:none !important}.has-ritual .today-top{min-height:0 !important}}
+@media (min-width:721px) and (max-height:700px){.sidebar-bottom > p{display:none !important}}
