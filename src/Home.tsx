@@ -77,9 +77,6 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
    {showDay&&<section className="home-day" aria-label="Today's frog and next three">
     {dayFrog&&<><p className="hd-label">{chosen?.done?'Frog done':chosen?'Today’s frog':'Suggested frog'}</p><p className="hd-frog">{dayFrog.text}</p></>}
     {next.length>0&&<><p className="hd-label">Then</p><ol className="hd-next">{next.map(t=><li key={t.id}>{t.text}</li>)}</ol></>}
-    {/* Wide screens: the week as seven dots, so the strip reads as the whole day at a glance (Brain's pick, Dec 18). */}
-    <p className="hd-label hd-week-label">This week</p>
-    <ol className="hd-week" aria-label={`${j.weekCount} of 7 days shown up this week`}>{j.week.map((kept,i)=><li key={i} className={`${kept?'is-kept':''} ${i===todayIdx?'is-today':''}`}><span aria-hidden="true">{'MTWTFSS'[i]}</span></li>)}</ol>
    </section>}
   </div>
   <div className="home-sayo" aria-hidden="true"><img ref={img} src={walking?FRAMES[0][0]:rest} alt=""/></div>
