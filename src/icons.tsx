@@ -7,6 +7,7 @@ type Props={size?:number;strokeWidth?:number;className?:string;weight?:P.IconWei
 const wrap=(Icon:P.Icon,weight:P.IconWeight='regular'):ComponentType<Props>=>({strokeWidth:_s,weight:w,...rest}:Props)=><Icon weight={w??weight} aria-hidden {...rest}/>;
 
 export const Sun=wrap(P.SunHorizon,'light');
+export const HomeIcon=wrap(P.HouseSimple,'light');
 export const LayoutGrid=wrap(P.SquaresFour,'light');
 export const TrendingUp=wrap(P.TrendUp,'light');
 export const BookOpen=wrap(P.BookOpenText,'light');

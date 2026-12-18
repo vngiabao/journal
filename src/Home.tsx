@@ -1,0 +1,77 @@
+import {useEffect,useRef,useState} from 'react';
+import {gsap,useGSAP,motionOK} from './motion';
+import type {State} from './model';
+import {label} from './dates';
+import {journey,dayLine} from './bond/journey';
+import {activeRitual,ritualOf,suggestFrog} from './ritual/rules';
+import {companionFor} from './Art';
+import {useShiro,shiroNight} from './shiro';
+import './home.css';
+
+// Home, the front door (Dec 18, 2026 upgrade; DESIGN-TASTE "Every site opens on a home screen"). The contest's crane
+// wall in Reboot's own world: this week's show-up days hang as cranes on the rail, Sayo walks in and sets today's page
+// down, then one line and one way in. SHIRO's note is the paper she brings. Bond keeps chasing the cursor (PocketPets).
+const FRAMES=[...[1,2,3,4,5,6].map(n=>[`/art/sayo/opening/in-${n}.webp`,.09] as const),...[1,2,3].map(n=>[`/art/sayo/opening/set-${n}.webp`,.12] as const)];
+const SEEN='reboot-home-moment';
+
+// Local development only: ?hour=9 previews another time of day (never in production builds).
+const hourNow=()=>{try{const h=import.meta.env.DEV?Number(new URLSearchParams(location.search).get('hour')):NaN;return Number.isInteger(h)&&h>=0&&h<24?h:new Date().getHours();}catch{return new Date().getHours();}};
+function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
+
+export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}){
+ const hour=hourNow(),night=shiroNight(hour),j=journey(state,now),ritual=activeRitual(state,now,hour);
+ const closed=!!ritualOf(state,now)?.evening,frog=suggestFrog(state,now);
+ const rest=night?'/art/sayo/sayo-wind-down.webp':'/art/sayo/opening/hello.webp';
+ const [items]=useShiro(now),brief=items.find(i=>i.kind==='brief'),event=night?undefined:items.find(i=>i.kind==='event'),todos=night?0:items.filter(i=>i.kind==='todo').length;
+ const {line:sayoLine}=companionFor(state,now);
+ // The one way in, from where the day stands.
+ const action=night&&!closed?{label:'Open today',line:`${dayLine(j)}. It’s late. Rest now; today will keep.`}
+  :closed?{label:'See my day',line:`${dayLine(j)}. Today is closed. See you in the morning.`}
+  :ritual==='evening'?{label:'Close my day',line:`${dayLine(j)}. Closing the day takes two minutes.`}
+  :ritual==='morning'?{label:'Plan my morning',line:`${dayLine(j)}. ${frog?'Your frog is waiting.':'Pick today’s frog.'}`}
+  :{label:'Open today',line:`${dayLine(j)}. ${frog&&!frog.done?`Frog first: ${frog.text}`:'Today is planned.'}`};
+ const root=useRef<HTMLDivElement>(null),img=useRef<HTMLImageElement>(null);
+ const [walking,setWalking]=useState(()=>{try{return motionOK()&&sessionStorage.getItem(SEEN)!=='seen';}catch{return false;}});
+ // Sayo's Delivery walk-in, once per session: 6 walk frames at 90ms, 3 set-down frames at 120ms, then her pose.
+ // Text rises 8px over 300ms, 50ms apart (emil, Dec 18). Any tap or key jumps to the end. Frames preload first,
+ // with a 700ms fallback so the page never waits on art.
+ useGSAP(()=>{if(!walking||!img.current)return;
+  const el=img.current,tl=gsap.timeline({paused:true,onComplete:end});
+  FRAMES.forEach(([src,d])=>tl.call(()=>{el.src=src;}).to({},{duration:d}));
+  tl.call(()=>{el.src=rest;});
+  tl.from('.home-front > *',{y:8,autoAlpha:0,duration:.3,ease:'enter',stagger:.05},0);
+  tl.from('.home-note',{autoAlpha:0,duration:.2,ease:'enter'});
+  let timer=0;
+  Promise.race([Promise.all(FRAMES.map(([src])=>{const i=new Image();i.src=src;return i.decode().catch(()=>{});})),new Promise(r=>{timer=window.setTimeout(r,700);})]).then(()=>{clearTimeout(timer);tl.play(0);});
+  function end(){try{sessionStorage.setItem(SEEN,'seen');}catch{/* private mode */}setWalking(false);off();}
+  const skip=()=>{tl.progress(1);};
+  function off(){removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);}
+  addEventListener('pointerdown',skip);addEventListener('keydown',skip);
+  return()=>{off();clearTimeout(timer);tl.kill();};
+ },{scope:root,dependencies:[]});
+ // Touching a crane swings it on its hook (spring), the way a real one would.
+ useEffect(()=>{const r=root.current;if(!r||!motionOK())return;
+  const swing=(e:Event)=>{const c=(e.target as Element).closest('.hr-crane');if(c)gsap.fromTo(c,{rotation:0},{keyframes:{rotation:[9,-6,3,-1,0]},duration:1.1,ease:'none',transformOrigin:'50% 0%'});};
+  r.addEventListener('pointerover',swing);return()=>r.removeEventListener('pointerover',swing);},[]);
+ const todayIdx=(new Date(now+'T12:00:00').getDay()+6)%7;
+ return <div ref={root} className={`home-page ${night?'is-night':''}`} data-own-motion>
+  <div className="home-rail" role="img" aria-label={`${j.weekCount} of 7 days shown up this week${j.today?', today included':', today not yet'}.`}>
+   {j.week.map((kept,i)=><span key={i} className={`hr-hook ${kept?'hr-crane':''} ${i===todayIdx?'is-today':''} ${i>todayIdx?'is-ahead':''}`} style={{['--n' as string]:i%3}}/>)}
+  </div>
+  <div className="home-door">
+   <section className="home-front">
+    <p className="dateline">{label(now,{weekday:'long',month:'long',day:'numeric'})}</p>
+    <h1 className="home-greet">{greeting(state.settings.name)}.</h1>
+    <p className="home-line">{action.line}</p>
+    <button type="button" className="button home-go" onClick={()=>go('Today')}>{action.label}</button>
+   </section>
+   {(brief||event||todos>0)?<aside className="home-note" aria-label="Sayo brought a note from SHIRO">
+    <p className="hn-from">From SHIRO</p>
+    {brief&&<p className="hn-say">{brief.text}</p>}
+    {event&&<p className="hn-cal">{event.text}</p>}
+    {todos>0&&<button type="button" className="text-button" onClick={()=>go('Today')}>{todos} {todos===1?'suggestion':'suggestions'} for today</button>}
+   </aside>:<aside className="home-note is-sayo" aria-label="Sayo"><p className="hn-say">{sayoLine}</p></aside>}
+  </div>
+  <div className="home-sayo" aria-hidden="true"><img ref={img} src={walking?FRAMES[0][0]:rest} alt=""/></div>
+ </div>;
+}

@@ -1,5 +1,5 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {Sun,LayoutGrid,TrendingUp,BookOpen,SettingsIcon,Check,ShieldCheck,Mountains} from './icons';
+import {Sun,HomeIcon,LayoutGrid,TrendingUp,BookOpen,SettingsIcon,Check,ShieldCheck,Mountains} from './icons';
 import {Horizon} from './horizon/Horizon';
 import type {State} from './model';
 import {uid} from './model';
@@ -15,6 +15,7 @@ import {Journal} from './Journal';
 import {Review} from './Review';
 import {Settings} from './Settings';
 import {Today} from './Today';
+import {Home} from './Home';
 import {Chibi,type ChibiPose} from './Art';
 import {PocketPets,usePocketPets} from './Pet';
 import {burst,inkStamp,installHoverPhysics} from './delight';
@@ -26,11 +27,11 @@ import {gsap,useGSAP,motionOK,whenMotionOK,SplitText,Flip} from './motion';
 
 // Five places, the same on every screen: Today, Journal, Horizon (the long game), Progress (your line and the review) and the Board. Settings sits beside them.
 // Each entry: the page it opens, its label, its short label for the phone's tab bar, and its icon.
-const nav=[['Today','Today','Today',Sun],['Journal','Journal','Journal',BookOpen],['Horizon','Horizon','Horizon',Mountains],['Journey','Progress','Progress',TrendingUp],['Reboot Board','Reboot Board','Board',LayoutGrid]] as const;
-const PAGES=new Set<string>(['Today','Reboot Board','Journey','Journal','Horizon','Review','Settings']);
+const nav=[['Home','Home','Home',HomeIcon],['Today','Today','Today',Sun],['Journal','Journal','Journal',BookOpen],['Horizon','Horizon','Horizon',Mountains],['Journey','Progress','Progress',TrendingUp],['Reboot Board','Board','Board',LayoutGrid]] as const;
+const PAGES=new Set<string>(['Home','Today','Reboot Board','Journey','Journal','Horizon','Review','Settings']);
 const navKey=(page:string)=>page==='Review'?'Journey':page;
-const pageName=(page:string)=>page==='Journey'||page==='Review'?'Progress':page;
-const pageFromHash=()=>{try{const p=decodeURIComponent(location.hash.slice(1));return PAGES.has(p)?p:'Today';}catch{return 'Today';}};
+const pageName=(page:string)=>page==='Journey'||page==='Review'?'Progress':page==='Reboot Board'?'Board':page;
+const pageFromHash=()=>{try{const p=decodeURIComponent(location.hash.slice(1));return PAGES.has(p)?p:'Home';}catch{return 'Home';}};
 // Consecutive edits to the same thing (typing a journal entry) merge into one history record.
 const COALESCE_MS=90_000;
 
@@ -65,7 +66,7 @@ export default function App(){
  useLayoutEffect(()=>{const from=navInk.current;navInk.current=null;if(from&&motionOK())Flip.from(from,{targets:'.nav-ink',duration:.22,ease:'move'});},[page]);
  // Each page's title rises in word by word, once. Everything else is simply there; pages with their own moment
  // (the journal's ink, the board's stamps, Horizon's ridge) mark themselves with data-own-motion.
- useGSAP(()=>{const root=mainRef.current;if(!root||page==='Today')return;
+ useGSAP(()=>{const root=mainRef.current;if(!root||page==='Today'||page==='Home')return;
   const mm=whenMotionOK(()=>{
    const head=root.querySelector(':scope > .page-heading'),h1=head?.querySelector('h1'),lede=head?.querySelector(':scope > p');if(!h1)return;
    const split=SplitText.create(h1,{type:'words',mask:'words'}),tl=gsap.timeline({defaults:{ease:'enter'}});
@@ -134,7 +135,7 @@ export default function App(){
   <div className="main-shell">
    <header className="topbar"><span className="crumb"><span className="crumb-prefix">Personal workspace <span className="top-divider">/</span> </span><strong>{pageName(page)}</strong></span><div className="topbar-end"><span className={saved==='Not saved'?'error saved-status':'saved-status'} aria-hidden="true"><Check size={13}/><span>{saved==='Saved on this device'?'Saved':saved}</span></span><button className={`icon-button topbar-settings ${page==='Settings'?'current':''}`} aria-label="Open settings" onClick={()=>go('Settings')}><SettingsIcon size={20}/></button></div></header>
    <nav className="tabbar" aria-label="Sections">{nav.map(([key,,short,Icon])=>{const on=navKey(page)===key;return <button key={key} className={on?'current':''} aria-current={on?'page':undefined} onClick={()=>go(key)}><Icon size={22} strokeWidth={1.5}/><span>{short}</span></button>;})}</nav>
-   <main id="main" key={page} ref={mainRef} className={page==='Horizon'?'wide page-enter':'page-enter'}>
+   <main id="main" key={page} ref={mainRef} className={page==='Horizon'||page==='Home'?'wide page-enter':'page-enter'}>
     {error&&<div className="error-banner" role="alert">{error}<button onClick={()=>setError('')}>Dismiss</button></div>}
     {page==='Reboot Board'?<Board state={state} mutate={mutate} now={now}/>
     :page==='Journey'||page==='Review'?<><div className="page-heading"><h1>Progress<span className="title-period">.</span></h1><p>{page==='Journey'?'Doubt, small wins, restarts, breakthroughs. The line is uneven on purpose.':'Consistency, effort, results, and how it felt. None of it is a score.'}</p></div>
@@ -143,6 +144,7 @@ export default function App(){
     :page==='Journal'?<Journal state={state} mutate={mutate} now={now}/>
     :page==='Horizon'?<Horizon state={state} mutate={mutate} now={now} go={go}/>
     :page==='Settings'?<Settings state={state} mutate={mutate} replace={persist} now={now}/>
+    :page==='Home'?<Home state={state} now={now} go={go}/>
     :<Today state={state} mutate={mutate} now={now} go={go}/>}
     <footer className="page-footer"><span>Project Reboot</span><span>A personal commitment. An ongoing story.</span></footer>
    </main>

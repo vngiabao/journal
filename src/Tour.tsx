@@ -9,7 +9,7 @@ import {ArrowLeft,ArrowRight,X} from './icons';
 // One tour per page. Each runs the first time you open its page; ? or "Show me around" replays the one you're on.
 export type TourId='today'|'journal'|'horizon'|'progress'|'review'|'board';
 export const TOUR_FOR_PAGE:Record<string,TourId>={Today:'today',Journal:'journal',Horizon:'horizon',Journey:'progress',Review:'review','Reboot Board':'board'};
-export const TOUR_NAMES:Record<TourId,string>={today:'Today',journal:'Journal',horizon:'Horizon',progress:'Your line',review:'Weekly and monthly review',board:'Reboot Board'};
+export const TOUR_NAMES:Record<TourId,string>={today:'Today',journal:'Journal',horizon:'Horizon',progress:'Your line',review:'Weekly and monthly review',board:'Your board'};
 const keyOf=(id:TourId)=>id==='today'?'reboot-tour-v1':`reboot-tour-${id}`;
 export const TOUR_KEYS=(['today','journal','horizon','progress','review','board'] as TourId[]).map(keyOf);
 export const tourSeen=(id:TourId='today')=>{try{return localStorage.getItem(keyOf(id))==='done';}catch{return true;}};
@@ -59,7 +59,7 @@ const TOURS:Record<TourId,Stop[]>={
   {targets:['.mm','.mm-phone'],title:'Each branch is a part of your life',body:'Tap + Add on a branch to write a goal as if it’s already true. Its next step sits right under it - “Do today” puts it on today’s list. Tap a branch’s name to see that part of life on every horizon.'},
  ],
  board:[
-  {title:'Reboot Board',body:'Your 36 commitments from May, as a bingo card.'},
+  {title:'Your board',body:'Your 36 commitments from May, one tracker for each.'},
   {targets:['.board-tally'],title:'Where you stand',body:'Stamped, in motion and waiting, plus the square closest to its stamp.'},
   {targets:['.bingo-card'],title:'The card',body:'Tints show the rings: outer is easier, the centre four hardest. Active squares fill with ink as they progress; finished ones get a seal. Tap any square to open it.'},
   {targets:['#main .board-topline .segmented'],title:'Board, list, week',body:'List shows every goal with its numbers. Week is a grid of this week’s days. Plan is the book’s first chapter: ten goals, the one that matters most, and its steps.'},
