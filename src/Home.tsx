@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {gsap,useGSAP,motionOK} from './motion';
+import {gsap,useGSAP,motionOK,whenMotionOK} from './motion';
 import type {State} from './model';
 import {label} from './dates';
 import {journey,dayLine} from './bond/journey';
@@ -37,19 +37,20 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
   const el=img.current,tl=gsap.timeline({paused:true,onComplete:end});
   FRAMES.forEach(([src,d])=>tl.call(()=>{el.src=src;}).to({},{duration:d}));
   tl.call(()=>{el.src=rest;});
-  tl.from('.home-front > *',{y:8,autoAlpha:0,duration:.3,ease:'enter',stagger:.05},0);
-  tl.from('.home-note',{autoAlpha:0,duration:.2,ease:'enter'});
+  // The words never wait on the art: they rise at once (motion only), and only Sayo's frames wait for preload.
+  const mm=whenMotionOK(()=>{gsap.from('.home-front > *',{y:8,autoAlpha:0,duration:.3,ease:'enter',stagger:.05});gsap.from('.home-note',{autoAlpha:0,duration:.2,ease:'enter',delay:.2});});
   let timer=0;
   Promise.race([Promise.all(FRAMES.map(([src])=>{const i=new Image();i.src=src;return i.decode().catch(()=>{});})),new Promise(r=>{timer=window.setTimeout(r,700);})]).then(()=>{clearTimeout(timer);tl.play(0);});
   function end(){try{sessionStorage.setItem(SEEN,'seen');}catch{/* private mode */}setWalking(false);off();}
   const skip=()=>{tl.progress(1);};
   function off(){removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);}
   addEventListener('pointerdown',skip);addEventListener('keydown',skip);
-  return()=>{off();clearTimeout(timer);tl.kill();};
+  return()=>{off();clearTimeout(timer);tl.kill();mm.revert();};
  },{scope:root,dependencies:[]});
  // Touching a crane swings it on its hook (spring), the way a real one would.
  useEffect(()=>{const r=root.current;if(!r||!motionOK())return;
-  const swing=(e:Event)=>{const c=(e.target as Element).closest('.hr-crane');if(c)gsap.fromTo(c,{rotation:0},{keyframes:{rotation:[9,-6,3,-1,0]},duration:1.1,ease:'none',transformOrigin:'50% 0%'});};
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const swing=(e:Event)=>{const c=(e.target as Element).closest('.hr-crane');if(c&&!gsap.isTweening(c))gsap.fromTo(c,{rotation:0},{keyframes:{rotation:[9,-6,3,-1,0]},duration:1.1,ease:'none',transformOrigin:'50% 0%'});};
   r.addEventListener('pointerover',swing);return()=>r.removeEventListener('pointerover',swing);},[]);
  const todayIdx=(new Date(now+'T12:00:00').getDay()+6)%7;
  return <div ref={root} className={`home-page ${night?'is-night':''}`} data-own-motion>

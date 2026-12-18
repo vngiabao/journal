@@ -14,14 +14,19 @@ export function ShiroSuggests({state,mutate,now}:{state:State;mutate:Mutate;now:
  const onList=new Set((state.todos??[]).filter(t=>t.date===now&&!t.dismissed).map(t=>norm(t.text)));
  const rows=items.filter(i=>i.kind==='todo'&&(done[i.id]||!onList.has(norm(i.text))));
  if(!rows.length)return null;
- const add=async(i:ShiroItem)=>{let id='';mutate(s=>{id=addTask(s,now,i.text).id;},'shiro suggestion');setDone(d=>({...d,[i.id]:{status:'accepted',todo:id}}));void setShiroStatus(i.id,'accepted');};
- const no=(i:ShiroItem)=>{setDone(d=>({...d,[i.id]:{status:'dismissed'}}));void setShiroStatus(i.id,'dismissed');};
+ // If SHIRO can't be reached the tap still counts in Reboot (the task stays on the list); only "won't ask again"
+ // may not have reached SHIRO, so the row says so plainly instead of failing silently.
+ const [offline,setOffline]=useState(false);
+ const tell=(ok:boolean)=>{if(!ok)setOffline(true);};
+ const add=async(i:ShiroItem)=>{let id='';mutate(s=>{id=addTask(s,now,i.text).id;},'shiro suggestion');setDone(d=>({...d,[i.id]:{status:'accepted',todo:id}}));tell(await setShiroStatus(i.id,'accepted'));};
+ const no=async(i:ShiroItem)=>{setDone(d=>({...d,[i.id]:{status:'dismissed'}}));tell(await setShiroStatus(i.id,'dismissed'));};
  const undo=(i:ShiroItem)=>{const was=done[i.id];if(was?.todo)mutate(s=>{s.todos=(s.todos??[]).filter(t=>t.id!==was.todo);},'shiro suggestion undo');
   setDone(d=>{const n={...d};delete n[i.id];return n;});void setShiroStatus(i.id,'open');};
  return <section className="shiro-suggests" aria-label="SHIRO suggests">
   <h2>SHIRO suggests</h2>
+  {offline&&<p className="ss-offline" role="status">SHIRO couldn’t be reached. Your list is saved here; SHIRO may ask again tomorrow.</p>}
   <ul>{rows.map(i=>{const d=done[i.id];return <li key={i.id} className={`ss-row ${d?`is-${d.status}`:''}`}>
-   {d?<><span>{d.status==='accepted'?`${i.text} is on today’s list.`:`Not today: ${i.text}. SHIRO won’t ask again.`}</span><button type="button" className="text-button" onClick={()=>undo(i)}>Undo</button></>
+   {d?<><span role="status" aria-live="polite">{d.status==='accepted'?`${i.text} is on today’s list.`:`Not today: ${i.text}. SHIRO won’t ask again.`}</span><button type="button" className="text-button" onClick={()=>undo(i)}>Undo</button></>
    :<><span className="ss-text">{i.text}{i.source&&<small>{i.source}</small>}</span>
     <button type="button" className="text-button ss-add" aria-label={`Add to today: ${i.text}`} onClick={()=>add(i)}>Add to today</button>
     <button type="button" className="text-button ss-no" aria-label={`Not today: ${i.text}`} onClick={()=>no(i)}>Not today</button></>}

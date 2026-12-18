@@ -2,21 +2,21 @@
 name: Project Reboot
 description: A private discipline and reflection workspace in the personal website's visual language.
 colors:
-  blue: "#0b2d5c"
-  ink: "#091a2c"
-  cream: "#f5f0e6"
-  soft: "#faf7f0"
-  paper: "#ece3d3"
-  muted: "#566273"
-  maize: "#c79a2b"
-  rule: "#d8d7d1"
-  green: "#326450"
-  red: "#a04843"
-  blue-hover: "#174777"
-  secondary-hover: "#e9e9e1"
-  sidebar: "#eeeee7"
-  segmented: "#eae9e2"
-  note: "#ede9dc"
+  # Synced Dec 18, 2026 from src/tokens.css (the crane wall, Sayo's palette). Older values live in git history.
+  paper: "#f4f7fa"
+  paper-deep: "#e6eef4"
+  sheet: "#fbfaf7"
+  ink: "#181830"
+  ink-soft: "#3a4560"
+  blue: "#183048"
+  blue-deeper: "#14283c"
+  sea: "#1878a8"
+  sea-text: "#306090"
+  sky: "#d8eef5"
+  pink: "#f0d8d8"
+  red: "#a8323e"
+  frog: "#6f9a52"
+  line: "#d6e2ea"
 typography:
   display:
     fontFamily: "'Zen Maru Gothic', sans-serif"
@@ -46,17 +46,17 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "'Mona Sans', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "13px"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
+    fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.55
   small:
-    fontFamily: "'Mona Sans', 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "12px"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
+    fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
   journal:
-    fontFamily: "'Brygada 1918', Georgia, serif"
+    fontFamily: "'Zen Maru Gothic', sans-serif"
     fontSize: "19px"
     fontWeight: 400
     lineHeight: 1.85
