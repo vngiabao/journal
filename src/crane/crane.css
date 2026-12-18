@@ -479,6 +479,10 @@ main:has(> .home-page) > .page-footer{display:none}
 /* Phone board: the card keeps the page's 16px edge and the "closest" line wraps inside it. Short desktop windows:
    the step's art sits under its words (not pushed to the panel's foot, under the pinned row), and the pinned row
    starts at the step column's edge so it never covers the question panel's corner. */
-@media (max-width:650px){.bingo-card{margin-inline:0 !important}.board-tally .closest{flex-basis:100%;overflow-wrap:anywhere}}
+@media (max-width:650px){.bingo-card{margin-inline:0 !important}.board-tally .closest{flex-basis:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 @media (min-width:651px){#main .ritual-card .rs-foot{margin-left:0 !important;padding-left:0 !important}}
-@media (min-width:1000px) and (max-height:760px){#main .ritual-card .rs-art{margin-top:var(--s-2) !important}}
+/* Short desktop windows: Sayo moves to the panel's top corner, beside the counter, so she is seen whole (never a
+   head peeking up from the window's edge, KEEP never-again). */
+@media (min-width:1000px) and (max-height:760px){#main .ritual-card .rs-art{position:absolute;top:var(--s-5);right:var(--s-5);height:104px !important;margin:0 !important}#main .ritual-card .rs-question{padding-right:96px}}
+/* Tablets and narrow windows: two tags across with the phone's full names, so no name is cut mid-line. */
+@container (max-width:760px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:auto !important;min-height:140px}}
