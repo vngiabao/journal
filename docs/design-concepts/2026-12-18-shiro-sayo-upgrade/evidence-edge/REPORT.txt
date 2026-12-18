@@ -1,0 +1,79 @@
+edge-1366x768-home: viewport 1344x677, hscroll false, docH 691, text<14px 0
+edge-1366x768-today: viewport 1344x677, hscroll false, docH 1110, text<14px 0
+edge-1366x768-today-list: shot
+edge-1920x1000-home: viewport 1898x909, hscroll false, docH 909, text<14px 0
+edge-1920x1000-today: viewport 1898x909, hscroll false, docH 1158, text<14px 0
+edge-1920x1000-today-list: shot
+edge-2560x1300-home: viewport 2538x1209, hscroll false, docH 1209, text<14px 0
+edge-2560x1300-today: viewport 2538x1209, hscroll false, docH 1209, text<14px 0
+edge-2560x1300-today-list: shot
+edge-1920x1000-zoom80-home: viewport 2373x1136, hscroll false, docH 1136, text<14px 0
+edge-1920x1000-zoom80-today: viewport 2373x1136, hscroll false, docH 1158, text<14px 0
+edge-390x844-home: viewport 390x844, hscroll false, docH 844, text<14px 0
+edge-390x844-today: viewport 390x844, hscroll false, docH 1507, text<14px 0
+keyboard Home:
+  a "Skip to content" ring=true inView=true
+  button "Project
+Reboot" ring=true inView=true
+  button "Home" ring=true inView=true
+  button "Today" ring=true inView=true
+  button "Journal" ring=true inView=true
+  button "Horizon" ring=true inView=true
+  button "Progress" ring=true inView=true
+  button "Board" ring=true inView=true
+  button "Settings" ring=true inView=true
+  button "Show me around" ring=true inView=true
+  button "Plan my morning" ring=true inView=true
+  button "2 suggestions for today" ring=true inView=true
+  
+  a "Skip to content" ring=true inView=true
+  button "Project
+Reboot" ring=true inView=true
+  button "Home" ring=true inView=true
+  button "Today" ring=true inView=true
+  button "Journal" ring=true inView=true
+  button "Horizon" ring=true inView=true
+  button "Progress" ring=true inView=true
+  button "Board" ring=true inView=true
+  button "Settings" ring=true inView=true
+keyboard Today:
+  a "Skip to content" ring=true inView=true
+  button "Project
+Reboot" ring=true inView=true
+  button "Home" ring=true inView=true
+  button "Today" ring=true inView=true
+  button "Journal" ring=true inView=true
+  button "Horizon" ring=true inView=true
+  button "Progress" ring=true inView=true
+  button "Board" ring=true inView=true
+  button "Settings" ring=true inView=true
+  button "Show me around" ring=true inView=true
+  button "Rewrite" ring=true inView=true
+  button "Day one is today. Your first sto" ring=true inView=true
+  button "SAMPLE: Gym at 6" ring=true inView=true
+  button "SAMPLE: Call Mom" ring=true inView=true
+  input "" ring=true inView=true
+  button "Write it first" ring=true inView=true
+  button "Skip" ring=true inView=true
+  button "Skip the plan, show my list" ring=true inView=true
+  button "Add to today: Book the dentist" ring=true inView=true
+  button "Not today: Book the dentist" ring=true inView=true
+  button "Add to today: Reply to the recru" ring=true inView=true
+  button "Not today: Reply to the recruite" ring=true inView=true
+Enter on Home button -> #Today
+motion forward 0ms: sayo undefined
+motion forward 150ms: sayo in-4.webp
+motion forward 300ms: sayo set-1.webp
+motion forward 450ms: sayo set-3.webp
+motion forward 600ms: sayo hello.webp
+motion forward 750ms: sayo hello.webp
+motion forward 900ms: sayo hello.webp
+motion forward 1100ms: sayo hello.webp
+motion forward 1400ms: sayo hello.webp
+motion paused (clock held 600ms real): frame unchanged true
+motion back (return to Home same session): sayo hello.webp (walk-in once per session)
+page errors: none
+after fix 1366x768 today: hscroll false, text<14px 0, errors 0
+after fix 1920x1000 today: hscroll false, text<14px 0, errors 0
+after fix 2560x1300 today: hscroll false, text<14px 0, errors 0
+after fix 390x844 today: hscroll false, text<14px 0, errors 0
