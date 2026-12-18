@@ -331,14 +331,7 @@ h2, .tl-head h2, .today-list .tl-head h2 { font-size: 26px !important; line-heig
 h3 { font-size: 21px !important; }
 .tl-score span { font-size: var(--fs-body) !important; }
 
-/* 3. Rows: a near-solid white row; the plank keeps only its painted ends. */
-.todo-list > li:not(.rewrite-row), .promise-list > .promise, .exercise-list > li {
-  border: 1.5px solid var(--ink-line) !important;
-  border-image: none !important;
-  border-radius: 10px !important;
-  background: var(--sheet) !important;
-  padding-inline: 12px !important;
-}
+/* 3. Rows: superseded Dec 18 (Bao approved "dress as planks like SHIRO's rows"); see the end of this file. */
 @media (max-width: 650px) {
   .todo-list > li:not(.is-A):not(.is-B):not(.is-C) .prio-chip { display: none; }
 }
@@ -486,3 +479,19 @@ main:has(> .home-page) > .page-footer{display:none}
 @media (min-width:1000px) and (max-height:760px){#main .ritual-card .rs-art{position:absolute;top:var(--s-5);right:var(--s-5);height:104px !important;margin:0 !important}}
 /* Tablets and narrow windows: two tags across with the phone's full names, so no name is cut mid-line. */
 @container (max-width:760px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:auto !important;min-height:140px}}
+/* ===== Bao's picks, Dec 18 2026 (approved via the Brain: "Approve/ask brain") =====
+   Pick 2: Today's list rows are the same painted plank as SHIRO's rows, so the page speaks one row language. */
+.todo-list > li:not(.rewrite-row), .promise-list > .promise, .exercise-list > li {
+  border-style: solid !important; border-color: transparent !important;
+  border-width: 0 22px 0 14px !important;
+  border-image: url('/art/kit2/plank.webp') 0 58 0 32 fill / 0 22px 0 14px stretch !important;
+  border-radius: 0 !important; background: transparent !important;
+  padding-inline: var(--s-3) var(--s-2) !important; min-height: 56px;
+}
+/* Pick 3: Today reads on seven sizes only: 14 label, 16 meta, 18 ui, 20 body, 26 heading, 34 tally, 44 greeting. */
+.todo-list.big .todo-text { font-size: var(--fs-body) !important; }
+h3 { font-size: var(--fs-body) !important; }
+#main .today-page .day-quote blockquote, #main .today-quote .day-quote blockquote { font-size: var(--fs-body) !important; }
+.today-page .bs-line { font-size: 26px !important; }
+.today-page .bs-flag-label b { font-size: var(--fs-body) !important; }
+#main .today-top .rh-becoming, #main .today-top .rh-edit-form textarea, #main .rs-sub { font-size: 26px !important; }

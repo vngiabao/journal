@@ -47,3 +47,17 @@
 @media (min-width:721px){.is-night .home-sayo{height:calc(var(--sayo-h) * .62)}}
 @media (max-width:1100px){.home-page{--sayo-h:min(46vh,420px)}.home-door{max-width:100%;padding-right:calc(var(--sayo-h) * .62)}}
 @media (max-width:720px){.home-page{margin:0;padding:var(--s-5);--crane:40px}.home-door{padding-right:0;max-width:100%}.home-sayo{top:6px;bottom:auto;right:8px;height:118px}.home-rail{margin-right:96px}.home-front{padding-right:0}.home-greet{font-size:34px}}
+/* Bao's pick, Dec 18: on big screens the wall carries the day (frog first, then the next three) as a second slip
+   beside the door, so the window is used and the next step is in sight. Hidden below 1500 x 820, where the door alone fits. */
+.home-day{display:none}
+@media (min-width:1500px) and (min-height:820px){
+ .home-door{grid-template-columns:max-content minmax(340px,440px);grid-template-areas:'front .' 'note day';column-gap:var(--s-7);align-items:end}
+ .home-front{grid-area:front}.home-note{grid-area:note}
+ .home-day{grid-area:day;align-self:stretch;justify-self:stretch;margin-top:var(--s-6);display:block;position:relative;border-style:solid;border-width:26px 34px;border-image:url('/art/kit/slip.webp') 26 34 fill / 26px 34px stretch}
+ .home-day::before{content:'';position:absolute;left:18px;top:-48px;width:15px;height:46px;background:url('/art/kit/hook-empty.webp') center/contain no-repeat;transform:rotate(4deg)}
+ .home-day>*{margin-inline:-14px}
+ .hd-label{font-size:var(--fs-label);font-weight:700;color:var(--gold-text);margin:0 0 var(--s-1)}
+ .hd-frog{font-size:var(--fs-body);line-height:1.35;color:var(--ink);margin:0 0 var(--s-4);font-weight:600}
+ .hd-next{margin:0;padding-left:0;list-style:none;font-size:var(--fs-ui);line-height:1.4;color:var(--ink)}
+ .hd-next li+li{margin-top:var(--s-1)}
+}

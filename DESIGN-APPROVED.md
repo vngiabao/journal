@@ -18,3 +18,10 @@ Only lines marked **Bao said** are Bao's words.
 - **Bao said** (Dec 18, in the upgrade chat): "you can also do a sayo icon/logo for this too". A Sayo icon/logo for Reboot joins the upgrade; options go to Bao as pictures before any is used.
 - **Bao said** (Dec 18, via the Brain): "2nd so cute". The Reboot Sayo icon is option 2: a white paper crane with a sea-blue zigzag crease sitting on Sayo's head while she peeks up from below, her ahoge drawn as the rising zigzag arrow, on a navy tile. Preview: `docs/design-concepts/2026-12-18-shiro-sayo-upgrade/icon/current/option-2-crane-peek-gemini-preview.png`. The clean final file, favicon, PWA icons and sidebar mark are still to be made.
 - **Bao said** (Dec 18, about 1:50 AM, upgrade chat), after the comp: "why does it feel like it has significantly less thing on the screen compared to the old reboot ver. and the button, box, highlight, and decorations, especially on the left bar is down badly in quality". Asked whether to build the upgrade in the real app instead of fixing the mock, plus the rest pending (the ops brief): "and approve on rest". The upgrade is built inside the real app (src/), keeping every OG part and painted frame; the hand-built comp is retired as a reference.
+
+### Dec 18, 2026 (night): Bao's four picks
+Bao said: "Approve/ask brain" (relayed by the Brain chat), approving Claude's picks from the hand-over:
+1. Home's empty wall on big screens (1500 x 820 and up): the frog and the next three on the wall, as a second slip.
+2. Today's flat list cards: dressed as planks like SHIRO's rows (supersedes the Dec 1 review's "plain rows" rule).
+3. Today's type sizes: cut to seven.
+4. Board at 1366: keep 3 across, so the numbers read in order.
