@@ -1,0 +1,20 @@
+edge-1366x768 Home: viewport 1344x677, hscroll false, text<14px 0, text on a picture 0
+edge-1366x768 Today: viewport 1344x677, hscroll false, text<14px 0, text on a picture 0
+edge-1366x768 Reboot Board: viewport 1344x677, hscroll false, text<14px 0, text on a picture 0
+edge-1366x768 page errors: 0
+edge-1920x1000 Home: viewport 1898x909, hscroll false, text<14px 0, text on a picture 0
+edge-1920x1000 Today: viewport 1898x909, hscroll false, text<14px 0, text on a picture 0
+edge-1920x1000 Reboot Board: viewport 1898x909, hscroll false, text<14px 0, text on a picture 0
+edge-1920x1000 page errors: 0
+edge-2560x1300 Home: viewport 2538x1209, hscroll false, text<14px 0, text on a picture 0
+edge-2560x1300 Today: viewport 2538x1209, hscroll false, text<14px 0, text on a picture 0
+edge-2560x1300 Reboot Board: viewport 2538x1209, hscroll false, text<14px 0, text on a picture 0
+edge-2560x1300 page errors: 0
+edge-1920x1000-zoom80 Home: viewport 2373x1136, hscroll false, text<14px 0, text on a picture 0
+edge-1920x1000-zoom80 Today: viewport 2373x1136, hscroll false, text<14px 0, text on a picture 0
+edge-1920x1000-zoom80 Reboot Board: viewport 2373x1136, hscroll false, text<14px 0, text on a picture 0
+edge-1920x1000-zoom80 page errors: 0
+edge-390x844 Home: viewport 390x844, hscroll false, text<14px 0, text on a picture 0
+edge-390x844 Today: viewport 390x844, hscroll false, text<14px 0, text on a picture 0
+edge-390x844 Reboot Board: viewport 390x844, hscroll false, text<14px 0, text on a picture 0
+edge-390x844 page errors: 0

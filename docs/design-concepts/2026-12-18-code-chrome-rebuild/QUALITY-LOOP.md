@@ -25,3 +25,15 @@ Reboot). The crane rail and cranes, Sayo, the SHIRO note and the new colours sta
 on pictures. Nothing deploys.
 
 **Stop:** after this round's gates, report whether Gate 0 passed. No fourth round without the Brain or Bao.
+
+## Round 3 result (commit a73c8f8)
+bao-design-review: **Gate 0 FAIL.** The Board ask is met (a framed wall with bolts and hooks). Home is partly met:
+all seven days hang, but a dead band sits between the rail and the greeting (121px at 1920, 204px at 2560). Today is
+met as written only: the card is narrower, but the page beside it is now half empty. The P0s are the Home dead band
+and three different right edges on Today. P1s: the frog and "Then" slips read as form fields; kept cranes weren't
+seen in colour (the sample keeps no days); tag cranes are clipped at the edges.
+KEEP diff: K3, K6, K16, K17 hold. K18 drifts from the picked comp: the SHIRO note lost its curled scroll (the scroll
+was the slip picture that Bao's rule removed), and the dog moved.
+Real Edge (1366x768, 1920x1000, 2560x1300, 80% zoom, 390x844): no h-scroll, no text <14px, no text on a picture,
+0 page errors; the step button is on the first screen; keyboard focus shows on "Find or filter".
+Stopped here as instructed. No fourth round without the Brain or Bao.
