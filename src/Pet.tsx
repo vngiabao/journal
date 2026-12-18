@@ -27,7 +27,7 @@ const REST_AFTER=45_000,SLEEP_AFTER=150_000;
 // field, and any words, buttons or pictures along the bottom edge. If there is no room left on the floor, he steps out
 // of view until there is. While a Bond milestone is on screen he waits off stage, so there is only ever one Bond cheering.
 const FIELDS='input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable="true"]';
-const AVOID=`.ritual-card,.frog-card,.today-list,.training,.bingo-card,.goal-tile,.table-scroll,.daily-ticks,.promises,.today-quote,.ritual-note,.bond-line,.sidebar,.bond-strip,${FIELDS}`;
+const AVOID=`.ritual-card,.frog-card,.today-list,.training,.bingo-card,.goal-tile,.table-scroll,.daily-ticks,.promises,.today-quote,.ritual-note,.bond-line,.sidebar,.bond-strip,.home-note,.home-day,${FIELDS}`;
 // His speech bubble must not sit over a field, the sidebar, the cards he walks around (it rides higher than he does),
 // or any words, controls or pictures.
 const BUBBLE_AVOID=`.ritual-card,.frog-card,.sidebar,.bond-strip,${FIELDS}`;
@@ -146,8 +146,10 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   // and going), never in the frame loop. The answer is applied here; the frame loop below only writes.
   // On Home he first rests beside the day's button, as in the picked comp (Dec 18; one Bond, MAIN's pick): lifted to
   // its height until the cursor moves, then he drops to his floor and follows as always.
+  // He sits at the button's height, clear of the line of words above it (whichever ends further right).
   const perchSpot=()=>{const b=document.querySelector('.home-page .home-go');if(!b)return null;const r=b.getBoundingClientRect();
-   return r.width?{x:r.right+18,lift:Math.max(0,window.innerHeight-r.bottom)}:null;};
+   const line=document.querySelector('.home-page .home-line')?.getBoundingClientRect();
+   return r.width?{x:Math.max(r.right+18,(line?.right??0)+12),lift:Math.max(0,window.innerHeight-r.bottom)}:null;};
   const place=({lo,spots}:{lo:number;spots:Span[]})=>{
    if(L.perch){const sp=perchSpot();
     if(sp){L.lo=lo;L.spots=spots;P.x=sp.x;L.target=sp.x;L.running=false;if(L.away){L.away=false;setAway(false);}gsap.set(el,{y:-sp.lift});return;}
@@ -175,7 +177,8 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   const mo=new MutationObserver(records=>{if(!onlyDecorative(records))changed();});
   mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden','open']});
   const ro=new ResizeObserver(()=>changed());ro.observe(document.body);
-  const scroll=()=>look();
+  // While perched he rides with the button as the page scrolls (no lag, no snap).
+  const scroll=()=>{if(L.perch){const sp=perchSpot();if(sp)gsap.set(el,{y:-sp.lift});}look();};
   const visible=()=>{if(!document.hidden)look(0);};
   const route=()=>{if(!lead&&/^#?Home$/.test(decodeURIComponent(location.hash))){L.perch=true;look(0);}};
   let lastX=NaN;
@@ -210,7 +213,9 @@ function PocketDog({dog,state,now,cheer,onCheerDone,lead,pos,speaks}:{dog:Dog;st
   function heel(){if(lead||L.px===null||L.mood==='private')return;const side=L.px>P.x+W/2?-1:1;L.target=L.px+side*58-W/2;}
   const pointer=(e:PointerEvent)=>{
    L.lastActive=performance.now();if(L.mood==='rest'||L.mood==='sleep')wake();
-   if(L.perch){L.perch=false;gsap.to(el,{y:0,duration:.35,ease:'power2.in',onComplete:()=>look(0)});}
+   // Leaving the perch: he reads the floor first and drops onto the nearest free spot, never onto a card or words.
+   if(L.perch){L.perch=false;const f=readFloor();L.lo=f.lo;L.spots=f.spots;const here=nearest(f.spots,P.x);if(here!==null){P.x=here;L.target=here;}
+    else if(!L.away){L.away=true;setAway(true);}gsap.to(el,{y:0,duration:.35,ease:'power2.in',onComplete:()=>look(0)});}
    L.px=e.clientX;if(!L.running)heel();
    const inside=hit(e.clientX,e.clientY);if(!inside&&!hovering)return;hovering=inside;
    const under=inside?document.elementFromPoint(e.clientX,e.clientY):null;
