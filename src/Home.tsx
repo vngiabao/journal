@@ -17,19 +17,27 @@ const FRAMES=[...[1,2,3,4,5,6].map(n=>[`/art/sayo/opening/in-${n}.webp`,.09] as 
 const SEEN='reboot-home-moment';
 
 // Sayo's idle breath (Bao picked clip A, Dec 18: "Ship A"; Dreamina Seedance 2.5 from the approved hello still).
-// It loads only after the page is idle, only on wide screens with motion allowed and a browser that plays VP9 with
-// transparency; otherwise the drawn still stays. It fades in over the still once it plays, so the swap never flashes.
+// One 4 s breath per visit (WCAG 2.2.2: no motion longer than 5 s without a pause control), then she rests on the
+// drawn still. It loads only after the page is idle and the tab is visible, on wide screens with motion allowed and a
+// browser that plays VP9 with transparency; it stops at once if reduced motion turns on or the window gets narrow.
 function IdleClip({onPlaying}:{onPlaying:(v:boolean)=>void}){
  const [on,setOn]=useState(false);
  useEffect(()=>{
-  if(!motionOK()||!window.matchMedia('(min-width:721px)').matches)return;
-  const v=document.createElement('video');if(!v.canPlayType('video/webm; codecs="vp9"'))return;
-  const idle='requestIdleCallback' in window;
-  const id=idle?window.requestIdleCallback(()=>setOn(true),{timeout:2500}):window.setTimeout(()=>setOn(true),1200);
-  return()=>{if(idle)window.cancelIdleCallback(id);else clearTimeout(id);onPlaying(false);};
+  const narrow=window.matchMedia('(max-width:720px)'),calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(!motionOK()||narrow.matches)return;
+  if(!document.createElement('video').canPlayType('video/webm; codecs="vp9"'))return;
+  let id=0;const idle='requestIdleCallback' in window;
+  const go=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',go);
+   id=idle?window.requestIdleCallback(()=>setOn(true),{timeout:2500}):window.setTimeout(()=>setOn(true),1200);};
+  const stop=()=>{if(narrow.matches||calm.matches){setOn(false);onPlaying(false);}};
+  narrow.addEventListener('change',stop);calm.addEventListener('change',stop);
+  if(document.visibilityState==='visible')go();else document.addEventListener('visibilitychange',go);
+  return()=>{if(idle)window.cancelIdleCallback(id);else clearTimeout(id);document.removeEventListener('visibilitychange',go);
+   narrow.removeEventListener('change',stop);calm.removeEventListener('change',stop);onPlaying(false);};
  },[onPlaying]);
  if(!on)return null;
- return <video className="home-sayo-clip" src="/art/sayo/motion/idle.webm" muted loop autoPlay playsInline preload="auto" onPlaying={()=>onPlaying(true)} onError={()=>onPlaying(false)}/>;
+ return <video className="home-sayo-clip" src="/art/sayo/motion/idle.webm" muted autoPlay playsInline preload="auto"
+  onPlaying={()=>onPlaying(true)} onEnded={()=>{onPlaying(false);window.setTimeout(()=>setOn(false),400);}} onError={()=>{onPlaying(false);setOn(false);}}/>;
 }
 
 function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
