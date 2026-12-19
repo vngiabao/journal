@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sayo idle: Dreamina test vs the drawn Sayo</title><style>
+body{margin:0;background:#f4f7fa url(../../../public/art/kit/ground-paper.webp) 0 0/256px repeat;color:#182030;font:18px/1.5 system-ui,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:40px 32px 80px}h1{font-size:34px;margin:0 0 8px}h2{font-size:22px;margin:0 0 6px}
+p{max-width:80ch;margin:0 0 12px}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+figure{margin:0;background:#fbfaf7;border:1.5px solid #18304833;border-radius:14px;padding:20px}
+.stage{height:460px;display:flex;align-items:flex-end;justify-content:center}.stage video,.stage img{height:100%;width:auto}
+.night{background:#14283c;color:#f7f5f1}.night figcaption{color:#d8e2ee}figcaption{font-size:17px;margin-top:12px}
+ul{padding-left:22px}li{margin:4px 0}
+</style></head><body><main>
+<h1>Sayo idle loop: first Dreamina test</h1>
+<p>Both clips start and end on your approved hello still, keyed to transparent, looping. The drawn still on the left is what Home shows today. Pick one to try on Home, or reject both (rejected clips are deleted at once).</p>
+<div class="row">
+<figure><h2>Now: the drawn still</h2><div class="stage"><img src="out/drawn-hello.webp" alt="Drawn Sayo"></div><figcaption>Static. Exact colours and line.</figcaption></figure>
+<figure><h2>Test A: one breath, one blink (4 s)</h2><div class="stage"><video src="out/sayo-idle-v1.webm" poster="out/sayo-idle-v1-poster.png" autoplay loop muted playsinline></video></div><figcaption>Free run. Face and stitch mouth hold. Body moves 3-4%. The teal in her hair drifts a little bluer mid-loop. 112 KB.</figcaption></figure>
+<figure><h2>Test B: two breaths, a slow blink (5 s)</h2><div class="stage"><video src="out/sayo-idle-v2.webm" poster="out/sayo-idle-v2-poster.png" autoplay loop muted playsinline></video></div><figcaption>145 credits. Same hold, a longer sleepy blink (eyes shut about 1 s) and a slight turn early on.</figcaption></figure>
+</div>
+<div class="row">
+<figure class="night"><h2>On the navy sidebar</h2><div class="stage"><img src="out/drawn-hello.webp" alt=""></div><figcaption>Drawn</figcaption></figure>
+<figure class="night"><h2>A on navy</h2><div class="stage"><video src="out/sayo-idle-v1.webm" autoplay loop muted playsinline></video></div><figcaption>No green fringe after keying.</figcaption></figure>
+<figure class="night"><h2>B on navy</h2><div class="stage"><video src="out/sayo-idle-v2.webm" autoplay loop muted playsinline></video></div><figcaption>No green fringe after keying.</figcaption></figure>
+</div>
+<h2 style="margin-top:32px">How it would ship</h2>
+<ul><li>WebM with transparency (VP9), plus an MP4 and a still poster as the fallback, all under 600 KB.</li><li>Loaded only when Home opens. With reduced motion on, she stays the drawn still.</li><li>Nothing is wired into the app until you pick.</li></ul>
+</main></body></html>
