@@ -37,7 +37,10 @@ function IdleClip({onPlaying}:{onPlaying:(v:boolean)=>void}){
  },[onPlaying]);
  if(!on)return null;
  return <video className="home-sayo-clip" src="/art/sayo/motion/idle.webm" muted autoPlay playsInline preload="auto"
-  onPlaying={()=>onPlaying(true)} onEnded={()=>{onPlaying(false);window.setTimeout(()=>setOn(false),400);}} onError={()=>{onPlaying(false);setOn(false);}}/>;
+  // Some browsers play VP9 but drop its transparency (a black box): check a corner pixel before showing her.
+  onPlaying={e=>{const v=e.currentTarget;try{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d',{willReadFrequently:true});
+   x?.drawImage(v,0,0,8,8,0,0,4,4);const a=x?.getImageData(0,0,1,1).data[3]??0;if(a>8){onPlaying(false);setOn(false);return;}}catch{/* unreadable: trust the codec check */}
+   onPlaying(true);}} onEnded={()=>{onPlaying(false);window.setTimeout(()=>setOn(false),400);}} onError={()=>{onPlaying(false);setOn(false);}}/>;
 }
 
 function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}

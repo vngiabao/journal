@@ -17,3 +17,7 @@
   library's INDEX.md (31 entries) has one arrival entry, the hyperspace tunnel (an ending or arrival with speed). It
   doesn't fit a quiet breath. Verdict: **nothing fits**; the moment is the approved art breathing once, with no added
   effect.
+- **hallmark audit** (build-check/hallmark-audit-clip.md): 0 critical, 2 major, 2 minor. Both majors are fixed. The
+  fade now uses the project's `--ease` token. A corner-pixel alpha check runs before Sayo shows: a browser that plays
+  VP9 but drops its alpha (likely Safari) keeps the drawn still. Re-checked in Edge: the clip still shows, easing
+  cubic-bezier(.23,1,.32,1). Not tested on a real Safari.

@@ -142,7 +142,7 @@
    width to the left, and her body lands exactly on the drawn still beneath. The still stays solid while the clip fades
    in (no dip), steps away once the clip is fully in, and comes back the instant the breath ends while the clip fades. */
 .home-sayo{isolation:isolate}
-.home-sayo-clip{position:absolute;bottom:0;left:-3.645%;height:104.37%;width:auto;opacity:0;transition:opacity .3s var(--ease-out,ease-out);pointer-events:none}
+.home-sayo-clip{position:absolute;bottom:0;left:-3.645%;height:104.37%;width:auto;opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
 .home-sayo.is-clip .home-sayo-clip{opacity:1}
 .home-sayo.is-clip img{opacity:0;transition:opacity 0s .3s}
 @media (prefers-reduced-motion:reduce){.home-sayo-clip{display:none}.home-sayo.is-clip img{opacity:1}}
