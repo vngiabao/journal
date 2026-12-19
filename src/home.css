@@ -130,3 +130,7 @@
 .home-quote .day-quote figcaption,.home-quote .day-quote.empty p{color:var(--ink-soft)}
 .home-quote .day-quote .text-button{color:var(--blue)}
 .home-quote .day-quote-edit textarea{background:var(--sheet);border-color:var(--line);color:var(--ink)}
+/* One column (and short windows): Today's line comes after SHIRO's note, so the note and Sayo keep the first screen.
+   With no day column on wide walls, the line takes the day's place at the top instead of floating mid-wall. */
+.home-note{order:1}.home-quote{order:2}.home-day{order:3}
+@media (min-width:1900px) and (min-height:820px){.home-door:not(:has(> .home-day)) .home-quote{grid-area:day;align-self:start}}
