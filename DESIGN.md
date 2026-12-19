@@ -172,6 +172,9 @@ components:
   scrapping all the features away". Rule: a new design adds, never scraps features. The old washi grain over paper
   #f4f7fa and the old sidebar (the grain over navy #14283c) are back; Sayo's bubble shows beside the step card again;
   the quote of the day also opens Home. Audit: `docs/design-concepts/2026-12-18-code-chrome-rebuild/PARITY.md`.
+- **Bao said:** "Ship A" (the Sayo idle test). Home's Sayo breathes and blinks: Dreamina clip A, keyed VP9 with
+  transparency, laid over the drawn still and faded in after the page is idle. He accepted its slight blue drift.
+  Reduced motion, phones and browsers without VP9 alpha keep the drawn still. Clip B was rejected and deleted.
 
 ## Overview
 

@@ -16,6 +16,22 @@ import './home.css';
 const FRAMES=[...[1,2,3,4,5,6].map(n=>[`/art/sayo/opening/in-${n}.webp`,.09] as const),...[1,2,3].map(n=>[`/art/sayo/opening/set-${n}.webp`,.12] as const)];
 const SEEN='reboot-home-moment';
 
+// Sayo's idle breath (Bao picked clip A, Dec 18: "Ship A"; Dreamina Seedance 2.5 from the approved hello still).
+// It loads only after the page is idle, only on wide screens with motion allowed and a browser that plays VP9 with
+// transparency; otherwise the drawn still stays. It fades in over the still once it plays, so the swap never flashes.
+function IdleClip({onPlaying}:{onPlaying:(v:boolean)=>void}){
+ const [on,setOn]=useState(false);
+ useEffect(()=>{
+  if(!motionOK()||!window.matchMedia('(min-width:721px)').matches)return;
+  const v=document.createElement('video');if(!v.canPlayType('video/webm; codecs="vp9"'))return;
+  const idle='requestIdleCallback' in window;
+  const id=idle?window.requestIdleCallback(()=>setOn(true),{timeout:2500}):window.setTimeout(()=>setOn(true),1200);
+  return()=>{if(idle)window.cancelIdleCallback(id);else clearTimeout(id);onPlaying(false);};
+ },[onPlaying]);
+ if(!on)return null;
+ return <video className="home-sayo-clip" src="/art/sayo/motion/idle.webm" muted loop autoPlay playsInline preload="auto" onPlaying={()=>onPlaying(true)} onError={()=>onPlaying(false)}/>;
+}
+
 function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
 
 export function Home({state,mutate,now,go}:{state:State;mutate:Mutate;now:string;go:(p:string)=>void}){
@@ -36,6 +52,7 @@ export function Home({state,mutate,now,go}:{state:State;mutate:Mutate;now:string
   :ritual==='morning'?{label:'Plan my morning',line:`${dayLine(j)}. ${frog?'Your frog is waiting.':'Pick today’s frog.'}`}
   :{label:'Open today',line:`${dayLine(j)}. ${frog&&!frog.done?`Frog first: ${frog.text}`:'Today is planned.'}`};
  const root=useRef<HTMLDivElement>(null),img=useRef<HTMLImageElement>(null);
+ const [clip,setClip]=useState(false);
  const [walking,setWalking]=useState(()=>{try{return motionOK()&&sessionStorage.getItem(SEEN)!=='seen';}catch{return false;}});
  // Sayo's Delivery walk-in, once per session: 6 walk frames at 90ms, 3 set-down frames at 120ms, then her pose.
  // Text rises 8px over 300ms, 50ms apart (emil, Dec 18). Any tap or key jumps to the end. Frames preload first,
@@ -84,6 +101,6 @@ export function Home({state,mutate,now,go}:{state:State;mutate:Mutate;now:string
     {next.length>0&&<><p className="hd-label">Then</p><ol className="hd-next">{next.map(t=><li key={t.id}>{t.text}</li>)}</ol></>}
    </section>}
   </div>
-  <div className="home-sayo" aria-hidden="true"><img ref={img} src={walking?FRAMES[0][0]:rest} alt=""/></div>
+  <div className={`home-sayo ${clip?'is-clip':''}`} aria-hidden="true"><img ref={img} src={walking?FRAMES[0][0]:rest} alt=""/>{!walking&&!night&&<IdleClip onPlaying={setClip}/>}</div>
  </div>;
 }

@@ -138,3 +138,11 @@
 @media (min-width:721px) and (max-height:940px){.home-sayo{bottom:auto;top:max(0px,calc(100dvh - var(--sayo-h)))}}
 /* 1680-1899 with no day column: the line takes the day's slot, level with SHIRO's note, instead of floating. */
 @media (min-width:1680px) and (max-width:1899px) and (min-height:820px){.home-door:not(:has(> .home-day)) .home-quote{grid-area:day;align-self:end}}
+/* Sayo's idle breath (clip A). The clip's frame has room for the sway: it is 104.4% of her height, starts 3.6% of her
+   width to the left, and her body lands exactly on the drawn still beneath. The still fades out once the clip plays. */
+.home-sayo{isolation:isolate}
+.home-sayo img{transition:opacity .3s var(--ease-out,ease-out)}
+.home-sayo-clip{position:absolute;bottom:0;left:-3.645%;height:104.37%;width:auto;opacity:0;transition:opacity .3s var(--ease-out,ease-out);pointer-events:none}
+.home-sayo.is-clip .home-sayo-clip{opacity:1}
+.home-sayo.is-clip img{opacity:0}
+@media (prefers-reduced-motion:reduce){.home-sayo-clip{display:none}.home-sayo.is-clip img{opacity:1}}
