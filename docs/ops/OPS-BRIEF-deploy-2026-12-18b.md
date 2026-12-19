@@ -16,17 +16,17 @@ this brief is shown with it.
 
 ## What and where
 - **Repo:** `vngiabao/journal`. Local folder: `C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot`.
-- **Branch:** `redesign-board-journal-pups`. Ship commit `7f6937b0172f143c6dcd49e437f3293f570d8beb` (7f6937b), or the
-  branch head if every later commit is docs only. Check with `git log --oneline 7f6937b..HEAD -- src public worker`:
+- **Branch:** `redesign-board-journal-pups`. Ship commit `443b188107bf6d5887d06239b79dba5152aece74` (443b188), or the
+  branch head if every later commit is docs only. Check with `git log --oneline 443b188..HEAD -- src public worker`:
   it must print nothing.
 - **Deploy branch:** `origin/main` is at `ef5b99a5345b080b26a91f267c1fe2c08c19a497`, an ancestor of the branch, so
   this is a fast-forward. No merge commit, no force push.
 - **Host:** Cloudflare Worker `project-reboot`, custom domain `journal.gbaonvo.com`, behind Cloudflare Access (owner
   only). Live version now: `73f07616-4097-4613-87a9-bbb73cf2ed55` (the 19:01 deploy).
-- **Data:** no migration. No Sayo video clips are wired in this release.
+- **Data:** no migration. Sayo's idle clip A (public/art/sayo/motion/idle.webm, Bao: "Ship A") plays once on Home; reduced motion, phones and browsers without VP9 alpha keep the drawn still.
 
 ## Checked before this brief (Dec 18, test origin 127.0.0.1:5181/5182 only)
-- `npm test`: 157/157 at 7f6937b (re-run by MAIN). Fast-forward from origin/main confirmed.
+- `npm test`: 157/157 at 443b188 (re-run by MAIN). Fast-forward from origin/main confirmed.
 - **Gates:** bao-design-review PASS, skills-steward APPLIED, hallmark audit with 0 critical (majors fixed),
   impeccable critique 30/40 with no P0.
 - **Parity:** old main cbf168c vs the branch, same data, at 9:00, 14:00 and 20:00 and at 1366, 1920 and 2560.
@@ -45,7 +45,7 @@ first error and report it. Don't edit code. Never print or commit secrets.
 1. `cd "C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot"`
 2. `git status --short`: tracked files must show no changes (untracked docs are fine).
 3. `git fetch origin`, then `git merge-base --is-ancestor origin/main redesign-board-journal-pups; if ($LASTEXITCODE -eq 0) { "FF-OK" }`. It must print FF-OK.
-4. `git log --oneline 7f6937b..redesign-board-journal-pups -- src public worker` must print nothing.
+4. `git log --oneline 443b188..redesign-board-journal-pups -- src public worker` must print nothing.
 5. `npm test`: expect 157 passed.
 6. Record the live version for rollback: `npx wrangler deployments list --name project-reboot` (expect 73f07616 at 100%).
 7. `git push origin redesign-board-journal-pups`, then `git push origin redesign-board-journal-pups:main`. Never `--force`.
