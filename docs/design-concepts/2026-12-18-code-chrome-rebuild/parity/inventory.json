@@ -1,0 +1,1375 @@
+{
+ "old|9|Today": {
+  "h": [
+   "Good morning.",
+   "What’s your frog today?"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today See the trail",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "This is my frog",
+   "Skip",
+   "Skip the plan and show my list"
+  ],
+  "blocks": [
+   "figure.companion.mood-wave",
+   "blockquote.speech",
+   "section.ritual-card.ritual-morning",
+   "ul.rs-choices"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "sayo/sayo-wave.webp",
+   "dog/bond-sit.webp",
+   "frog/frog-sit.webp",
+   "frog/frog-sit.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "kit2/rail-empty.webp",
+   "kit2/rail-half.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1002
+ },
+ "old|9|Journal": {
+  "h": [
+   "A little room to reflect.",
+   "Friday",
+   "Past pages"
+  ],
+  "btn": [
+   "December 2026",
+   "Mon 14",
+   "Tue 15",
+   "Wed 16",
+   "Thu 17",
+   "Fri 18",
+   "Sat 19",
+   "Sun 20",
+   "Great",
+   "Good",
+   "Okay",
+   "Low",
+   "Difficult",
+   "Win",
+   "Shot taken",
+   "Lesson",
+   "Add",
+   "What went well?",
+   "What did I struggle with?",
+   "What will I change tomorrow?",
+   "What am I proud of, even quietly?",
+   "17 Thu Dec 2026 Good SAMPLE ENTRY. Slow start, but I kept the promises that mattered. Gym ",
+   "16 Wed Dec 2026 Okay SAMPLE ENTRY. Tired. Wrote anyway."
+  ],
+  "blocks": [
+   "section.writing-room",
+   "article.book-spread",
+   "section.book-page.verso",
+   "blockquote.epigraph",
+   "ul.",
+   "form.",
+   "ol.",
+   "section.book-page.recto",
+   "section.past-pages"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "kit/book-cover.webp",
+   "></filter><rect width='100%' height='100%' filter='url(%23p",
+   "2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%23c9a15a' stroke-width='1' transform='translate(0 0",
+   "></svg>"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2063
+ },
+ "old|9|Horizon": {
+  "h": [
+   "Horizon.",
+   "What’s one thing you want true by December 2027?"
+  ],
+  "btn": [
+   "This year",
+   "5 years",
+   "10 years",
+   "At 40",
+   "+ Add",
+   "Put it on the map",
+   "Career",
+   "Education",
+   "Health",
+   "Relationship",
+   "Connection",
+   "Ownership",
+   "Mind",
+   "SAMPLE: I am someone who keeps the promises I make to myself.",
+   "CAREER",
+   "EDUCATION",
+   "HEALTH",
+   "RELATIONSHIP",
+   "CONNECTION",
+   "OWNERSHIP",
+   "MIND",
+   "Edit areas"
+  ],
+  "blocks": [
+   "section.hz-ask",
+   "form."
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1165
+ },
+ "old|9|Journey": {
+  "h": [
+   "Progress.",
+   "Growth has its own rhythm.",
+   "What happened today?",
+   "Today",
+   "Journey log"
+  ],
+  "btn": [
+   "Your line",
+   "Review",
+   "7 days",
+   "30 days",
+   "90 days",
+   "Year",
+   "All time",
+   "Today",
+   "Big setback",
+   "Setback",
+   "Steady",
+   "Step forward",
+   "Big step",
+   "Restart",
+   "Lesson learned",
+   "Clarity",
+   "Brave move",
+   "Let go",
+   "Your own",
+   "Add to my line",
+   "Open this day’s journal",
+   "Mon, Dec 14 A small step forward",
+   "Sat, Dec 12 A real step forward",
+   "Sun, Dec 6 A real step forward",
+   "Tue, Dec 1 A hard day",
+   "Thu, Nov 26 A hard day"
+  ],
+  "blocks": [
+   "section.journey.journey-full",
+   "form.composer",
+   "section.day-moments",
+   "section.journey-log",
+   "ol."
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "></svg>"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2385
+ },
+ "old|9|Reboot Board": {
+  "h": [
+   "Reboot Board."
+  ],
+  "btn": [
+   "Closest to a stamp: Meditate 10 min every night · 15%",
+   "Board",
+   "List",
+   "Week",
+   "Filters",
+   "1.1 No scrolling, first 15 min of the day",
+   "1.2 Eyes closed before 11 PM",
+   "1.3 May Do volunteer work",
+   "1.4 Attend 10 PD events",
+   "1.5 Eat after 9 PM under 4 times a week",
+   "1.6 May No racist words for 2 weeks",
+   "2.1 Journal 5+ days a week 4 / 5 days",
+   "2.2 iPhone + iPad under 20 h a week 7.5 / 20 hours",
+   "2.3 Waist 81 cm (from 88 cm)",
+   "2.4 25 km a week for 10 weeks",
+   "2.5 Both face exercises, 60-day streak 1 / 60 days",
+   "2.6 Up before 7:30, 5+ days a week",
+   "3.1 Call Mom and Dad 2+ times a week",
+   "3.2 Cook 2+ meals a day",
+   "3.3 A girlfriend 0 / 1 milestone",
+   "3.4 Get a job 0 / 1 milestone",
+   "3.5 +30% trading return, any time this year",
+   "3.6 Deep work 4+ h, 5+ days a week",
+   "4.1 See Shohei Ohtani play",
+   "4.2 A Story: product + YC submitted 0 of 2 parts",
+   "4.3 Reach 75 kg 79.1 kg",
+   "4.4 Land an investor or accelerator 0 / 1 commitment",
+   "4.5 Gym 4+ times a week for 10 weeks 3 / 4 sessions",
+   "4.6 Learn 1 song, singing or piano",
+   "5.1 Meet 20+ new people + follow on IG",
+   "5.2 Eye care + skincare, 60-day streak",
+   "5.3 Read 20 books",
+   "5.4 Go on a date",
+   "5.5 Voice coaching, 60-day streak",
+   "5.6 Defined jawline & abs",
+   "6.1 Shower + brush teeth daily, 60+ streak",
+   "6.2 Kiyo / Shiori 90+ day streak 4 / 90 days",
+   "6.3 Veggies & fruit 5+ times a week",
+   "6.4 Fly to 3 cities",
+   "6.5 Daily to-do list for 90 days",
+   "6.6 Meditate 10 min every night 9 / 60 days",
+   "See the handwritten board",
+   "Open historical reference"
+  ],
+  "blocks": [
+   "div.bingo-card",
+   "div.card-letters",
+   "div.card-foot"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "kit2/cell-white.webp",
+   "kit/tile-crane.webp",
+   "kit2/cell-ice.webp",
+   "kit2/cell-pink.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2262
+ },
+ "old|9|Settings": {
+  "h": [
+   "Your system. Your data.",
+   "Preferences",
+   "Guide",
+   "Getting started · 6 of 18",
+   "Frog reminders",
+   "On your phone, even when Reboot is closed",
+   "While Reboot is open",
+   "Bond",
+   "Back up & export",
+   "Privacy, by design",
+   "Clear personal data"
+  ],
+  "btn": [
+   "Save timezone",
+   "Take the tour",
+   "Tour: Journal",
+   "Tour: Horizon",
+   "Tour: Your line",
+   "Tour: Weekly and monthly review",
+   "Tour: Reboot Board",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Add to my calendar",
+   "Full JSON backup",
+   "Activity CSV",
+   "Progress CSV",
+   "Clear and reset"
+  ],
+  "blocks": [
+   "section.settings-section",
+   "section.settings-section.guide",
+   "ol.quest-list",
+   "section.settings-section.reminders",
+   "section.settings-section.danger-zone"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "></svg>"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2394
+ },
+ "old|14|Today": {
+  "h": [
+   "Good afternoon.",
+   "What’s your frog today?"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today See the trail",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "This is my frog",
+   "Skip",
+   "Skip the plan and show my list"
+  ],
+  "blocks": [
+   "figure.companion.mood-wave",
+   "blockquote.speech",
+   "section.ritual-card.ritual-morning",
+   "ul.rs-choices"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "sayo/sayo-wave.webp",
+   "dog/bond-sit.webp",
+   "frog/frog-sit.webp",
+   "frog/frog-sit.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "kit2/rail-empty.webp",
+   "kit2/rail-half.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1002
+ },
+ "old|20|Today": {
+  "h": [
+   "Good evening.",
+   "What did you get done today?",
+   "Every day"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today See the trail",
+   "SAMPLE: Send two applications",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "Gym · Upper · Chest, Back, Arms",
+   "Exercise A",
+   "Exercise B",
+   "That’s the day",
+   "Skip",
+   "Skip the check-in and show my list"
+  ],
+  "blocks": [
+   "figure.companion.mood-write",
+   "blockquote.speech",
+   "section.ritual-card.ritual-evening",
+   "ul.rs-checks",
+   "ul.dt-list.rs-daily"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "sayo/sayo-note.webp",
+   "dog/bond-sit.webp",
+   "sayo/sayo-logged.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/ground-paper.webp",
+   "kit2/rail-empty.webp",
+   "kit2/rail-half.webp",
+   "kit/ring-kept.webp",
+   "kit/ring-empty.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(244, 247, 250)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Reboot Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1124
+ },
+ "branch|9|Home": {
+  "h": [
+   "Good morning."
+  ],
+  "btn": [
+   "Plan my morning",
+   "2 suggestions for today"
+  ],
+  "blocks": [
+   "section.home-front",
+   "aside.home-note",
+   "section.home-day",
+   "ol.hd-next"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "opening/hello.webp"
+  ],
+  "bgs": [
+   "kit/crane-hang-1.webp",
+   "kit/crane-hang-4.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1000
+ },
+ "branch|9|Today": {
+  "h": [
+   "Good morning.",
+   "What’s your frog today?",
+   "SHIRO suggests"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today See the trail",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "This is my frog",
+   "Skip",
+   "Skip the plan, show my list",
+   "Add to today",
+   "Not today",
+   "Add to today",
+   "Not today"
+  ],
+  "blocks": [
+   "section.ritual-card.ritual-morning",
+   "ul.rs-choices",
+   "section.shiro-suggests",
+   "ul."
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp",
+   "frog/frog-sit.webp",
+   "frog/frog-sit.webp"
+  ],
+  "bgs": [
+   "kit/tile-half.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1000
+ },
+ "branch|9|Journal": {
+  "h": [
+   "A little room to reflect.",
+   "Friday",
+   "Past pages"
+  ],
+  "btn": [
+   "December 2026",
+   "Mon 14",
+   "Tue 15",
+   "Wed 16",
+   "Thu 17",
+   "Fri 18",
+   "Sat 19",
+   "Sun 20",
+   "Great",
+   "Good",
+   "Okay",
+   "Low",
+   "Difficult",
+   "Win",
+   "Shot taken",
+   "Lesson",
+   "Add",
+   "What went well?",
+   "What did I struggle with?",
+   "What will I change tomorrow?",
+   "What am I proud of, even quietly?",
+   "17 Thu Dec 2026 Good SAMPLE ENTRY. Slow start, but I kept the promises that mattered. Gym ",
+   "16 Wed Dec 2026 Okay SAMPLE ENTRY. Tired. Wrote anyway."
+  ],
+  "blocks": [
+   "section.writing-room",
+   "article.book-spread",
+   "section.book-page.verso",
+   "blockquote.epigraph",
+   "ul.",
+   "form.",
+   "ol.",
+   "section.book-page.recto",
+   "section.past-pages"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "></filter><rect width='100%' height='100%' filter='url(%23p",
+   "2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='none' stroke='%23c9a15a' stroke-width='1' transform='translate(0 0",
+   "></svg>"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2065
+ },
+ "branch|9|Horizon": {
+  "h": [
+   "Horizon.",
+   "What’s one thing you want true by December 2027?"
+  ],
+  "btn": [
+   "This year",
+   "5 years",
+   "10 years",
+   "At 40",
+   "+ Add",
+   "Put it on the map",
+   "Career",
+   "Education",
+   "Health",
+   "Relationship",
+   "Connection",
+   "Ownership",
+   "Mind",
+   "SAMPLE: I am someone who keeps the promises I make to myself.",
+   "CAREER",
+   "EDUCATION",
+   "HEALTH",
+   "RELATIONSHIP",
+   "CONNECTION",
+   "OWNERSHIP",
+   "MIND",
+   "Edit areas"
+  ],
+  "blocks": [
+   "section.hz-ask",
+   "form."
+  ],
+  "imgs": [
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1167
+ },
+ "branch|9|Journey": {
+  "h": [
+   "Progress.",
+   "Growth has its own rhythm.",
+   "What happened today?",
+   "Today",
+   "Journey log"
+  ],
+  "btn": [
+   "Your line",
+   "Review",
+   "7 days",
+   "30 days",
+   "90 days",
+   "Year",
+   "All time",
+   "Today",
+   "Big setback",
+   "Setback",
+   "Steady",
+   "Step forward",
+   "Big step",
+   "Restart",
+   "Lesson learned",
+   "Clarity",
+   "Brave move",
+   "Let go",
+   "Your own",
+   "Add to my line",
+   "Open this day’s journal",
+   "Mon, Dec 14 A small step forward",
+   "Sat, Dec 12 A real step forward",
+   "Sun, Dec 6 A real step forward",
+   "Tue, Dec 1 A hard day",
+   "Thu, Nov 26 A hard day"
+  ],
+  "blocks": [
+   "section.journey.journey-full",
+   "form.composer",
+   "section.day-moments",
+   "section.journey-log",
+   "ol."
+  ],
+  "imgs": [
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "></svg>"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2387
+ },
+ "branch|9|Reboot Board": {
+  "h": [
+   "Your board."
+  ],
+  "btn": [
+   "Closest to a stamp: Meditate 10 min every night · 15%",
+   "Board",
+   "List",
+   "Week",
+   "Find or filter",
+   "1.1 No scrolling, first 15 min of the day",
+   "1.2 Eyes closed before 11 PM",
+   "1.3 May Do volunteer work",
+   "1.4 Attend 10 PD events",
+   "1.5 Eat after 9 PM under 4 times a week",
+   "1.6 May No racist words for 2 weeks",
+   "2.1 Journal 5+ days a week 4 / 5 days",
+   "2.2 iPhone + iPad under 20 h a week 7.5 / 20 hours",
+   "2.3 Waist 81 cm (from 88 cm)",
+   "2.4 25 km a week for 10 weeks",
+   "2.5 Both face exercises, 60-day streak 1 / 60 days",
+   "2.6 Up before 7:30, 5+ days a week",
+   "3.1 Call Mom and Dad 2+ times a week",
+   "3.2 Cook 2+ meals a day",
+   "3.3 A girlfriend 0 / 1 milestone",
+   "3.4 Get a job 0 / 1 milestone",
+   "3.5 +30% trading return, any time this year",
+   "3.6 Deep work 4+ h, 5+ days a week",
+   "4.1 See Shohei Ohtani play",
+   "4.2 A Story: product + YC submitted 0 of 2 parts",
+   "4.3 Reach 75 kg 79.1 kg",
+   "4.4 Land an investor or accelerator 0 / 1 commitment",
+   "4.5 Gym 4+ times a week for 10 weeks 3 / 4 sessions",
+   "4.6 Learn 1 song, singing or piano",
+   "5.1 Meet 20+ new people + follow on IG",
+   "5.2 Eye care + skincare, 60-day streak",
+   "5.3 Read 20 books",
+   "5.4 Go on a date",
+   "5.5 Voice coaching, 60-day streak",
+   "5.6 Defined jawline & abs",
+   "6.1 Shower + brush teeth daily, 60+ streak",
+   "6.2 Kiyo / Shiori 90+ day streak 4 / 90 days",
+   "6.3 Veggies & fruit 5+ times a week",
+   "6.4 Fly to 3 cities",
+   "6.5 Daily to-do list for 90 days",
+   "6.6 Meditate 10 min every night 9 / 60 days",
+   "See the handwritten board",
+   "Open historical reference"
+  ],
+  "blocks": [
+   "div.bingo-card",
+   "div.card-foot"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "kit/tile-crane.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1512
+ },
+ "branch|9|Settings": {
+  "h": [
+   "Your system. Your data.",
+   "Preferences",
+   "Guide",
+   "Getting started · 7 of 18",
+   "Frog reminders",
+   "On your phone, even when Reboot is closed",
+   "While Reboot is open",
+   "Bond",
+   "Back up & export",
+   "Privacy, by design",
+   "Clear personal data"
+  ],
+  "btn": [
+   "Save timezone",
+   "Take the tour",
+   "Tour: Journal",
+   "Tour: Horizon",
+   "Tour: Your line",
+   "Tour: Weekly and monthly review",
+   "Tour: Your board",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Show me",
+   "Add to my calendar",
+   "Full JSON backup",
+   "Activity CSV",
+   "Progress CSV",
+   "Clear and reset"
+  ],
+  "blocks": [
+   "section.settings-section",
+   "section.settings-section.guide",
+   "ol.quest-list",
+   "section.settings-section.reminders",
+   "section.settings-section.danger-zone"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [
+   "></svg>"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 2372
+ },
+ "branch|14|Home": {
+  "h": [
+   "Good afternoon."
+  ],
+  "btn": [
+   "Plan my morning",
+   "2 suggestions for today"
+  ],
+  "blocks": [
+   "section.home-front",
+   "aside.home-note",
+   "section.home-day",
+   "ol.hd-next"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "opening/hello.webp"
+  ],
+  "bgs": [
+   "kit/crane-hang-1.webp",
+   "kit/crane-hang-4.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1000
+ },
+ "branch|14|Today": {
+  "h": [
+   "Good afternoon.",
+   "What’s your frog today?",
+   "SHIRO suggests"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today See the trail",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "This is my frog",
+   "Skip",
+   "Skip the plan, show my list",
+   "Add to today",
+   "Not today",
+   "Add to today",
+   "Not today"
+  ],
+  "blocks": [
+   "section.ritual-card.ritual-morning",
+   "ul.rs-choices",
+   "section.shiro-suggests",
+   "ul."
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp",
+   "frog/frog-sit.webp",
+   "frog/frog-sit.webp"
+  ],
+  "bgs": [
+   "kit/tile-half.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1000
+ },
+ "branch|20|Home": {
+  "h": [
+   "Good evening."
+  ],
+  "btn": [
+   "Close my day",
+   "2 suggestions for today"
+  ],
+  "blocks": [
+   "section.home-front",
+   "aside.home-note",
+   "section.home-day",
+   "ol.hd-next"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "opening/hello.webp"
+  ],
+  "bgs": [
+   "kit/crane-hang-1.webp",
+   "kit/crane-hang-4.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1000
+ },
+ "branch|20|Today": {
+  "h": [
+   "Good evening.",
+   "What did you get done today?",
+   "Every day"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today See the trail",
+   "SAMPLE: Send two applications",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "Gym · Upper · Chest, Back, Arms",
+   "Exercise A",
+   "Exercise B",
+   "That’s the day",
+   "Skip",
+   "Skip the check-in, show my list"
+  ],
+  "blocks": [
+   "section.ritual-card.ritual-evening",
+   "ul.rs-checks",
+   "ul.dt-list.rs-daily"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "dog/bond-sit.webp",
+   "sayo/sayo-logged.webp"
+  ],
+  "bgs": [
+   "kit/tile-half.webp"
+  ],
+  "mainBg": "rgba(0, 0, 0, 0)",
+  "bodyBg": "rgb(240, 244, 248)",
+  "sidebar": [
+   "Project Reboot",
+   "Make room for who you’re becoming.",
+   "Home",
+   "Today",
+   "Journal",
+   "Horizon",
+   "Progress",
+   "Board",
+   "Settings",
+   "Progress isn’t linear. Keep showing up.",
+   "Show me around"
+  ],
+  "sh": 1188
+ },
+ "old|9|TodayList": {
+  "h": [
+   "Good morning.",
+   "For today",
+   "This week",
+   "Upper · Chest, Back, Arms",
+   "Every day"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today Bond’s waiting at the start of the trail. 3 day",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "Today",
+   "Tomorrow",
+   "Add",
+   "A–E",
+   "SAMPLE: Gym at 6",
+   "A–E",
+   "SAMPLE: Call Mom",
+   "SAMPLE: Send two applications",
+   "Tomorrow (1)",
+   "Mark done",
+   "All 36 commitments",
+   "Plan my morning",
+   "Write today’s line",
+   "Precor lat pulldown 3 × 10–12",
+   "Seated row or supported DB row 2 × 10–12",
+   "Precor chest press 3 × 8–12",
+   "DB lateral raise 2 × 12–15",
+   "DB concentration curl 3 × 10–12/arm",
+   "Overhead DB triceps extension 3 × 10–15",
+   "Lying DB triceps extension 2 × 10–12",
+   "Mark the whole workout done",
+   "See the week",
+   "Edit plan",
+   "Every day 0 kept"
+  ],
+  "blocks": [
+   "figure.companion.mood-wave",
+   "blockquote.speech",
+   "section.today-list",
+   "form.todo-add",
+   "ul.todo-list.big",
+   "section.promises",
+   "ul.promise-list",
+   "form.numeric-control",
+   "aside.today-side",
+   "section.today-quote",
+   "figure.day-quote",
+   "blockquote.",
+   "section.training.gym",
+   "ul.exercise-list",
+   "section.daily-ticks"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "sayo/sayo-wave.webp",
+   "dog/bond-sit.webp",
+   "frog/frog-sit.webp"
+  ],
+  "bgs": [],
+  "mainBg": "",
+  "bodyBg": "",
+  "sidebar": [],
+  "sh": 1651
+ },
+ "old|20|TodayList": {
+  "h": [
+   "Good evening.",
+   "For today",
+   "This week",
+   "Upper · Chest, Back, Arms",
+   "Every day"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today Bond’s waiting at the start of the trail. 3 day",
+   "Today",
+   "Tomorrow",
+   "Add",
+   "A–E",
+   "SAMPLE: Gym at 6",
+   "A–E",
+   "SAMPLE: Call Mom",
+   "SAMPLE: Send two applications",
+   "Tomorrow (1)",
+   "Mark done",
+   "All 36 commitments",
+   "Close my day",
+   "Write today’s line",
+   "Precor lat pulldown 3 × 10–12",
+   "Seated row or supported DB row 2 × 10–12",
+   "Precor chest press 3 × 8–12",
+   "DB lateral raise 2 × 12–15",
+   "DB concentration curl 3 × 10–12/arm",
+   "Overhead DB triceps extension 3 × 10–15",
+   "Lying DB triceps extension 2 × 10–12",
+   "Mark the whole workout done",
+   "See the week",
+   "Edit plan",
+   "Every day 0 kept"
+  ],
+  "blocks": [
+   "figure.companion.mood-write",
+   "blockquote.speech",
+   "section.today-list",
+   "form.todo-add",
+   "ul.todo-list.big",
+   "section.promises",
+   "ul.promise-list",
+   "form.numeric-control",
+   "aside.today-side",
+   "section.today-quote",
+   "figure.day-quote",
+   "blockquote.",
+   "section.training.gym",
+   "ul.exercise-list",
+   "section.daily-ticks"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "sayo/sayo-note.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [],
+  "mainBg": "",
+  "bodyBg": "",
+  "sidebar": [],
+  "sh": 1678
+ },
+ "branch|9|TodayList": {
+  "h": [
+   "Good morning.",
+   "For today",
+   "SHIRO suggests",
+   "This week",
+   "Upper · Chest, Back, Arms",
+   "Every day"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today Bond’s waiting at the start of the trail. 3 day",
+   "SAMPLE: Gym at 6",
+   "SAMPLE: Call Mom",
+   "Today",
+   "Tomorrow",
+   "Add",
+   "A–E",
+   "SAMPLE: Gym at 6",
+   "A–E",
+   "SAMPLE: Call Mom",
+   "SAMPLE: Send two applications",
+   "Tomorrow (1)",
+   "Add to today",
+   "Not today",
+   "Add to today",
+   "Not today",
+   "Mark done",
+   "All 36 commitments",
+   "Plan my morning",
+   "Write today’s line",
+   "Precor lat pulldown 3 × 10–12",
+   "Seated row or supported DB row 2 × 10–12",
+   "Precor chest press 3 × 8–12",
+   "DB lateral raise 2 × 12–15",
+   "DB concentration curl 3 × 10–12/arm",
+   "Overhead DB triceps extension 3 × 10–15",
+   "Lying DB triceps extension 2 × 10–12",
+   "Mark the whole workout done",
+   "See the week",
+   "Edit plan",
+   "Every day 0 kept"
+  ],
+  "blocks": [
+   "figure.companion.mood-wave",
+   "blockquote.speech",
+   "section.today-list",
+   "form.todo-add",
+   "ul.todo-list.big",
+   "section.shiro-suggests",
+   "ul.",
+   "section.promises",
+   "ul.promise-list",
+   "form.numeric-control",
+   "aside.today-side",
+   "section.today-quote",
+   "figure.day-quote",
+   "blockquote.",
+   "section.training.gym",
+   "ul.exercise-list",
+   "section.daily-ticks"
+  ],
+  "imgs": [
+   "dog/bond-sit.webp",
+   "sayo/sayo-wave.webp",
+   "dog/bond-sit.webp",
+   "frog/frog-sit.webp"
+  ],
+  "bgs": [],
+  "mainBg": "",
+  "bodyBg": "",
+  "sidebar": [],
+  "sh": 1694
+ },
+ "branch|20|TodayList": {
+  "h": [
+   "Good evening.",
+   "For today",
+   "SHIRO suggests",
+   "This week",
+   "Upper · Chest, Back, Arms",
+   "Every day"
+  ],
+  "btn": [
+   "Rewrite",
+   "Day one is today Your first stone is today Bond’s waiting at the start of the trail. 3 day",
+   "Today",
+   "Tomorrow",
+   "Add",
+   "A–E",
+   "SAMPLE: Gym at 6",
+   "A–E",
+   "SAMPLE: Call Mom",
+   "SAMPLE: Send two applications",
+   "Tomorrow (1)",
+   "Add to today",
+   "Not today",
+   "Add to today",
+   "Not today",
+   "Mark done",
+   "All 36 commitments",
+   "Close my day",
+   "Write today’s line",
+   "Precor lat pulldown 3 × 10–12",
+   "Seated row or supported DB row 2 × 10–12",
+   "Precor chest press 3 × 8–12",
+   "DB lateral raise 2 × 12–15",
+   "DB concentration curl 3 × 10–12/arm",
+   "Overhead DB triceps extension 3 × 10–15",
+   "Lying DB triceps extension 2 × 10–12",
+   "Mark the whole workout done",
+   "See the week",
+   "Edit plan",
+   "Every day 0 kept"
+  ],
+  "blocks": [
+   "figure.companion.mood-write",
+   "blockquote.speech",
+   "section.today-list",
+   "form.todo-add",
+   "ul.todo-list.big",
+   "section.shiro-suggests",
+   "ul.",
+   "section.promises",
+   "ul.promise-list",
+   "form.numeric-control",
+   "aside.today-side",
+   "section.today-quote",
+   "figure.day-quote",
+   "blockquote.",
+   "section.training.gym",
+   "ul.exercise-list",
+   "section.daily-ticks"
+  ],
+  "imgs": [
+   "dog/bond-run.webp",
+   "sayo/sayo-note.webp",
+   "dog/bond-sit.webp"
+  ],
+  "bgs": [],
+  "mainBg": "",
+  "bodyBg": "",
+  "sidebar": [],
+  "sh": 1692
+ }
+}

@@ -1,6 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import {gsap,useGSAP,motionOK,whenMotionOK} from './motion';
 import type {State} from './model';
+import type {Mutate} from './GoalControls';
+import {MorningQuote} from './Todo';
 import {label} from './dates';
 import {journey,dayLine} from './bond/journey';
 import {activeRitual,ritualOf,suggestFrog,todaysTasks,afterFrog} from './ritual/rules';
@@ -16,7 +18,7 @@ const SEEN='reboot-home-moment';
 
 function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
 
-export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}){
+export function Home({state,mutate,now,go}:{state:State;mutate:Mutate;now:string;go:(p:string)=>void}){
  const hour=hourNow(),night=shiroNight(hour),j=journey(state,now),ritual=activeRitual(state,now,hour);
  const closed=!!ritualOf(state,now)?.evening,frog=suggestFrog(state,now);
  const rest=night?'/art/sayo/sayo-wind-down.webp':'/art/sayo/opening/hello.webp';
@@ -68,6 +70,9 @@ export function Home({state,now,go}:{state:State;now:string;go:(p:string)=>void}
     <p className="home-line">{action.line}</p>
     <button type="button" className="button home-go" onClick={()=>go('Today')}>{action.label}</button>
    </section>
+   {/* Bao, Dec 18: "do you have all the features of the old reboot? Like the planning and quote of the day?" Today's
+       line from the old Today opens the front door too (the same editable line; Today keeps it as well). */}
+   <section className="home-quote" aria-label="Today’s line"><MorningQuote state={state} mutate={mutate} now={now}/></section>
    {(brief||event||todos>0)?<aside className="home-note" aria-label="Sayo brought a note from SHIRO">
     <p className="hn-from">From SHIRO</p>
     {brief&&<p className="hn-say">{brief.text}</p>}

@@ -146,7 +146,7 @@ export default function App(){
     :page==='Journal'?<Journal state={state} mutate={mutate} now={now}/>
     :page==='Horizon'?<Horizon state={state} mutate={mutate} now={now} go={go}/>
     :page==='Settings'?<Settings state={state} mutate={mutate} replace={persist} now={now}/>
-    :page==='Home'?<Home state={state} now={now} go={go}/>
+    :page==='Home'?<Home state={state} mutate={mutate} now={now} go={go}/>
     :<Today state={state} mutate={mutate} now={now} go={go}/>}
     </PageBoundary>
     <footer className="page-footer"><span>Project Reboot</span><span>A personal commitment. An ongoing story.</span></footer>

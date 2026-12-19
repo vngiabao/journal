@@ -8,7 +8,9 @@
    so it restyles the existing pages without touching their logic. Bond keeps chasing the cursor (Pet.tsx untouched). */
 
 :root {
-  --ground: var(--paper);
+  /* Bao, Dec 18: "the color of the background is less blue thatn the old reboot". The old Reboot's washi grain
+     (pure art, a backdrop behind code) over the old paper comes back. */
+  --ground: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat var(--paper);
   --ink-line: #18183033;
   --card-shadow: 0 1px 0 #1818300d, 0 14px 30px -22px #18304866;
   --cover-shadow: 0 2px 0 #18183014, 0 30px 60px -30px #183048aa;
@@ -228,8 +230,11 @@ em, i, cite { font-style: normal; }
 /* ---------- The sidebar in deep navy (Bao, Dec 1 2026: "i like the darker blue better. dont have to be the
    original, but this is too bright"). Navy cloth with the washi grain multiplied in, light words; the current
    place keeps its white octagon frame, so it reads as the one lit tag on the dark strip. ---------- */
+/* Bao, Dec 18: "the left bar is not well design and the same beautiful blue like before". The old Reboot's sidebar
+   comes back as it was: navy #14283c with the washi grain multiplied in (art as a backdrop; the nav stays code). */
 .sidebar {
-  background: linear-gradient(180deg, var(--sidebar-top), var(--sidebar-bottom)) !important;
+  background: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat, var(--blue-deeper) !important;
+  background-blend-mode: multiply !important;
   border-right: 0 !important;
   color: var(--cover-text);
 }
@@ -426,7 +431,8 @@ h3 { font-size: 21px !important; }
    - SHIRO's planks keep their actions near the words on very wide windows;
    - Home is the whole window, so the night veil covers it edge to edge. */
 #main .ritual-card .rs-foot{background:var(--sheet) !important;box-shadow:0 -1px 0 var(--line) !important}
-.has-ritual .sayo-corner{display:none !important}
+/* Restored (Bao, Dec 18: "the new figma only add elements, not scrapping all the features away"): Sayo's corner
+   bubble stays beside the step card, as in the old Reboot. */
 /* Board: six across keeps the 6x6 card (a tag's "1.3" is row 1, square 3) whenever a tag gets 190px or more;
    narrower, each row folds into two lines of three, so the numbers still read in order; two across on the phone.
    Tags stay square on desktop so every title has its room; the card's frame follows the board (no empty frame). */

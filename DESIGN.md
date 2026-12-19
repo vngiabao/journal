@@ -166,6 +166,12 @@ components:
 - **Bao said:** "in both home sayo too big. B stretch element better and less blank space. today also B" (the
   sheet for Bao). Home: the rail grows down (bigger cranes, longer hooks) and Sayo is smaller. Today: from 1500 px
   wide the step card stays narrow and SHIRO's suggestions sit in a column beside it.
+- **Bao said:** "do you have all the features of the old reboot? Like the planning and quote of the day? and the
+  color of the background is less blue thatn the old reboot, while the left bar is not well design and the same
+  beautiful blue like before. how did the old one fill the space? study. the new figma only add elements, not
+  scrapping all the features away". Rule: a new design adds, never scraps features. The old washi grain over paper
+  #f4f7fa and the old sidebar (the grain over navy #14283c) are back; Sayo's bubble shows beside the step card again;
+  the quote of the day also opens Home. Audit: `docs/design-concepts/2026-12-18-code-chrome-rebuild/PARITY.md`.
 
 ## Overview
 
