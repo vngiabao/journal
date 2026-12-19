@@ -33,3 +33,12 @@ excludes Dreamina's "AI" badge, which sits at x28-56, y28-51. Colours on frame 0
 | Whole figure | 59,70,86 | 55,65,84 | 56,67,84 | 5.7 -> 4.8 |
 Green fringe: 2 px. In the app at 1920x1000, frame 0 vs the still: mean diff 6.15 -> 5.07 (sheets/align-check2.png).
 The file is 424 KB, under the 600 KB budget. The CSS is unchanged (same crop).
+
+## Sayo motion rules check on clip A (Dec 19, MAIN's ask; rules from Shiro CURRENT.md, MOTION.md, DREAMINA-PROMPTING section 5)
+Measured on all 97 raw frames (24fps, 834x1112). Clip A is **live** (Worker 66b6a91a); nothing changed live.
+| Rule | Result | Evidence |
+|---|---|---|
+| 1. Shut eye: one lash line with lash flicks and a thicker brow, nothing above (Bao, Nov 18) | **FAIL** | At the blink (frame 70, 2.92 s) each eye is a thick straight bar, with no flicks and no curve. sheets/blink-vs-lashline.png sets it beside key/eyes-lash-line.png |
+| 2. Breath rise under about 1% (rig 0.8%), feet planted, no leg or coat stretch | **FAIL** | Figure height 950-982 px against 961 at rest: +2.19% / -1.14%. Top edge moves 62-108 px (46 px); feet move 1035-1059 px (24 px), so they are not planted |
+| 3. Line art stays sharp mid-motion | **FAIL** | Mean edge strength 7.67 at frame 0, down to 6.41 at frame 80 (-16%). It's in the render, so re-keying can't fix it |
+Re-keying fixed only the colour drift. These three come from the render itself.
