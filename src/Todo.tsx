@@ -5,6 +5,7 @@ import {Check,Plus,X,ArrowRight,PenLine,Mountains,Sun} from './icons';
 import type {State} from './model';
 import {uid} from './model';
 import {putActivity,type Mutate} from './GoalControls';
+import {hourNow} from './shiro';
 import {addDays,label} from './dates';
 import {dayState} from './engine';
 import {FrogCard,FrogFocus,FrogGlyph,PriorityChip,frogStats,priorityRank} from './Frog';
@@ -106,7 +107,7 @@ export function MorningQuote({state,mutate,now}:{state:State;mutate:Mutate;now:s
  function save(){const v=text.trim().replace(/^["“”]+|["“”]+$/g,'').trim();mutate(s=>{const rest=(s.quotes??[]).filter(q=>q.date!==now);s.quotes=v?[...rest,{id:todays?.id??uid(),date:now,text:v}]:rest;},'morning quote');setEditing(false);}
  if(editing)return <form className="day-quote-edit" onSubmit={e=>{e.preventDefault();save();}}><textarea aria-label="Today’s line" autoFocus value={text} maxLength={220} rows={3} placeholder="Winners don’t make excuses when the other side is playing the game." onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();save();}if(e.key==='Escape')setEditing(false);}}/><div><button className="button secondary">Write it up</button><button type="button" className="text-button" onClick={()=>setEditing(false)}>Cancel</button></div></form>;
  return <figure className={`day-quote ${shown?'':'empty'}`}>
-  {shown?<blockquote>{shown.text}</blockquote>:<p>A line to start the day?</p>}
+  {shown?<blockquote>{shown.text}</blockquote>:<p>{hourNow()<12?'A line to start the day?':'A line for today?'}</p>}
   <figcaption>{shown&&!todays&&<span>From {label(shown.date,{month:'short',day:'numeric'})}</span>}<button className="text-button" onClick={()=>{setText(todays?.text??'');setEditing(true);}}><PenLine size={14}/>{todays?'Rewrite':shown?'Write today’s line':'Write a line'}</button></figcaption>
  </figure>;
 }

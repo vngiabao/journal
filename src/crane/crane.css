@@ -441,7 +441,7 @@ h3 { font-size: 21px !important; }
 @container (max-width:1189px){.bingo-card .classic-board{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:4/3 !important}}
 @media (max-width:650px){.bingo-card .classic-board{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.bingo-card .goal-tile{aspect-ratio:auto !important}
  .bingo-card .cell-name{display:-webkit-box !important;-webkit-line-clamp:3;font:500 var(--fs-label)/1.2 var(--sans);color:var(--ink)}.bingo-card .cell-short{display:none !important}}
-.shiro-suggests{max-width:1100px}
+.shiro-suggests{max-width:none}
 .rs-escape-top{display:none}
 @media (max-width:650px){#main .rs-foot .rs-escape{display:none}#main .rs-count{flex-wrap:wrap;row-gap:0}#main .rs-count > span{white-space:nowrap}.rs-count .rs-escape-top{display:inline-flex;margin-left:auto;min-height:44px;font-size:var(--fs-small,16px)}}
 main:has(> .home-page){max-width:none !important;margin:0 !important}
@@ -564,8 +564,7 @@ main:has(> .home-page) > .page-footer{display:none}
 .bingo-card .goal-tile.ring-2 { background: linear-gradient(var(--ink-pen), var(--ink-pen)) 50% 0 / 2px 8px no-repeat, radial-gradient(circle at 50% 13px, var(--paper) 0 4px, var(--ink-pen) 4.5px 6px, transparent 6.5px), var(--blush) !important; }
 .board-tools-toggle { margin-left: auto; min-height: 44px; font-size: var(--fs-meta); }
 
-/* Today: the step card is narrower, so its two columns hold their content instead of spreading across the window. */
-#main .ritual-card { max-width: 1080px; }
+/* The step card runs the full row, as in the old Reboot (parity, Dec 18); beside SHIRO's column it shares the row. */
 @media (min-width:721px) and (max-height:760px) { #main .rs-main { padding-top: var(--s-5) !important; gap: var(--s-4) !important; } }
 
 /* Keyboard focus shows inside the octagon (the clip would cut an outside ring). */
@@ -585,3 +584,8 @@ main:has(> .home-page) > .page-footer{display:none}
   #main .today-page.has-ritual > .shiro-suggests .ss-row{flex-wrap:wrap}
   #main .today-page.has-ritual > .shiro-suggests .ss-text{flex-basis:100%}
 }
+
+/* Parity fix round (Dec 18): the sidebar now has one more place (Home), so on shorter windows its rows tighten and
+   nothing at the foot clips; the phone's bottom bar carries Home too (six places). */
+@media (min-width:721px) and (max-height:820px){.sidebar nav button,.sidebar-bottom button{min-height:40px;padding-block:4px}}
+@media (max-width:720px){.tabbar{grid-template-columns:repeat(6,minmax(0,1fr)) !important}.tabbar button{font-size:var(--fs-label)}}
