@@ -13,3 +13,7 @@
   (sheets/align-check.png).
 - **emil-design-eng:** emil-review.md. Its must-fix (WCAG 2.2.2, an endless loop) is fixed: one breath per visit.
 - **screen-check:** only the known Home dead-space FAILs (build-check/sc-Home-clip.txt).
+- **effects-radar `find`** for "arriving at Home: the mascot rests after her walk-in and takes one breath". The
+  library's INDEX.md (31 entries) has one arrival entry, the hyperspace tunnel (an ending or arrival with speed). It
+  doesn't fit a quiet breath. Verdict: **nothing fits**; the moment is the approved art breathing once, with no added
+  effect.
