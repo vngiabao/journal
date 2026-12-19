@@ -19,10 +19,10 @@ this brief is shown with it.
 - **Branch:** `redesign-board-journal-pups`. Ship commit `443b188107bf6d5887d06239b79dba5152aece74` (443b188), or the
   branch head if every later commit is docs only. Check with `git log --oneline 443b188..HEAD -- src public worker`:
   it must print nothing.
-- **Deploy branch:** `origin/main` is at `ef5b99a5345b080b26a91f267c1fe2c08c19a497`, an ancestor of the branch, so
+- **Deploy branch:** `origin/main` is at `6e4120ef0ae6c1e3e7c1ac7e5ecd475da588d52d` (parity version, live as f412ad2b since Dec 18 7:40 PM), an ancestor of the branch, so
   this is a fast-forward. No merge commit, no force push.
 - **Host:** Cloudflare Worker `project-reboot`, custom domain `journal.gbaonvo.com`, behind Cloudflare Access (owner
-  only). Live version now: `73f07616-4097-4613-87a9-bbb73cf2ed55` (the 19:01 deploy).
+  only). Live version now: `f412ad2b-b61f-474d-b063-0081e1ddb04c` (the 19:01 deploy).
 - **Data:** no migration. Sayo's idle clip A (public/art/sayo/motion/idle.webm, Bao: "Ship A") plays once on Home; reduced motion, phones and browsers without VP9 alpha keep the drawn still.
 
 ## Checked before this brief (Dec 18, test origin 127.0.0.1:5181/5182 only)
@@ -47,7 +47,7 @@ first error and report it. Don't edit code. Never print or commit secrets.
 3. `git fetch origin`, then `git merge-base --is-ancestor origin/main redesign-board-journal-pups; if ($LASTEXITCODE -eq 0) { "FF-OK" }`. It must print FF-OK.
 4. `git log --oneline 443b188..redesign-board-journal-pups -- src public worker` must print nothing.
 5. `npm test`: expect 157 passed.
-6. Record the live version for rollback: `npx wrangler deployments list --name project-reboot` (expect 73f07616 at 100%).
+6. Record the live version for rollback: `npx wrangler deployments list --name project-reboot` (expect f412ad2b at 100%).
 7. `git push origin redesign-board-journal-pups`, then `git push origin redesign-board-journal-pups:main`. Never `--force`.
 8. `npm run deploy`. Record the new version id.
 9. `npm run test:access-live`. Every anonymous probe must still redirect to Access.
@@ -62,7 +62,7 @@ first error and report it. Don't edit code. Never print or commit secrets.
   - Today has the planning ritual, the quote of the day and the full-width step card.
 
 ## Rollback
-- `npx wrangler rollback 73f07616-4097-4613-87a9-bbb73cf2ed55 --name project-reboot`, then `npm run test:access-live`.
+- `npx wrangler rollback f412ad2b-b61f-474d-b063-0081e1ddb04c --name project-reboot`, then `npm run test:access-live`.
 - The version before that, `7efc8cd4-621c-4c73-a3af-4f9601035f7c` (Dec 2), is also available.
 - Git stays as it is; never force-push main back. Local data isn't touched by a deploy.
 

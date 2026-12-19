@@ -23,7 +23,7 @@ Write-Host "4. Tests" -ForegroundColor Cyan
 npm test
 if ($LASTEXITCODE -ne 0) { Stop-Deploy "tests failed" }
 
-Write-Host "5. Live version now (for rollback; expect 73f07616 at 100%)" -ForegroundColor Cyan
+Write-Host "5. Live version now (for rollback; expect f412ad2b at 100%)" -ForegroundColor Cyan
 npx wrangler deployments list --name project-reboot
 if ($LASTEXITCODE -ne 0) { Stop-Deploy "wrangler not logged in? run: npx wrangler login" }
 
@@ -39,9 +39,9 @@ if ($LASTEXITCODE -ne 0) { Stop-Deploy "deploy failed; live is unchanged unless 
 
 Write-Host "8. Access still guards the site" -ForegroundColor Cyan
 npm run test:access-live
-if ($LASTEXITCODE -ne 0) { Stop-Deploy "ACCESS CHECK FAILED. Roll back now: npx wrangler rollback 73f07616-4097-4613-87a9-bbb73cf2ed55 --name project-reboot" }
+if ($LASTEXITCODE -ne 0) { Stop-Deploy "ACCESS CHECK FAILED. Roll back now: npx wrangler rollback f412ad2b-b61f-474d-b063-0081e1ddb04c --name project-reboot" }
 
 Write-Host "9. Final state" -ForegroundColor Cyan
 git ls-remote origin refs/heads/main
 npx wrangler deployments list --name project-reboot
-Write-Host "DONE. Hard refresh journal.gbaonvo.com (Ctrl+Shift+R). Rollback if needed: npx wrangler rollback 73f07616-4097-4613-87a9-bbb73cf2ed55 --name project-reboot" -ForegroundColor Green
+Write-Host "DONE. Hard refresh journal.gbaonvo.com (Ctrl+Shift+R). Rollback if needed: npx wrangler rollback f412ad2b-b61f-474d-b063-0081e1ddb04c --name project-reboot" -ForegroundColor Green
