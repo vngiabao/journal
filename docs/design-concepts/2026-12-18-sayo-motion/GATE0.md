@@ -21,3 +21,15 @@
   fade now uses the project's `--ease` token. A corner-pixel alpha check runs before Sayo shows: a browser that plays
   VP9 but drops its alpha (likely Safari) keeps the drawn still. Re-checked in Edge: the clip still shows, easing
   cubic-bezier(.23,1,.32,1). Not tested on a real Safari.
+
+## Re-key, Dec 19 (MAIN's ask: the blue drift was ffmpeg's despill)
+Clip A was re-keyed from the raw Dreamina download with SHIRO's palette-safe green key (rekey/key_a.py, adapted from
+Shiro/assets/generated/sayo-dreamina/key.py: key colour (0,253,3), the same 76,56 684x1004 crop). The crop already
+excludes Dreamina's "AI" badge, which sits at x28-56, y28-51. Colours on frame 0, mapped onto the drawn still:
+| Region | Still | Old (ffmpeg despill) | New (palette-safe) | Mean abs diff vs still: old -> new |
+|---|---|---|---|---|
+| Eyes | 86,191,222 | 83,149,216 | 85,185,217 | 18.7 -> 6.3 |
+| Teal underlayer | 38,102,137 | 36,83,131 | 37,97,132 | 9.9 -> 5.0 |
+| Whole figure | 59,70,86 | 55,65,84 | 56,67,84 | 5.7 -> 4.8 |
+Green fringe: 2 px. In the app at 1920x1000, frame 0 vs the still: mean diff 6.15 -> 5.07 (sheets/align-check2.png).
+The file is 424 KB, under the 600 KB budget. The CSS is unchanged (same crop).
