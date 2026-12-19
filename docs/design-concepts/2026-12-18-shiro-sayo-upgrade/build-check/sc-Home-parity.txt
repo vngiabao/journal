@@ -1,13 +1,13 @@
-1366x650: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 46% empty (biggest gap 31% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\1366x650.jpg
-1920x880: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 51% empty (biggest gap 31% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\1920x880.jpg
-2560x1180: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 59% empty (biggest gap 38% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\2560x1180.jpg
-390x844: 1 font(s), 4 size(s), 7 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 24% empty (biggest gap 10% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\390x844.jpg
+1366x650: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 45% empty (biggest gap 31% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 52% empty (biggest gap 31% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 6 size(s), 8 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 61% empty (biggest gap 31% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\2560x1180.jpg
+390x844: 1 font(s), 4 size(s), 7 text colour(s), 0 under 14px, 0 near-miss edge(s), first screen 19% empty (biggest gap 10% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\390x844.jpg
 
 WARN text-colours @ 1366x650: 8 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
 WARN near-miss-edges @ 1366x650: 1 left edge(s) nearly line up but miss: 24px vs 32px.
   fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
-FAIL dead-space @ 1366x650: The first screen has an empty block of 31% of the screen (top-right); 46% of it is empty in all.
+FAIL dead-space @ 1366x650: The first screen has an empty block of 31% of the screen (top-right); 45% of it is empty in all.
   fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
 WARN narrow-strip @ 1366x650: Content spans 51% of the window width.
   fix: Bao: no narrow strip on a big window. Widen, or add columns.
@@ -15,7 +15,7 @@ WARN text-colours @ 1920x880: 8 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
 WARN near-miss-edges @ 1920x880: 1 left edge(s) nearly line up but miss: 24px vs 32px.
   fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
-FAIL dead-space @ 1920x880: The first screen has an empty block of 31% of the screen (top-middle); 51% of it is empty in all.
+FAIL dead-space @ 1920x880: The first screen has an empty block of 31% of the screen (top-middle); 52% of it is empty in all.
   fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
 WARN narrow-strip @ 1920x880: Content spans 54% of the window width.
   fix: Bao: no narrow strip on a big window. Widen, or add columns.
@@ -23,13 +23,11 @@ WARN text-colours @ 2560x1180: 8 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
 WARN near-miss-edges @ 2560x1180: 2 left edge(s) nearly line up but miss: 24px vs 32px; 322px vs 327px.
   fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
-FAIL dead-space @ 2560x1180: The first screen has an empty block of 38% of the screen (top-middle); 59% of it is empty in all.
+FAIL dead-space @ 2560x1180: The first screen has an empty block of 31% of the screen (top-middle); 61% of it is empty in all.
   fix: Use the screen: widen or add a column, move the next step into the gap, or shrink the frame. No dead corner on a big window.
 WARN narrow-strip @ 2560x1180: Content spans 50% of the window width.
   fix: Bao: no narrow strip on a big window. Widen, or add columns.
 WARN text-colours @ 390x844: 7 text colours each carry 1%+ of the text.
   fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
-WARN near-miss-edges @ 390x844: 1 left edge(s) nearly line up but miss: 20px vs 23px.
-  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
 
-RESULT: 3 FAIL, 11 WARN. Not done. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check at full size: the numbers are the floor, not the grade.
+RESULT: 3 FAIL, 10 WARN. Not done. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check at full size: the numbers are the floor, not the grade.

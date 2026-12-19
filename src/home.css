@@ -134,3 +134,7 @@
    With no day column on wide walls, the line takes the day's place at the top instead of floating mid-wall. */
 .home-note{order:1}.home-quote{order:2}.home-day{order:3}
 @media (min-width:1900px) and (min-height:820px){.home-door:not(:has(> .home-day)) .home-quote{grid-area:day;align-self:start}}
+/* Short windows: Sayo stands on the first screen's floor, not the page's (Today's line lengthens the page). */
+@media (min-width:721px) and (max-height:760px){.home-sayo{bottom:auto;top:max(0px,calc(100dvh - var(--sayo-h)))}}
+/* 1680-1899 with no day column: the line takes the day's slot, level with SHIRO's note, instead of floating. */
+@media (min-width:1680px) and (max-width:1899px) and (min-height:820px){.home-door:not(:has(> .home-day)) .home-quote{grid-area:day;align-self:end}}
