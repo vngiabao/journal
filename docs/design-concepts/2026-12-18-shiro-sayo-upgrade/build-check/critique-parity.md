@@ -82,3 +82,9 @@ Authored for this product. The washi grain, the navy cloth sidebar, the crane ro
 ## Questions skipped
 
 Questions skipped: read-only subagent pass for a coordinator; the decisions go back to the coordinator.
+
+## Known screen-check FAILs (recorded at 296ec58)
+Home fails screen-check's dead-space test at 1366x650, 1920x880 and 2560x1180 (45/52/61% on the empty profile, no
+day column). The band under the rail is Bao's picked option B ("B stretch element better and less blank space",
+KEEP K19). The rest of the empty area is the empty profile's missing day column: with data, the frog, the next three
+and Today's line fill it. Whether option B's band covers all three counts as Bao's call; it is on the sheet for him.
