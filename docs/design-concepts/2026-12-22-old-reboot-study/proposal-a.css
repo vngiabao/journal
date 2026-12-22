@@ -1,0 +1,13 @@
+/* Proposal A: scenes come back on every page (the October Reboot's philosophy): each page opens on its own painted
+   place, the words on paper fading into the picture. Home opens on the time of day's painting behind the cranes. */
+#main .page-heading{position:relative;min-height:240px;padding:48px 48px 36px !important;margin-bottom:28px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(90deg,var(--paper) 0%,#f4f7faeb 32%,#f4f7fa66 58%,#f4f7fa00 80%),var(--scene) center/cover no-repeat,var(--paper) !important}
+#main .page-heading h1,#main .page-heading > p{max-width:min(560px,56%);position:relative}
+#main .journal-head{--scene:url('/art/scene-evening.webp')}
+#main .hz-heading{--scene:url('/art/scene-review.webp')}
+#main .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-journey.webp')}
+#main .today-top{position:relative;padding:28px 32px 24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);
+ background:linear-gradient(90deg,var(--paper) 0%,#f4f7faeb 40%,#f4f7fa55 66%,#f4f7fa00 86%),url('/art/scene-morning.webp') center 40%/cover no-repeat}
+.home-page{background:linear-gradient(180deg,#f4f7fa00 0%,#f4f7fa22 24%,#f4f7fae6 40%,var(--paper) 50%),url('/art/scene-morning.webp') center 30%/cover no-repeat,var(--paper) !important}
+
+#main:has(.bingo-card) .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-board.webp')}

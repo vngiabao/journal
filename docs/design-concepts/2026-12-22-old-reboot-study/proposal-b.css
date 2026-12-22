@@ -1,0 +1,18 @@
+/* Proposal B: one painted window on Home, slim scene strips elsewhere. Home's empty band becomes a framed window
+   onto the hour (morning painting); the cranes hang in front of it. Other pages get a 120px strip of their place
+   above the title, so the words keep the full width. */
+.home-page::before{content:'';position:absolute;left:clamp(24px,3vw,48px);right:clamp(24px,3vw,48px);top:60px;height:calc(var(--crane,140px) * 1.9 - 10px);
+ border:1.5px solid var(--ink-pen,#1d2b44);border-radius:22px;box-shadow:var(--card-shadow);z-index:0;
+ background:linear-gradient(180deg,#f4f7fa00 60%,#f4f7fa99 100%),url('/art/scene-morning.webp') center 35%/cover no-repeat}
+.home-page > :not(.home-sayo){position:relative;z-index:1}
+.home-page .home-sayo{z-index:2}
+#main .page-heading{position:relative;padding-top:140px !important}
+#main .page-heading::before{content:'';position:absolute;left:0;right:0;top:0;height:120px;border-radius:16px;border:1.5px solid var(--ink-line,#18183033);
+ background:var(--scene) center 45%/cover no-repeat}
+#main .journal-head{--scene:url('/art/scene-evening.webp')}
+#main .hz-heading{--scene:url('/art/scene-review.webp')}
+#main .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-journey.webp')}
+#main .today-top{position:relative;padding-top:136px !important}
+#main .today-top::before{content:'';position:absolute;left:0;right:0;top:0;height:120px;border-radius:16px;border:1.5px solid var(--ink-line,#18183033);background:url('/art/scene-morning.webp') center 45%/cover no-repeat}
+
+#main:has(.bingo-card) .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-board.webp')}
