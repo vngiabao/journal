@@ -1,0 +1,21 @@
+1366x650: 1 font(s), 6 size(s), 9 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 5% empty (biggest gap 4% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 6 size(s), 9 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 14% empty (biggest gap 6% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 6 size(s), 9 text colour(s), 0 under 14px, 1 near-miss edge(s), first screen 26% empty (biggest gap 15% bottom-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\2560x1180.jpg
+390x844: 1 font(s), 5 size(s), 6 text colour(s), 0 under 14px, 5 near-miss edge(s), first screen 2% empty (biggest gap 2% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check\390x844.jpg
+
+WARN text-colours @ 1366x650: 9 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 1366x650: 1 left edge(s) nearly line up but miss: 24px vs 32px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN text-colours @ 1920x880: 9 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 1920x880: 1 left edge(s) nearly line up but miss: 24px vs 32px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN text-colours @ 2560x1180: 9 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 2560x1180: 1 left edge(s) nearly line up but miss: 24px vs 32px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN near-miss-edges @ 390x844: 5 left edge(s) nearly line up but miss: 16px vs 20px; 33px vs 40px; 82px vs 88px; 262px vs 269px; 269px vs 276px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+
+RESULT: 0 FAIL, 7 WARN. Numbers pass. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\docs\design-concepts\2026-12-18-shiro-sayo-upgrade\build-check\.bao-check at full size: the numbers are the floor, not the grade.

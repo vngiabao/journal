@@ -237,7 +237,7 @@ em, i, cite { font-style: normal; }
      one fill the space?"). The old Reboot filled it with its watercolour night: stars, paper cranes, hills and a lit
      village (K3's art), under a navy veil that deepens toward the foot so the words stay clear. Art as a backdrop only;
      every word and control on it is code. */
-  background: linear-gradient(180deg, var(--night-35), var(--night-90) 62%), url('/art/sidebar-night.webp') center top / cover no-repeat, var(--blue-deeper) !important;
+  background: linear-gradient(180deg, var(--night-35), var(--night-90) 62%), url('/art/sidebar-night-crop.webp') center top / cover no-repeat, var(--blue-deeper) !important;
   background-blend-mode: normal !important;
   border-right: 0 !important;
   color: var(--cover-text);
