@@ -70,3 +70,7 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 .date-strip .tone-okay .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-okay{background:#c9bfae}
 .date-strip .tone-low .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-low{background:#8fb2e3}
 .date-strip .tone-difficult .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-difficult{background:#c3a6e6}
+
+/* + Add and every filled button inside the book: gold-ink, warm (review P1). */
+.book .button:not(.secondary):not(.text-button){background:#6f5016 !important;border-color:#6f5016 !important;color:#fbf7ee !important}
+.book .button:not(.secondary):not(.text-button):disabled{opacity:.6}

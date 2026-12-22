@@ -1,9 +1,11 @@
 /* Left bar rebuilt from the old Reboot's philosophy (see STUDY.md): a night window onto a village, warm lamp-gold
    accents, a companion who lives there, and the reminder set like a closing line. Inside KEEP: Zen Maru (K9), the
    octagon tab (K2), Sayo instead of the chibi Bao (K5). */
-.sidebar nav button svg,.sidebar-bottom button svg{color:var(--metal,#e2c07f) !important}
+.sidebar nav button svg,.sidebar-bottom button svg{color:#e2c07f !important}
 .sidebar nav .current svg{color:var(--blue) !important}
-.sidebar nav .current::after{content:'';position:absolute;right:18px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold,#c9a15a)}
-.sidebar-tour{color:var(--metal,#e2c07f) !important}
+.sidebar .sidebar-bottom button.sidebar-tour,.sidebar .sidebar-bottom .sidebar-tour{color:#e2c07f !important}
 .sidebar-caption::after{content:'';display:block;width:100%;height:104px;margin-top:14px;background:url('/art/sayo/sayo-wave.webp') left bottom/contain no-repeat;filter:drop-shadow(0 6px 10px #0006)}
 .sidebar-bottom > p{font-size:20px !important;line-height:1.5 !important}
+
+/* One Sayo per view: on Home the big Sayo is there, so the sidebar's steps back. */
+.app:has(.home-page) .sidebar-caption::after{display:none}
