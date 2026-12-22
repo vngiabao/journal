@@ -175,6 +175,9 @@ components:
 - **Bao said:** "Ship A" (the Sayo idle test). Home's Sayo breathes and blinks: Dreamina clip A, keyed VP9 with
   transparency, laid over the drawn still and faded in after the page is idle. He accepted its slight blue drift.
   Reduced motion, phones and browsers without VP9 alpha keep the drawn still. Clip B was rejected and deleted.
+- **Bao said** (Dec 22, looking at the live sidebar): "but this bar is not fixed?". The pre-crane Reboot's watercolour
+  night (`sidebar-night.webp`) is back behind the menu, under the old navy veil (night 35% to 90% at 62%). The width,
+  type and the white tab for the current page are unchanged.
 
 ## Overview
 

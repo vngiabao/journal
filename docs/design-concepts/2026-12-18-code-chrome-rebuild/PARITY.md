@@ -52,3 +52,10 @@ Nothing else was missing: on Journal, Horizon, Progress and Settings, every rend
 - `.sidebar` is the old grain over `--blue-deeper` (#14283c), multiplied.
 - `.has-ritual .sayo-corner{display:none}` removed: Sayo's bubble shows beside the step card again.
 - Home renders `MorningQuote` (Today's line) in the grid slot that was empty.
+
+## Correction, Dec 22: the sidebar
+Bao: "but this bar is not fixed?" This audit compared against cbf168c, which was already after the Dec 1 crane redesign.
+The Reboot Bao means is the one before Dec 1 (788f5a7). Its sidebar had the watercolour night art
+(`public/art/sidebar-night.webp`: stars, paper cranes, hills, a lit village) under a navy veil, which filled the space
+below the menu. cbf168c had already swapped that for flat navy. Fixed on the branch: the art is back behind the
+code-built menu. Before and after: `docs/design-concepts/2026-12-22-sidebar/index.html`.

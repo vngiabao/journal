@@ -230,11 +230,15 @@ em, i, cite { font-style: normal; }
 /* ---------- The sidebar in deep navy (Bao, Dec 1 2026: "i like the darker blue better. dont have to be the
    original, but this is too bright"). Navy cloth with the washi grain multiplied in, light words; the current
    place keeps its white octagon frame, so it reads as the one lit tag on the dark strip. ---------- */
-/* Bao, Dec 18: "the left bar is not well design and the same beautiful blue like before". The old Reboot's sidebar
-   comes back as it was: navy #14283c with the washi grain multiplied in (art as a backdrop; the nav stays code). */
+/* Bao, Dec 18: "the left bar is not well design and the same beautiful blue like before". The pre-crane Reboot's sidebar
+   comes back: its night art under the navy veil (see below; Dec 22 fix after "but this bar is not fixed?"). */
 .sidebar {
-  background: url('/art/kit/ground-paper.webp') 0 0 / 256px 256px repeat, var(--blue-deeper) !important;
-  background-blend-mode: multiply !important;
+  /* Bao, Dec 22: "but this bar is not fixed?" (his Dec 18 note: "the same beautiful blue like before. how did the old
+     one fill the space?"). The old Reboot filled it with its watercolour night: stars, paper cranes, hills and a lit
+     village (K3's art), under a navy veil that deepens toward the foot so the words stay clear. Art as a backdrop only;
+     every word and control on it is code. */
+  background: linear-gradient(180deg, var(--night-35), var(--night-90) 62%), url('/art/sidebar-night.webp') center top / cover no-repeat, var(--blue-deeper) !important;
+  background-blend-mode: normal !important;
   border-right: 0 !important;
   color: var(--cover-text);
 }
