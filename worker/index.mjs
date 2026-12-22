@@ -41,6 +41,8 @@ export async function handleRequest(request,env,keys) {
  if(auth.status!==200)return secured(new Response(auth.status===503?'Private journal access is being configured.':'Sign in through Cloudflare Access to open this private journal.',{status:auth.status}));
  if(new URL(request.url).pathname.startsWith('/api/sync'))return secured(await syncRequest(request,env));
  if(new URL(request.url).pathname.startsWith('/api/shiro'))return secured(await shiroRequest(request,env));
+ // Signed in again (Access sent us here): back to the app, which now updates. Never cached by the service worker.
+ if(new URL(request.url).pathname==='/api/refresh')return secured(new Response(null,{status:302,headers:{Location:'/#Today'}}));
  if(new URL(request.url).pathname==='/api/account')return secured(Response.json({email:auth.email,provider:'Cloudflare Access',storage:'browser'}));
  if(!['GET','HEAD'].includes(request.method))return secured(new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}}));
  return secured(await env.ASSETS.fetch(request));
