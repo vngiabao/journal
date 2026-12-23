@@ -92,7 +92,7 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 .book .writing-area::placeholder{color:#7a6f58}
 .book .writing-area{caret-color:var(--j-gold-ink)}
 @media(hover:hover){.book .page-tools input:hover{border-color:#d9cdb3}}
-.book .page-tools input:focus-visible{border-color:var(--foil)}
+.book .page-tools input:focus-visible{border-color:var(--j-gold-ink)}
 .book .mood-picker button.selected{border-color:#d4c3a0;background:#fffdf7;box-shadow:0 1px 0 #fff inset,0 2px 6px -3px #7f5d1b55}
 .book .mood-picker button.selected .mood-swatch{box-shadow:0 0 0 2px #fffdf7,0 0 0 3px currentColor}
 
