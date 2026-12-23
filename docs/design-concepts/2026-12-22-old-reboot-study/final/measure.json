@@ -1,0 +1,402 @@
+[
+ {
+  "size": "1366x768",
+  "page": "Home",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1366x768",
+  "page": "Home",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1366x768",
+  "page": "Today",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 313,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1366x768",
+  "page": "Today",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 371,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1366x768",
+  "page": "Journal",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 261,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "Journal",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 277,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "Reboot Board",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 261,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "Reboot Board",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 277,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "Journey",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 246,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "Journey",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 262,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "1920x1000",
+  "page": "Home",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Home",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Today",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 290,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Today",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 348,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Journal",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 252,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Journal",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 277,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Reboot Board",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 261,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Reboot Board",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 277,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Journey",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 246,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "1920x1000",
+  "page": "Journey",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 262,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Home",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Home",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Today",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 290,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Today",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 348,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Journal",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 252,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Journal",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 277,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Reboot Board",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 261,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Reboot Board",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 277,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Journey",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 246,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "2560x1300",
+  "page": "Journey",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 262,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "390x844",
+  "page": "Home",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "390x844",
+  "page": "Home",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": -1,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "390x844",
+  "page": "Today",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 584,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "390x844",
+  "page": "Today",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 449,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 1
+ },
+ {
+  "size": "390x844",
+  "page": "Journal",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 411,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "390x844",
+  "page": "Journal",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 325,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "390x844",
+  "page": "Reboot Board",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 426,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "390x844",
+  "page": "Reboot Board",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 325,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "390x844",
+  "page": "Journey",
+  "option": "a",
+  "sidebarOverflow": 0,
+  "contentTop": 412,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ },
+ {
+  "size": "390x844",
+  "page": "Journey",
+  "option": "b",
+  "sidebarOverflow": 0,
+  "contentTop": 311,
+  "minText": 14,
+  "hscroll": 0,
+  "sayos": 0
+ }
+]
