@@ -67,3 +67,68 @@ By file:
 - journal-palette-proposal.css: 1 major (4) · 1 minor (5)
 
 B carries 1 major and A carries 2.
+
+---
+
+## Re-run at HEAD (2026-12-22, d1345ba)
+
+Verb: `hallmark audit leftbar.css proposal-a.css proposal-b.css journal-palette-proposal.css`, following `references/verbs/audit.md`. Read-only, graded against DESIGN.md.
+
+| File | sha1 |
+|---|---|
+| leftbar.css | 3fa9f6ce |
+| proposal-a.css | f7b06eaf |
+| proposal-b.css | 4f35280a |
+| journal-palette-proposal.css | d5489058 |
+
+**Evidence:**
+- `final/` shots at 1366, 1920, 2560 and 390.
+- `final/measure.json`.
+- The re-measured contrast and sidebar numbers in critique-ab.md, "Re-run at HEAD".
+
+**Structural check:** still no AI-template structure and no stamps.
+
+### Earlier findings: closed or not
+
+| Earlier finding | Status now | Evidence |
+|---|---|---|
+| Major 1: decorative band pushes the work down | **Still major, reduced** | A's min-height went from 240 to 180 and B's strip from 120 to 96. Journal and Board now start at 261 (A) and 277 (B), against 164 live. Today is 313 (A) and 371 (B), against 240 live, so it didn't improve |
+| Major 2: full-bleed painting under the rail (A) | **Still major** | The worst decile improved to 9.00 and 8.30 at 1920 and 2560, but single pixels drop to 2.80 and 1.73. The rod and curtain still sit under the rope. The fix now takes 3 breakpoint patches (proposal-a.css 12, 17, 18) and the paper sliver is 57, 28 or 4 px depending on width |
+| Major 3: the companion pseudo-element changes the sidebar's height | **Overflow closed; root cause open** | leftbar.css 11-15 hides her on Home, on Today and at max-height 900, so there is no overflow (650/650 at 1366x650). But `::after` still adds 118 px to the column where she shows, so on ≥900 px windows the menu moves 118 px between pages. The fixed-height slot was not adopted |
+| Major 4: mid-render token improvisation (journal palette) | **Open, grew** | The new lines 75-76 add `#6f5016` twice, `#fbf7ee`, and 3 more `!important` instead of `var(--j-gold-ink)`. The file now holds 34 lines with raw hex and 4 `!important` |
+| Minor 1: raw `#e2c07f` in leftbar.css | **Open** | It still appears twice (lines 4 and 6), and the old `var(--metal,…)` fallback was removed. There are 5 `!important` |
+| Minor 2: raw `#f4f7fa00` | **Open, grew** | 8 uses in proposal-a.css |
+| Minor 3: A's max-width wraps text | **Open, spread** | The Journal lede still wraps at 1366, and the 56% cap on `.today-top > *` now wraps Today's identity line |
+| Minor 4: B's window geometry hangs on magic fallbacks | **Escalated to major** (new major 5) | |
+| Minor 5: feTurbulence data-URI inlined 5× | **Open** | journal-palette-proposal.css 22-27 |
+| Minor 6: scene mapping duplicated, Board reached by `:has` | **Open, grew** | proposal-a.css 22-29 now repeats B's phone-strip blocks almost line for line |
+
+### New findings
+
+- **Major 5: fixed-offset geometry with no mobile rule.**
+  - **Where:** proposal-b.css 4-6, 19-20.
+  - **Problem:** `.home-page::before` is placed by `left:42px` and `right:calc(var(--sayo-h,480px)*.2 + 42px)`, with height patches only at 1500 px and 2200 px. At 390 the frame is about 258 px wide, cut off under the rail and touching the dateline (`final/b-home-390.png`).
+  - **Fix:** A grid slot or wrapper behind `.home-rail`, plus a `max-width:720px` rule that drops or widens the window.
+- **Minor 7: three image systems in A.**
+  - **Where:** proposal-a.css 3, 12 and 21-29.
+  - **Problem:** A uses a full-bleed Home, half-width carded banners on desktop and strips on phones. They don't share one frame language.
+  - **Fix:** One frame, as B does.
+
+### Counts
+
+| | Critical | Major | Minor |
+|---|---|---|---|
+| Before (d75a7a3, frozen 18:54) | 0 | 4 | 6 |
+| Now (d1345ba) | 0 | 5 | 6 |
+
+**Now: 0 critical · 5 major · 6 minor**
+
+The six minors now are the earlier minors 1, 2, 3, 5 and 6, plus the new minor 7. Earlier minor 4 moved up to major 5.
+
+By file:
+- proposal-a.css: 2 major (1, 2) · 4 minor (2, 3, 6, 7)
+- proposal-b.css: 2 major (1, 5) · 1 minor (6, shared)
+- leftbar.css: 1 major (3, partly closed) · 1 minor (1)
+- journal-palette-proposal.css: 1 major (4) · 1 minor (5)
+
+None of the earlier findings is fully closed. The overflow half of major 3 is the only clean fix. The counts rose because major 5 is new and visible at 390, and because the journal palette's rule added more raw values.

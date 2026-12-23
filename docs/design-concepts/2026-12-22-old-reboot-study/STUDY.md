@@ -64,3 +64,6 @@ See JOURNAL-PALETTE.md. Cause: the crane retheme recoloured the shared tokens in
 and the five moods collapsed into near-identical blues. The fix stays local to the book: warm cream on both leaves,
 gold labels and divider, five distinct moods (#a8781c, #1f6b57, #8c7f68, #23467a, #7a4f9a; closest pair ΔE 16), and
 labels at 6.93:1. The navy cloth cover stays (K2), and so does Zen Maru (K9).
+
+## Review rounds (QUALITY-LOOP)
+There were four rounds, past the usual two. Reason: each round found real defects in the mockups that would have shown Bao wrong things: blue "gold", text on the painting, a misaligned window, two Sayos, sidebar overflow, and a squeezed phone layout. The final state is in final/measure.json, critique-ab.md and hallmark-audit-ab.md. One P1 is left on purpose, because it's Bao's trade-off to judge: the scenes push Today's first step down about 75 to 130px. The sheet says so.

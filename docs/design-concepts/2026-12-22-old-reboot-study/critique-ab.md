@@ -130,3 +130,77 @@ Both options are authored for this product. The six watercolours are Reboot's ow
 - Would B's Home combined with A's Journal and Board banners at 168 px give Bao both of the pieces that work?
 
 Questions skipped: run as a coordinator's subagent; the coordinator relays the pick to Bao.
+
+---
+
+## Re-run at HEAD (2026-12-22, d1345ba)
+
+Method: dual-agent (A: a741ec6735090f0db · B: a52b9558feef9dfc3). Assessment A judged the `final/` shots and `final/measure.json` without seeing detector output. Assessment B ran the CLI detector, the `detect.js` overlay and the contrast and sidebar measurements on http://127.0.0.1:5181/?shiro=demo&tour=off&hour=9 (Playwright, Edge, reduced motion). The coordinator checked `final/b-home-390.png` by eye. Read-only: no src/ edits.
+
+**What was judged:** the committed files at HEAD.
+
+| File | sha1 |
+|---|---|
+| leftbar.css | 3fa9f6ce |
+| proposal-a.css | f7b06eaf |
+| proposal-b.css | 4f35280a |
+| journal-palette-proposal.css | d5489058 (unchanged since the first run except the 4-line "+ Add in gold" rule) |
+
+**Scope:** the changes in 1a92cb1, 6ec1cff, efa7511 and d1345ba. These are real gold in the left bar, A's words only on paper, B's window lined up with the rail, one Sayo per view, the sidebar Sayo only on tall windows, shorter banners (A 180 px min-height, B 96 px strips), and A on phones using a strip above the words.
+
+### Scores, before and after
+
+| # | Heuristic | Live | A before → now | B before → now | Note |
+|---|---|---|---|---|---|
+| 4 | Consistency | 3 | 3 → 3 | 4 → 4 | A now has three image systems: a full-bleed Home, half-width cards on desktop, and strips on phones. On tall windows the sidebar menu moves 118 px between pages |
+| 7 | Efficiency | 3 | 2 → 2 | 2 → 2 | Journal and Board are 97-113 px closer to the top than before, but still below live. Today did not improve |
+| 8 | Aesthetic | 3 | 3 → 3 | 3 → 3 | A: Home's painting still fights the rope at 1920 and 2560. B: the Home window breaks at 390 |
+| others | 1, 2, 3, 5, 6, 9, 10 | unchanged (3, 4, 3, 3, 3, 3, 2) | unchanged | unchanged | |
+| | **Total** | **30/40** | **29 → 29** | **30 → 30** | Band: Good |
+
+The fixes closed real defects, but each option picked up a new one of similar weight, so neither total moves.
+
+### Earlier issues: closed or not
+
+| Earlier issue | Status | Evidence |
+|---|---|---|
+| P1 Both options push the work down | **PARTLY** | At 1366, Journal and Board now start at 261 px (A) and 277 px (B). Before it was 304-335; live is 164. At a real 1366x650 window the Board's first row fits (it ends at y580 in A, y596 in B). Today did not improve: A is at 313 px (it was 290, because the 56% max-width now wraps the identity line) and B is at 371 px (it was 372). Live is 240 |
+| P1 The left-bar Sayo overflows on short windows and makes 3 Sayos on Today | **CLOSED** | sidebarOverflow is 0 in all 40 rows. At 1366x650 the sidebar is 650/650 in both options on Today and Journal, and the sidebar Sayo is display:none. Today shows 1 Sayo image (`.companion`). The frog step uses frog-sit.webp, not Sayo. Assessment A read it as a Sayo from the shot; Assessment B's DOM check settles it |
+| P2 A's Home painting fights the crane rail | **OPEN** | Rail day letters' worst decile is 16.1 / 9.00 / 8.30 at 1366 / 1920 / 2560 (it was 6.27 / 6.69 / 8.95), but single pixels drop to 2.80 and 1.73. The curtain rod runs just under the rope, W's crane sits on the curtain, and at 2560 the painting starts at about y4. The paper sliver above the painting is 57 / 28 / 4 px depending on width |
+| P2 A uses two image systems | **OPEN, now three** | Full-bleed Home, card banners on desktop, strips on phones |
+| P3 B's strips are unrelated to the heading | **OPEN, smaller** | The strip is 96 px instead of 120. It still floats about 20 px above the h1 as a separate band |
+
+Rail contrast in B: worst decile 14.65 / 14.75 / 15.10 (it was 7.62 / 6.79 / 5.75). Every heading, lede and dateline passes 4.5:1 at the worst decile in both options; B's dateline has the lowest value, 5.47. One caveat: the rail letters compute to #3a4560, not the #181830 used in both runs, so real rail contrast is somewhat lower than these figures. That wasn't measured.
+
+**Detector:** the CLI on `src/Home.tsx`, `src/Today.tsx`, `src/Journal.tsx` and `src/Board.tsx` returned `[]` (exit 0). The overlay at 1920x1000 gives identical counts for live, A and B: Home 3, Today 4, Journal 5, Board 3. These are the same rules as in the first run, including the false positive on the current-page pill. Neither option adds or removes a finding. The live server ran on port 8400 and was stopped, so no overlay tab remains open.
+
+### Open issues at HEAD
+
+1. **[P1] B's Home window breaks on phones** (`final/b-home-390.png`, checked by eye).
+   - **Problem:** `left:42px` and `right:calc(var(--sayo-h)*.2 + 42px)` leave a frame about 258 px wide. It is cut off under the rail, the cranes overlap it, and its bottom touches the dateline at about y200. It reads as a glitch.
+   - **Fix:** At `max-width:720px`, drop `.home-page::before`, or run it full width under the rail at a set height.
+   - **Command:** /impeccable adapt
+2. **[P1] Today still opens lower than live in both options.**
+   - **Problem:** A starts at 313 px and B at 371 px; live is 240. Today is the page Bao opens every morning ("Today ~one screen"). At 1366x650 in B, the frog step's header sits at about y519, so only the question and 2 options show above the action bar.
+   - **Fix:** No banner or strip on Today in either option, since Sayo's corner already opens the page. In A, let the identity line run full width.
+   - **Command:** /impeccable layout
+3. **[P2] A's Home painting under the rail.**
+   - **Problem:** The painting still sits under the rail (see the table above).
+   - **Fix:** Use B's framed window in both options. It now holds 14.6+:1 behind the rail at every desktop size.
+   - **Command:** /impeccable layout
+4. **[P2] The sidebar menu jumps 118 px between pages on tall windows (≥900 px).**
+   - **Problem:** At 1920, Home's menu starts at y204 and Journal's at y322, because the sidebar Sayo still adds to the column on pages without their own Sayo. That breaks muscle memory for the main nav.
+   - **Fix:** Reserve a fixed-height Sayo slot on every page, or move her below the menu.
+   - **Command:** /impeccable polish
+5. **[P3] The phone values in measure.json don't match the shots.**
+   - **Problem:** It reports A/B Journal at 411/325 and A/B Today at 584/449. But the A-vs-B pixel diff at 390 differs only inside the strip band, and both files set the same padding-top of 112 px.
+   - **Fix:** Re-measure the 390 rows before quoting them to Bao.
+
+**Persona notes:**
+- **At night:** both options still show the morning painting on Home and Today at every hour.
+- **On the phone (390):** in both options, Today's frog options sit below the fold. Live at 390 wasn't measured, so it's unknown whether this is new.
+- **Minor:** A's Journal lede still wraps at 1366 ("Private, on / this device."). Moods on the Journal now show distinct colours.
+
+**Verdict:** No P0. Two P1s are open: B's Home at 390, and Today in both options. A third earlier P1, the sidebar Sayo overflow, is closed. B's Home window plus A's Journal and Board banners, with no Today banner, remains the strongest mix.
+
+Questions skipped: run as a coordinator's subagent; the coordinator relays the pick to Bao.
