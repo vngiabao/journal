@@ -9,3 +9,7 @@
 
 /* One Sayo per view: on Home the big Sayo is there, so the sidebar's steps back. */
 .app:has(.home-page) .sidebar-caption::after{display:none}
+/* One Sayo per view, and never at the cost of the footer: the sidebar Sayo shows only on tall windows and on pages
+   with no Sayo of their own (Home has the big one, Today has the corner one). */
+.app:has(.sayo-corner) .sidebar-caption::after{display:none}
+@media (max-height:900px){.sidebar-caption::after{display:none}}

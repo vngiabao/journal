@@ -1,6 +1,6 @@
 /* Proposal A: scenes come back on every page (the October Reboot's philosophy): each page opens on its own painted
    place, the words on paper fading into the picture. Home opens on the time of day's painting behind the cranes. */
-#main .page-heading{position:relative;min-height:240px;padding:48px 48px 36px !important;margin-bottom:28px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;
+#main .page-heading{position:relative;min-height:180px;padding:36px 40px 28px !important;margin-bottom:24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;
  background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 50%,#f4f7fa00 62%),var(--scene) right center/62% auto no-repeat,var(--paper) !important}
 #main .page-heading h1,#main .page-heading > p{max-width:min(620px,48%);position:relative}
 #main .journal-head{--scene:url('/art/scene-evening.webp')}
