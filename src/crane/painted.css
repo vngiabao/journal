@@ -1,0 +1,128 @@
+/* Painted pages (Bao picked A, Dec 22 2026: "A: painting each page"). Built from the old-Reboot study
+   (docs/design-concepts/2026-12-22-old-reboot-study/STUDY.md): the left bar as a night window with lamp-gold
+   accents and Sayo living there, every page opening on its own painting with the words on paper, and the
+   Journal back on cream leaves with gold labels and five distinct moods. Loaded after crane.css.
+   KEEP: K2 octagon tab and navy cover, K3, K9 Zen Maru, K18; never-again rows untouched. */
+
+/* ---- 1. Left bar ---- */
+.sidebar nav button svg,.sidebar-bottom button svg{color:#e2c07f !important}
+.sidebar nav .current svg{color:var(--blue) !important}
+.sidebar .sidebar-bottom button.sidebar-tour,.sidebar .sidebar-bottom .sidebar-tour{color:#e2c07f !important}
+.sidebar-caption::after{content:'';display:block;width:100%;height:104px;margin-top:14px;background:url('/art/sayo/sayo-wave.webp') left bottom/contain no-repeat;filter:drop-shadow(0 6px 10px #0006)}
+.sidebar-bottom > p{font-size:20px !important;line-height:1.5 !important}
+
+/* One Sayo per view: on Home the big Sayo is there, so the sidebar's steps back. */
+.app:has(.home-page) .sidebar-caption::after{display:none}
+/* One Sayo per view, and never at the cost of the footer: the sidebar Sayo shows only on tall windows and on pages
+   with no Sayo of their own (Home has the big one, Today has the corner one). */
+.app:has(.sayo-corner) .sidebar-caption::after{display:none}
+@media (max-height:900px){.sidebar-caption::after{display:none}}
+
+/* ---- 2. Painted pages (A) ---- */
+#main .page-heading{position:relative;min-height:180px;padding:36px 40px 28px !important;margin-bottom:24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 50%,#f4f7fa00 62%),var(--scene) right center/62% auto no-repeat,var(--paper) !important}
+#main .page-heading h1,#main .page-heading > p{max-width:min(620px,48%);position:relative}
+#main .journal-head{--scene:url('/art/scene-evening.webp')}
+#main .hz-heading{--scene:url('/art/scene-review.webp')}
+#main .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-journey.webp')}
+#main .today-top{position:relative;padding:28px 32px 24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);
+ background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 58%,#f4f7fa00 70%),url('/art/scene-morning.webp') right 40%/50% auto no-repeat,var(--paper)}
+#main .today-top > *{max-width:56%}
+
+#main:has(.bingo-card) .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-board.webp')}
+/* Phones: the picture sits above the words as a strip (no side-by-side squeeze). */
+@media (max-width:720px){
+ #main .page-heading{min-height:0;padding:112px 0 0 !important;border:0;box-shadow:none;background:transparent !important}
+ #main .page-heading::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;border-radius:14px;border:1.5px solid var(--ink-line,#18183033);background:var(--scene) center 45%/cover no-repeat}
+ #main .page-heading h1,#main .page-heading > p{max-width:none}
+ #main .today-top{background:var(--paper) !important;padding:112px 0 0 !important;border:0;box-shadow:none}
+ #main .today-top::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;border-radius:14px;border:1.5px solid var(--ink-line,#18183033);background:url('/art/scene-morning.webp') center 45%/cover no-repeat}
+ #main .today-top > *{max-width:none}
+}
+
+/* ---- 3. Journal palette ---- */
+/* 1. Journal-only palette. Global --gold stays sea blue for the rest of the app. */
+.book{
+  --leaf:#fbf7ee;           /* old --page-leaf */
+  --leaf-2:#f6f0e2;         /* old --page-leaf-2 */
+  --gutter:#d8caae;         /* old --page-gutter */
+  --j-rule:#e7dcc6;         /* old --page-rule */
+  --j-ruling:#e5d6b8;       /* old writing-area ruling */
+  --foil:#c9a15a;           /* old --gold: frame, divider lines, page edge */
+  --j-gold-ink:#6f5016;     /* old --gold-text: printed labels, 6.9:1 on the leaf */
+  --j-folio:#655a43;        /* old --page-folio, 6.3:1 */
+  --j-star:#a8781c;         /* divider star, 3.7:1 (old #c9a15a was 2.3:1) */
+}
+
+/* 2. Leaves: one warm cream from edge to gutter, no blue-white to cream fade. */
+.book .verso{background-color:var(--leaf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(90deg,var(--leaf) 0%,var(--leaf-2) 84%,#ece2cd 95%,var(--gutter) 100%)}
+.book .recto{background-color:var(--leaf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(90deg,var(--gutter) 0%,#ebe1cb 4%,var(--leaf) 13%,var(--leaf) 100%)}
+body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(var(--leaf),var(--leaf))}
+@media(max-width:900px){
+  .book .recto{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(var(--leaf),var(--leaf))}
+  .book .verso{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(180deg,#e8ddc6,var(--leaf-2) 18px,var(--leaf-2))}
+}
+
+/* 3. The printed frame, corners and spine in gold foil (crane.css 347 set them sea blue). */
+.book .page-frame{border-color:#c9a15a4d;outline-color:#c9a15a33}
+.book [class*='corner'], .book .recto::before, .book .verso::before{border-color:var(--foil) !important}
+.book .epigraph::before{color:#c9a15a8c}
+
+/* 4. Gold labels (were sea blue #306090). Zen Maru Gothic stays; weight 700 keeps 14px labels crisp. */
+.book .folio-top, .book .running-head, .book .masthead-text p, .book .page-no, .book .page-no::before, .book .page-no::after{color:var(--j-gold-ink)}
+.book .folio-top, .book .running-head, .book .masthead-text p{font-weight:700}
+.book .folio{color:var(--j-folio)}
+.book .mood-picker>span, .book .prompt-list>span, .book .epigraph cite{color:var(--ink-soft)}
+
+/* 5. The divider: gold rules either side, a darker gold star. */
+.book .ornament{color:var(--j-star)}
+.book .ornament::before{background:linear-gradient(90deg,transparent,var(--foil))}
+.book .ornament::after{background:linear-gradient(90deg,var(--foil),transparent)}
+.book .running-head i{color:var(--j-star)}
+
+/* 6. Rules, ruling and fields on warm paper. */
+.book .prompt-list button, .book .proof-item{border-bottom-color:var(--j-rule)}
+.book .prompt-list li::marker, .book .on-record li::marker{color:var(--foil)}
+.book .writing-area{background-image:radial-gradient(circle,color-mix(in srgb,var(--foil) 55%,transparent) .9px,transparent 1.4px)}
+.book .writing-area::placeholder{color:#7a6f58}
+.book .writing-area{caret-color:var(--j-gold-ink)}
+@media(hover:hover){.book .page-tools input:hover{border-color:#d9cdb3}}
+.book .page-tools input:focus-visible{border-color:var(--foil)}
+.book .mood-picker button.selected{border-color:#d4c3a0;background:#fffdf7;box-shadow:0 1px 0 #fff inset,0 2px 6px -3px #7f5d1b55}
+.book .mood-picker button.selected .mood-swatch{box-shadow:0 0 0 2px #fffdf7,0 0 0 3px currentColor}
+
+/* 7. Five moods, five hues (live had Great = Okay = #1878a8). Old hues, each darkened to at least 3:1 on the leaf. */
+.tone-great{--tone:#a8781c}.tone-good{--tone:#1f6b57}.tone-okay{--tone:#8c7f68}.tone-low{--tone:#23467a}.tone-difficult{--tone:#7a4f9a}
+.book .mood-picker .tone-great .mood-swatch, .mood-pick .tone-great .mood-swatch, .tone-great .ink-drop-dot, .has-entry .ink-drop-dot.tone-great{background:#a8781c}
+.book .mood-picker .tone-good .mood-swatch, .mood-pick .tone-good .mood-swatch, .tone-good .ink-drop-dot, .has-entry .ink-drop-dot.tone-good{background:#1f6b57}
+.book .mood-picker .tone-okay .mood-swatch, .mood-pick .tone-okay .mood-swatch, .tone-okay .ink-drop-dot, .has-entry .ink-drop-dot.tone-okay{background:#8c7f68}
+.book .mood-picker .tone-low .mood-swatch, .mood-pick .tone-low .mood-swatch, .tone-low .ink-drop-dot, .has-entry .ink-drop-dot.tone-low{background:#23467a}
+.book .mood-picker .tone-difficult .mood-swatch, .mood-pick .tone-difficult .mood-swatch, .tone-difficult .ink-drop-dot, .has-entry .ink-drop-dot.tone-difficult{background:#7a4f9a}
+
+/* 8. The same five on the navy date strip: lighter twins, each 6:1 or more on #183048. */
+.date-strip .tone-great{--tone:#e2c07f}.date-strip .tone-good{--tone:#7cc4a4}.date-strip .tone-okay{--tone:#c9bfae}.date-strip .tone-low{--tone:#8fb2e3}.date-strip .tone-difficult{--tone:#c3a6e6}
+.date-strip .tone-great .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-great{background:#e2c07f}
+.date-strip .tone-good .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-good{background:#7cc4a4}
+.date-strip .tone-okay .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-okay{background:#c9bfae}
+.date-strip .tone-low .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-low{background:#8fb2e3}
+.date-strip .tone-difficult .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-difficult{background:#c3a6e6}
+
+/* + Add and every filled button inside the book: gold-ink, warm (review P1). */
+.book .button:not(.secondary):not(.text-button){background:#6f5016 !important;border-color:#6f5016 !important;color:#fbf7ee !important}
+.book .button:not(.secondary):not(.text-button):disabled{opacity:.6}
+
+/* Home opens on the time of day's painting, widened to 21:9 on Dreamina (Dec 22; prompts by GPT,
+   docs/gpt/2026-12-22-prose-dreamina-wide-home.md) so the town and tower stay in the band on wide walls.
+   --hw is the painting's height at the page's width; the image is lifted so the town sits under the cranes,
+   and the words below sit on paper. */
+.home-page{--band:calc(var(--crane,140px) * 1.9 + 60px);
+ background:linear-gradient(180deg,#f4f7fa00 0,#f4f7fa00 calc(var(--band) - 100px),var(--paper) calc(var(--band) - 10px)),url('/art/scene-morning-wide.webp') center calc((100vw - 152px) * -.075)/100% auto no-repeat,var(--paper) !important}
+.home-page.is-night{background:linear-gradient(var(--night-veil-top),var(--night-veil-bottom)),linear-gradient(180deg,#14283c00 0,#14283c00 calc(var(--band) - 100px),var(--paper-deep) calc(var(--band) - 10px)),url('/art/scene-night-wide.webp') center calc((100vw - 152px) * -.13)/100% auto no-repeat,var(--paper-deep) !important}
+@media (max-width:720px){
+ .home-page{background:linear-gradient(180deg,#f4f7fa00 0,#f4f7fa00 120px,var(--paper) 190px),url('/art/scene-morning-wide.webp') 62% top/auto 230px no-repeat,var(--paper) !important}
+ .home-page.is-night{background:linear-gradient(180deg,#14283c00 0,#14283c00 120px,var(--paper-deep) 190px),url('/art/scene-night-wide.webp') 70% top/auto 230px no-repeat,var(--paper-deep) !important}
+}
+/* The week letters above the crane line now sit on the painting: a paper halo by day, moonlight by night. */
+.home-page .hr-hook i{text-shadow:0 0 3px var(--paper),0 0 8px var(--paper)}
+.home-page.is-night .hr-hook i{color:#e8eef5;text-shadow:0 1px 3px #000a,0 0 8px #0008}
+.home-page.is-night .hr-hook.is-today i{color:#e2c07f}
