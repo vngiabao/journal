@@ -69,9 +69,9 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 }
 
 /* 3. The printed frame, corners and spine in gold foil (crane.css 347 set them sea blue). */
-.book .page-frame{border-color:#c9a15a4d;outline-color:#c9a15a33}
+.book .page-frame{border-color:var(--foil)4d;outline-color:var(--foil)33}
 .book [class*='corner'], .book .recto::before, .book .verso::before{border-color:var(--foil) !important}
-.book .epigraph::before{color:#c9a15a8c}
+.book .epigraph::before{color:var(--foil)8c}
 
 /* 4. Gold labels (were sea blue #306090). Zen Maru Gothic stays; weight 700 keeps 14px labels crisp. */
 .book .folio-top, .book .running-head, .book .masthead-text p, .book .page-no, .book .page-no::before, .book .page-no::after{color:var(--j-gold-ink)}
@@ -113,7 +113,7 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 .date-strip .tone-difficult .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-difficult{background:var(--mood-difficult-n)}
 
 /* + Add and every filled button inside the book: gold-ink, warm (review P1). */
-.book .button:not(.secondary):not(.text-button){background:#6f5016 !important;border-color:#6f5016 !important;color:#fbf7ee !important}
+.book .button:not(.secondary):not(.text-button){background:var(--j-gold-ink) !important;border-color:var(--j-gold-ink) !important;color:#fbf7ee !important}
 .book .button:not(.secondary):not(.text-button):disabled{opacity:.6}
 
 /* Home opens on the time of day's painting, widened to 21:9 on Dreamina (Dec 22; prompts by GPT,
@@ -162,7 +162,7 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 #main:has(.settings-section) .page-heading h1,#main:has(.settings-section) .page-heading > p{max-width:none}
 
 /* Journal "+ Add" while empty: the same warm button, quieter, still readable. */
-.book .button.button:not(.secondary):not(.text-button):disabled{background:#efe4cc !important;border-color:#c9a15a !important;color:var(--j-gold-ink) !important;opacity:1 !important}
+.book .button.button:not(.secondary):not(.text-button):disabled{background:#efe4cc !important;border-color:var(--foil) !important;color:var(--j-gold-ink) !important;opacity:1 !important}
 
 /* Today opens on the hour's painting, like Home: morning, evening or night (sceneForHour in Art.tsx). */
 #main .today-top{--today-scene:url('/art/scene-morning.webp')}

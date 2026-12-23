@@ -32,3 +32,26 @@ None.
    - **Fix:** Share one selector list.
 
 **Count:** 0 critical · 1 major · 4 minor
+
+## Re-run at HEAD (after every fix, the last gate), Dec 23
+
+Verb: `hallmark audit src/crane/painted.css`, at the commit after 8167774, which lifts the foil and gold-ink hexes into the `.book` tokens.
+
+**Structural check.** Unchanged: a scoped overlay with no template structure. The header names the system: "design-system: DESIGN.md (crane wall)".
+
+**Critical:** none.
+
+**Major:** none. The earlier major, mid-render token improvisation, is resolved.
+- Lamp gold, moon ink and the 10 mood colours are tokens in `:root`.
+- The Journal palette is tokens on `.book` (`--leaf`, `--foil`, `--j-gold-ink` and so on). Repeated values now reference those tokens.
+- The radius and the fade stops use tokens (`--r-sheet`, `color-mix` with `--paper`).
+- About 25 raw values remain. They are one-off paper tints on single rules (selected mood, input hover, gutter stops) and `var()` fallbacks.
+
+**Minor:**
+- 25 `!important`, kept to win over crane.css. Fold them into crane.css at its next cleanup.
+- Paired `-webkit-mask` and `mask` declarations, which are needed.
+- No italic headers, no new fonts and no motion were added, and nothing is drawn as fake chrome.
+
+**Mobile:** 390x844 renders have no sideways scroll and no text under 14px (build-metrics.json).
+
+**Count:** 0 critical · 0 major · 2 minor
