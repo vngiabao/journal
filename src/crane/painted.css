@@ -24,14 +24,14 @@
 @media (max-height:849px){.sidebar-bottom::before{display:none}}
 
 /* ---- 2. Painted pages (A) ---- */
-#main .page-heading{position:relative;min-height:180px;padding:36px 40px 28px !important;margin-bottom:24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;
- background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 50%,#f4f7fa00 62%),var(--scene) right center/62% auto no-repeat,var(--paper) !important}
+#main .page-heading{position:relative;min-height:180px;padding:36px 40px 28px !important;margin-bottom:24px;border-radius:var(--r-sheet);border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 50%,color-mix(in srgb,var(--paper) 0%,transparent) 62%),var(--scene) right center/62% auto no-repeat,var(--paper) !important}
 #main .page-heading h1,#main .page-heading > p{max-width:min(620px,48%);position:relative}
 #main .journal-head{--scene:url('/art/scene-evening.webp')}
 #main .hz-heading{--scene:url('/art/scene-review.webp')}
 #main .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-journey.webp')}
-#main .today-top{position:relative;padding:28px 32px 24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);
- background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 58%,#f4f7fa00 70%),var(--today-scene) right 40%/50% auto no-repeat,var(--paper)}
+#main .today-top{position:relative;padding:28px 32px 24px;border-radius:var(--r-sheet);border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);
+ background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 58%,color-mix(in srgb,var(--paper) 0%,transparent) 70%),var(--today-scene) right 40%/50% auto no-repeat,var(--paper)}
 #main .today-top > *{max-width:56%}
 
 #main:has(.bingo-card) .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-board.webp')}
@@ -173,3 +173,6 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 .home-page.is-night .home-line,.home-page.is-night .home-door p{color:var(--ink)}
 /* Phones: Today's strip is shorter so the first step stays near the top. */
 @media (max-width:720px){#main .today-top{padding-top:68px !important}#main .today-top::before{height:56px}}
+/* Days ahead: only the pale crane fades, never the day letter (it was ~3:1 under the hook's opacity). */
+.hr-hook.is-ahead{opacity:1 !important;background-image:none !important}
+.hr-hook.is-ahead::after{content:'';position:absolute;inset:0;background:url('/art/kit/crane-hang-4.webp') center top/contain no-repeat;opacity:.6;pointer-events:none}
