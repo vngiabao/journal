@@ -43,7 +43,7 @@ function IdleClip({onPlaying}:{onPlaying:(v:boolean)=>void}){
    onPlaying(true);}} onEnded={()=>{onPlaying(false);window.setTimeout(()=>setOn(false),400);}} onError={()=>{onPlaying(false);setOn(false);}}/>;
 }
 
-function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
+function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
 
 export function Home({state,mutate,now,go}:{state:State;mutate:Mutate;now:string;go:(p:string)=>void}){
  const hour=hourNow(),night=shiroNight(hour),j=journey(state,now),ritual=activeRitual(state,now,hour);

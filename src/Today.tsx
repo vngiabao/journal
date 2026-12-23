@@ -132,4 +132,4 @@ function useBalance(on:boolean){
  return {doCol,sideCol,left};
 }
 
-function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}
+function greeting(name?:string){const h=hourNow(),part=h<5?'Still up':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return name?.trim()?`${part}, ${name.trim()}`:part;}

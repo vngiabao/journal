@@ -168,3 +168,7 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 #main .today-top[data-scene=evening]{--today-scene:url('/art/scene-evening.webp')}
 #main .today-top[data-scene=night]{--today-scene:url('/art/scene-night.webp')}
 @media (min-width:1700px){#main .today-top{background-position:0 0,right 22%,0 0 !important}}
+/* Night Home: the words under the veil read in full ink (the lede measured 4.27:1 in soft ink). */
+.home-page.is-night .home-line,.home-page.is-night .home-door p{color:var(--ink)}
+/* Phones: Today's strip is shorter so the first step stays near the top. */
+@media (max-width:720px){#main .today-top{padding-top:68px !important}#main .today-top::before{height:56px}}
