@@ -13,7 +13,7 @@ import {needsWorkoutTask,ensureWorkoutTask,dayPlan,isTrainingDay,gymGoal} from '
 import {BondJourney} from './bond';
 import {RitualCard,RitualNote} from './ritual/Ritual';
 import {activeRitual} from './ritual/rules';
-import {Companion,companionFor} from './Art';
+import {Companion,companionFor,sceneForHour} from './Art';
 import {ShiroSuggests} from './ShiroSuggests';
 import {hourNow} from './shiro';
 
@@ -51,7 +51,7 @@ export function Today({state,mutate,now,go}:{state:State;mutate:Mutate;now:strin
  const {doCol,sideCol,left:promisesLeft}=useBalance(!showCard);
  const promises=<Promises state={state} mutate={mutate} now={now} go={go} active={active} closed={closed}/>;
  return <div className={`today-page ${showCard?'has-ritual ritual-only':''} ${closed?'day-closed':''}`}>
-  <header className="today-top today-head">
+  <header className="today-top today-head" data-scene={sceneForHour(hour)}>
    <div className="tt-main">
     <div className="tt-line"><p className="dateline">{label(now,{weekday:'long',month:'long',day:'numeric'})}</p><h1 className="tt-greet">{greeting(state.settings.name)}.</h1></div>
     <Identity state={state} mutate={mutate}/>

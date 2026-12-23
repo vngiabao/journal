@@ -31,7 +31,7 @@
 #main .hz-heading{--scene:url('/art/scene-review.webp')}
 #main .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-journey.webp')}
 #main .today-top{position:relative;padding:28px 32px 24px;border-radius:18px;border:1.5px solid var(--ink-line,#18183033);box-shadow:var(--card-shadow);
- background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 58%,#f4f7fa00 70%),url('/art/scene-morning.webp') right 40%/50% auto no-repeat,var(--paper)}
+ background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 58%,#f4f7fa00 70%),var(--today-scene) right 40%/50% auto no-repeat,var(--paper)}
 #main .today-top > *{max-width:56%}
 
 #main:has(.bingo-card) .page-heading:not(.journal-head):not(.hz-heading){--scene:url('/art/scene-board.webp')}
@@ -41,7 +41,7 @@
  #main .page-heading::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;border-radius:14px;border:1.5px solid var(--ink-line,#18183033);background:var(--scene) center 45%/cover no-repeat}
  #main .page-heading h1,#main .page-heading > p{max-width:none}
  #main .today-top{background:var(--paper) !important;padding:112px 0 0 !important;border:0;box-shadow:none}
- #main .today-top::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;border-radius:14px;border:1.5px solid var(--ink-line,#18183033);background:url('/art/scene-morning.webp') center 45%/cover no-repeat}
+ #main .today-top::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;border-radius:14px;border:1.5px solid var(--ink-line,#18183033);background:var(--today-scene) center 45%/cover no-repeat}
  #main .today-top > *{max-width:none}
 }
 
@@ -148,3 +148,8 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 
 /* Journal "+ Add" while empty: the same warm button, quieter, still readable. */
 .book .button.button:not(.secondary):not(.text-button):disabled{background:#efe4cc !important;border-color:#c9a15a !important;color:var(--j-gold-ink) !important;opacity:1 !important}
+
+/* Today opens on the hour's painting, like Home: morning, evening or night (sceneForHour in Art.tsx). */
+#main .today-top{--today-scene:url('/art/scene-morning.webp')}
+#main .today-top[data-scene=evening]{--today-scene:url('/art/scene-evening.webp')}
+#main .today-top[data-scene=night]{--today-scene:url('/art/scene-night.webp')}
