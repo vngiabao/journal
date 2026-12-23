@@ -4,10 +4,15 @@
    Journal back on cream leaves with gold labels and five distinct moods. Loaded after crane.css.
    KEEP: K2 octagon tab and navy cover, K3, K9 Zen Maru, K18; never-again rows untouched. */
 
+/* design-system: DESIGN.md (crane wall). Named tokens for this layer. */
+:root{--lamp-gold:#e2c07f;--moon-ink:#e8eef5;
+ --mood-great:#a8781c;--mood-good:#1f6b57;--mood-okay:#8c7f68;--mood-low:#23467a;--mood-difficult:#7a4f9a;
+ --mood-great-n:#e2c07f;--mood-good-n:#7cc4a4;--mood-okay-n:#c9bfae;--mood-low-n:#8fb2e3;--mood-difficult-n:#c3a6e6}
+
 /* ---- 1. Left bar ---- */
-.sidebar nav button svg,.sidebar-bottom button svg{color:#e2c07f !important}
+.sidebar nav button svg,.sidebar-bottom button svg{color:var(--lamp-gold) !important}
 .sidebar nav .current svg{color:var(--blue) !important}
-.sidebar .sidebar-bottom button.sidebar-tour,.sidebar .sidebar-bottom .sidebar-tour{color:#e2c07f !important}
+.sidebar .sidebar-bottom button.sidebar-tour,.sidebar .sidebar-bottom .sidebar-tour{color:var(--lamp-gold) !important}
 .sidebar-caption::after{content:'';display:block;width:100%;height:104px;margin-top:14px;background:url('/art/sayo/sayo-wave.webp') left bottom/contain no-repeat;filter:drop-shadow(0 6px 10px #0006)}
 .sidebar-bottom > p{font-size:20px !important;line-height:1.5 !important}
 
@@ -55,12 +60,12 @@
 }
 
 /* 2. Leaves: one warm cream from edge to gutter, no blue-white to cream fade. */
-.book .verso{background-color:var(--leaf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(90deg,var(--leaf) 0%,var(--leaf-2) 84%,#ece2cd 95%,var(--gutter) 100%)}
-.book .recto{background-color:var(--leaf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(90deg,var(--gutter) 0%,#ebe1cb 4%,var(--leaf) 13%,var(--leaf) 100%)}
-body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(var(--leaf),var(--leaf))}
+.book .verso{background-color:var(--leaf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>"),linear-gradient(90deg,var(--leaf) 0%,var(--leaf-2) 84%,#ece2cd 95%,var(--gutter) 100%)}
+.book .recto{background-color:var(--leaf);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>"),linear-gradient(90deg,var(--gutter) 0%,#ebe1cb 4%,var(--leaf) 13%,var(--leaf) 100%)}
+body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>"),linear-gradient(var(--leaf),var(--leaf))}
 @media(max-width:900px){
-  .book .recto{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(var(--leaf),var(--leaf))}
-  .book .verso{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23p)/></svg>"),linear-gradient(180deg,#e8ddc6,var(--leaf-2) 18px,var(--leaf-2))}
+  .book .recto{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>"),linear-gradient(var(--leaf),var(--leaf))}
+  .book .verso{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23p)'/></svg>"),linear-gradient(180deg,#e8ddc6,var(--leaf-2) 18px,var(--leaf-2))}
 }
 
 /* 3. The printed frame, corners and spine in gold foil (crane.css 347 set them sea blue). */
@@ -92,37 +97,54 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 .book .mood-picker button.selected .mood-swatch{box-shadow:0 0 0 2px #fffdf7,0 0 0 3px currentColor}
 
 /* 7. Five moods, five hues (live had Great = Okay = #1878a8). Old hues, each darkened to at least 3:1 on the leaf. */
-.tone-great{--tone:#a8781c}.tone-good{--tone:#1f6b57}.tone-okay{--tone:#8c7f68}.tone-low{--tone:#23467a}.tone-difficult{--tone:#7a4f9a}
-.book .mood-picker .tone-great .mood-swatch, .mood-pick .tone-great .mood-swatch, .tone-great .ink-drop-dot, .has-entry .ink-drop-dot.tone-great{background:#a8781c}
-.book .mood-picker .tone-good .mood-swatch, .mood-pick .tone-good .mood-swatch, .tone-good .ink-drop-dot, .has-entry .ink-drop-dot.tone-good{background:#1f6b57}
-.book .mood-picker .tone-okay .mood-swatch, .mood-pick .tone-okay .mood-swatch, .tone-okay .ink-drop-dot, .has-entry .ink-drop-dot.tone-okay{background:#8c7f68}
-.book .mood-picker .tone-low .mood-swatch, .mood-pick .tone-low .mood-swatch, .tone-low .ink-drop-dot, .has-entry .ink-drop-dot.tone-low{background:#23467a}
-.book .mood-picker .tone-difficult .mood-swatch, .mood-pick .tone-difficult .mood-swatch, .tone-difficult .ink-drop-dot, .has-entry .ink-drop-dot.tone-difficult{background:#7a4f9a}
+.tone-great{--tone:var(--mood-great)}.tone-good{--tone:var(--mood-good)}.tone-okay{--tone:var(--mood-okay)}.tone-low{--tone:var(--mood-low)}.tone-difficult{--tone:var(--mood-difficult)}
+.book .mood-picker .tone-great .mood-swatch, .mood-pick .tone-great .mood-swatch, .tone-great .ink-drop-dot, .has-entry .ink-drop-dot.tone-great{background:var(--mood-great)}
+.book .mood-picker .tone-good .mood-swatch, .mood-pick .tone-good .mood-swatch, .tone-good .ink-drop-dot, .has-entry .ink-drop-dot.tone-good{background:var(--mood-good)}
+.book .mood-picker .tone-okay .mood-swatch, .mood-pick .tone-okay .mood-swatch, .tone-okay .ink-drop-dot, .has-entry .ink-drop-dot.tone-okay{background:var(--mood-okay)}
+.book .mood-picker .tone-low .mood-swatch, .mood-pick .tone-low .mood-swatch, .tone-low .ink-drop-dot, .has-entry .ink-drop-dot.tone-low{background:var(--mood-low)}
+.book .mood-picker .tone-difficult .mood-swatch, .mood-pick .tone-difficult .mood-swatch, .tone-difficult .ink-drop-dot, .has-entry .ink-drop-dot.tone-difficult{background:var(--mood-difficult)}
 
 /* 8. The same five on the navy date strip: lighter twins, each 6:1 or more on #183048. */
-.date-strip .tone-great{--tone:#e2c07f}.date-strip .tone-good{--tone:#7cc4a4}.date-strip .tone-okay{--tone:#c9bfae}.date-strip .tone-low{--tone:#8fb2e3}.date-strip .tone-difficult{--tone:#c3a6e6}
-.date-strip .tone-great .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-great{background:#e2c07f}
-.date-strip .tone-good .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-good{background:#7cc4a4}
-.date-strip .tone-okay .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-okay{background:#c9bfae}
-.date-strip .tone-low .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-low{background:#8fb2e3}
-.date-strip .tone-difficult .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-difficult{background:#c3a6e6}
+.date-strip .tone-great{--tone:var(--mood-great-n)}.date-strip .tone-good{--tone:var(--mood-good-n)}.date-strip .tone-okay{--tone:var(--mood-okay-n)}.date-strip .tone-low{--tone:var(--mood-low-n)}.date-strip .tone-difficult{--tone:var(--mood-difficult-n)}
+.date-strip .tone-great .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-great{background:var(--mood-great-n)}
+.date-strip .tone-good .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-good{background:var(--mood-good-n)}
+.date-strip .tone-okay .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-okay{background:var(--mood-okay-n)}
+.date-strip .tone-low .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-low{background:var(--mood-low-n)}
+.date-strip .tone-difficult .ink-drop-dot, .date-strip .has-entry .ink-drop-dot.tone-difficult{background:var(--mood-difficult-n)}
 
 /* + Add and every filled button inside the book: gold-ink, warm (review P1). */
 .book .button:not(.secondary):not(.text-button){background:#6f5016 !important;border-color:#6f5016 !important;color:#fbf7ee !important}
 .book .button:not(.secondary):not(.text-button):disabled{opacity:.6}
 
 /* Home opens on the time of day's painting, widened to 21:9 on Dreamina (Dec 22; prompts by GPT,
-   docs/gpt/2026-12-22-prose-dreamina-wide-home.md) so the town and tower stay in the band on wide walls.
-   --hw is the painting's height at the page's width; the image is lifted so the town sits under the cranes,
-   and the words below sit on paper. */
-.home-page{--band:calc(var(--crane,140px) * 1.9 + 60px);
- background:linear-gradient(180deg,#f4f7fa00 0,#f4f7fa00 calc(var(--band) - 100px),var(--paper) calc(var(--band) - 10px)),url('/art/scene-morning-wide.webp') center calc((100vw - 152px) * -.075)/100% auto no-repeat,var(--paper) !important}
-.home-page.is-night{background:linear-gradient(var(--night-veil-top),var(--night-veil-bottom)),linear-gradient(180deg,#14283c00 0,#14283c00 calc(var(--band) - 100px),var(--paper-deep) calc(var(--band) - 10px)),url('/art/scene-night-wide.webp') center calc((100vw - 152px) * -.13)/100% auto no-repeat,var(--paper-deep) !important}
-@media (max-width:720px){
- .home-page{background:linear-gradient(180deg,#f4f7fa00 0,#f4f7fa00 120px,var(--paper) 190px),url('/art/scene-morning-wide.webp') 62% top/auto 230px no-repeat,var(--paper) !important}
- .home-page.is-night{background:linear-gradient(180deg,#14283c00 0,#14283c00 120px,var(--paper-deep) 190px),url('/art/scene-night-wide.webp') 70% top/auto 230px no-repeat,var(--paper-deep) !important}
+   docs/gpt/2026-12-22-prose-dreamina-wide-home.md). The painting is its own layer over the washi wall (home.css
+   keeps --wall/--ground and the night veil), placed so the crane rail hangs in its sky and the town opens out to
+   the right of the words, where Sayo stands in it. The left side and the foot fade out by mask, so the greeting,
+   SHIRO's note and the rail letters stay on paper. margin-top % is a share of the width, so -8.6% lifts it by 20%
+   of the painting's own height (its sky). */
+.home-page{isolation:isolate}
+.home-page::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:calc(var(--crane,140px) * 1.9);margin-top:-8.6%;aspect-ratio:2880/1234;pointer-events:none;
+ background:url('/art/scene-morning-wide.webp') center top/100% auto no-repeat;
+ -webkit-mask-image:linear-gradient(90deg,#0000 0,#0000 33%,#000 56%),linear-gradient(180deg,#0000 0,#000 14%,#000 58%,#0000 82%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,#0000 0,#0000 33%,#000 56%),linear-gradient(180deg,#0000 0,#000 14%,#000 58%,#0000 82%);mask-composite:intersect}
+.home-page.is-night::before{background-image:url('/art/scene-night-wide.webp');aspect-ratio:2880/1312;margin-top:-6%}
+/* Wide walls carry the day as a second column beside the greeting (K17): the painting fades in further right,
+   and the morning town shifts right with it so the tower stays clear of that column. */
+@media (min-width:1700px){
+ .home-page::before{-webkit-mask-image:linear-gradient(90deg,#0000 0,#0000 60%,#000 76%),linear-gradient(180deg,#0000 0,#000 14%,#000 58%,#0000 82%);
+  mask-image:linear-gradient(90deg,#0000 0,#0000 60%,#000 76%),linear-gradient(180deg,#0000 0,#000 14%,#000 58%,#0000 82%)}
+ .home-page:not(.is-night)::before{background-position:16vw top}
 }
-/* The week letters above the crane line now sit on the painting: a paper halo by day, moonlight by night. */
-.home-page .hr-hook i{text-shadow:0 0 3px var(--paper),0 0 8px var(--paper)}
-.home-page.is-night .hr-hook i{color:#e8eef5;text-shadow:0 1px 3px #000a,0 0 8px #0008}
-.home-page.is-night .hr-hook.is-today i{color:#e2c07f}
+/* Phones: a strip in the gap between the rail's letters and the dateline, behind the cranes. */
+@media (max-width:720px){
+ .home-page::before,.home-page.is-night::before{top:40px;margin-top:0;aspect-ratio:auto;height:114px;background-size:cover;background-position:58% 32%;
+  -webkit-mask-image:linear-gradient(180deg,#0000 0,#000 18%,#000 62%,#0000 100%);mask-image:linear-gradient(180deg,#0000 0,#000 18%,#000 62%,#0000 100%)}
+}
+
+/* Settings is a tool page: a plain paper heading, no painting. */
+#main:has(.settings-section) .page-heading{min-height:0;padding:0 !important;border:0;box-shadow:none;background:none !important}
+#main:has(.settings-section) .page-heading::before{content:none}
+#main:has(.settings-section) .page-heading h1,#main:has(.settings-section) .page-heading > p{max-width:none}
+
+/* Journal "+ Add" while empty: the same warm button, quieter, still readable. */
+.book .button.button:not(.secondary):not(.text-button):disabled{background:#efe4cc !important;border-color:#c9a15a !important;color:var(--j-gold-ink) !important;opacity:1 !important}

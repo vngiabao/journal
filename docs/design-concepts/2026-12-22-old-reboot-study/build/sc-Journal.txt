@@ -1,0 +1,35 @@
+1366x650: 1 font(s), 8 size(s), 10 text colour(s), 0 under 14px, 2 near-miss edge(s), first screen 26% empty (biggest gap 16% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1366x650.jpg
+1920x880: 1 font(s), 8 size(s), 10 text colour(s), 0 under 14px, 4 near-miss edge(s), first screen 28% empty (biggest gap 13% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\1920x880.jpg
+2560x1180: 1 font(s), 8 size(s), 10 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 29% empty (biggest gap 15% top-right) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\2560x1180.jpg
+390x844: 1 font(s), 6 size(s), 9 text colour(s), 0 under 14px, 6 near-miss edge(s), first screen 5% empty (biggest gap 5% top-middle) · C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check\390x844.jpg
+
+WARN font-sizes @ 1366x650: 8 font sizes: 14px, 18px, 16px, 20px, 21px, 26px, 44px, 24px.
+  fix: Use a fixed type scale of 6-7 steps (display, title, lead, body, secondary, label) and map every text onto it.
+WARN text-colours @ 1366x650: 10 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 1366x650: 2 left edge(s) nearly line up but miss: 24px vs 32px; 486px vs 491px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN no-picture @ 1366x650: The first screen has no picture, chart or product image.
+  fix: Lead items with their visual: a real screenshot, a chart, or a GPT/Gemini image of the thing itself.
+WARN font-sizes @ 1920x880: 8 font sizes: 14px, 18px, 16px, 20px, 21px, 26px, 44px, 24px.
+  fix: Use a fixed type scale of 6-7 steps (display, title, lead, body, secondary, label) and map every text onto it.
+WARN text-colours @ 1920x880: 10 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 1920x880: 4 left edge(s) nearly line up but miss: 24px vs 32px; 578px vs 580px; 680px vs 687px; 751px vs 753px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN no-picture @ 1920x880: The first screen has no picture, chart or product image.
+  fix: Lead items with their visual: a real screenshot, a chart, or a GPT/Gemini image of the thing itself.
+WARN font-sizes @ 2560x1180: 8 font sizes: 14px, 18px, 16px, 20px, 21px, 26px, 44px, 24px.
+  fix: Use a fixed type scale of 6-7 steps (display, title, lead, body, secondary, label) and map every text onto it.
+WARN text-colours @ 2560x1180: 10 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 2560x1180: 6 left edge(s) nearly line up but miss: 24px vs 32px; 778px vs 780px; 780px vs 788px; 802px vs 810px; 887px vs 889px; 989px vs 997px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+WARN no-picture @ 2560x1180: The first screen has no picture, chart or product image.
+  fix: Lead items with their visual: a real screenshot, a chart, or a GPT/Gemini image of the thing itself.
+WARN text-colours @ 390x844: 9 text colours each carry 1%+ of the text.
+  fix: About 4 for text: ink, secondary, accent, and one status colour. Every colour has a job.
+WARN near-miss-edges @ 390x844: 6 left edge(s) nearly line up but miss: 16px vs 18px; 18px vs 20px; 20px vs 25px; 72px vs 79px; 79px vs 82px; 125px vs 130px.
+  fix: Put blocks on shared edges of one grid; padding inside boxes shouldn't push text off the column line.
+
+RESULT: 0 FAIL, 14 WARN. Numbers pass. Now look at every screenshot in C:\Users\vngia\OneDrive - Umich\Desktop\My startups\Project Reboot\.bao-check at full size: the numbers are the floor, not the grade.
