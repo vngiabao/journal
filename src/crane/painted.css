@@ -69,9 +69,9 @@ body.focus-writing .book .recto{background-image:url("data:image/svg+xml;utf8,<s
 }
 
 /* 3. The printed frame, corners and spine in gold foil (crane.css 347 set them sea blue). */
-.book .page-frame{border-color:var(--foil)4d;outline-color:var(--foil)33}
+.book .page-frame{border-color:color-mix(in srgb,var(--foil) 30%,transparent);outline-color:color-mix(in srgb,var(--foil) 20%,transparent)}
 .book [class*='corner'], .book .recto::before, .book .verso::before{border-color:var(--foil) !important}
-.book .epigraph::before{color:var(--foil)8c}
+.book .epigraph::before{color:color-mix(in srgb,var(--foil) 55%,transparent)}
 
 /* 4. Gold labels (were sea blue #306090). Zen Maru Gothic stays; weight 700 keeps 14px labels crisp. */
 .book .folio-top, .book .running-head, .book .masthead-text p, .book .page-no, .book .page-no::before, .book .page-no::after{color:var(--j-gold-ink)}

@@ -55,3 +55,5 @@ Verb: `hallmark audit src/crane/painted.css`, at the commit after 8167774, which
 **Mobile:** 390x844 renders have no sideways scroll and no text under 14px (build-metrics.json).
 
 **Count:** 0 critical · 0 major · 2 minor
+
+**Correction (skills-steward):** the token swap in 99fc3aa left two invalid values, `var(--foil)4d`, `33` and `8c`. These turned the Journal frame and the quote mark into full ink. Fixed with `color-mix` at the same alpha. The Journal renders now match 8167774 at 1366, 1920 and 390 (max pixel difference 1), and parity is identical. The count stands at 0 critical, 0 major and 2 minor.
